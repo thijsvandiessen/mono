@@ -20,16 +20,23 @@ export const upcomingConcerts = (concerts: Concert[], now: Date = new Date()): C
     .map(({ concert }) => concert);
 
 /**
- * Keeps only the concerts that have been played: they have at least one date
- * and every date has passed. The most recently played concert comes first.
+ * The concerts for the archive: every concert that isn't upcoming.
+ *
+ * Concerts whose dates have all passed come first, most recently played first.
+ * Concerts without any date follow, in the order the CMS lists them, so every
+ * concert in the CMS is listed on either the concerts page or the archive.
  */
-export const pastConcerts = (concerts: Concert[], now: Date = new Date()): Concert[] =>
-  concerts
-    .map((concert) => {
-      const times = startTimes(concert);
-      const played = times.length > 0 && times.every((time) => time <= now.getTime());
-      return { concert, last: played ? Math.max(...times) : null };
-    })
-    .filter((item): item is { concert: Concert; last: number } => item.last !== null)
-    .sort((a, b) => b.last - a.last)
-    .map(({ concert }) => concert);
+export const pastConcerts = (concerts: Concert[], now: Date = new Date()): Concert[] => {
+  const played: { concert: Concert; last: number }[] = [];
+  const undated: Concert[] = [];
+
+  for (const concert of concerts) {
+    const times = startTimes(concert);
+    if (times.length === 0) undated.push(concert);
+    else if (times.every((time) => time <= now.getTime())) {
+      played.push({ concert, last: Math.max(...times) });
+    }
+  }
+
+  return [...played.sort((a, b) => b.last - a.last).map(({ concert }) => concert), ...undated];
+};

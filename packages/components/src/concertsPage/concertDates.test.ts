@@ -68,9 +68,29 @@ describe("pastConcerts", () => {
     expect(ids(result)).toEqual(["past"]);
   });
 
-  it("leaves out concerts without any date", () => {
-    const result = pastConcerts([concert("empty", []), concert("no-date", [null])], now);
-    expect(result).toEqual([]);
+  it("lists concerts without any date after the played ones, in CMS order", () => {
+    const result = pastConcerts(
+      [
+        concert("empty", []),
+        concert("played", ["2026-01-01T20:00:00Z"]),
+        concert("no-date", [null]),
+        concert("future", ["2026-07-01T20:00:00Z"]),
+      ],
+      now,
+    );
+    expect(ids(result)).toEqual(["played", "empty", "no-date"]);
+  });
+
+  it("lists every concert on exactly one of the two pages", () => {
+    const all = [
+      concert("empty", []),
+      concert("no-date", [null]),
+      concert("past", ["2026-01-01T20:00:00Z"]),
+      concert("future", ["2026-07-01T20:00:00Z"]),
+      concert("tour", ["2026-05-01T20:00:00Z", "2026-06-10T20:00:00Z"]),
+    ];
+    const listed = [...ids(upcomingConcerts(all, now)), ...ids(pastConcerts(all, now))];
+    expect(listed.toSorted()).toEqual(ids(all).toSorted());
   });
 
   it("puts the most recently played concert first", () => {
