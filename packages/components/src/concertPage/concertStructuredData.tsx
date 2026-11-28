@@ -63,7 +63,7 @@ export const ConcertStructuredData = (props: Props) => {
     <script
       type="application/ld+json"
       // Escape `<` so text from the CMS can never close the script tag.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(events).replace(/</g, "\\u003c") }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(events).replaceAll("<", "\\u003c") }}
     />
   );
 };

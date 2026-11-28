@@ -7,7 +7,7 @@
   "env": {
     "browser": true,
     "node": true,
-    "es2024": true
+    "es2025": true
   },
   "rules": {
     "require-await": "warn",
@@ -16,6 +16,26 @@
     "react/exhaustive-deps": "warn",
     "react/react-in-jsx-scope": "off",
     "vitest/require-mock-type-parameters": "off",
+    "no-var": "warn",
+    "prefer-const": "warn",
+    "prefer-template": "warn",
+    "prefer-object-spread": "warn",
+    "prefer-rest-params": "warn",
+    "prefer-spread": "warn",
+    "object-shorthand": "warn",
+    "prefer-exponentiation-operator": "warn",
+    "unicorn/prefer-node-protocol": "warn",
+    "unicorn/prefer-at": "warn",
+    "unicorn/prefer-string-replace-all": "warn",
+    "unicorn/prefer-structured-clone": "warn",
+    "unicorn/prefer-array-flat-map": "warn",
+    "unicorn/prefer-includes": "warn",
+    "unicorn/prefer-optional-catch-binding": "warn",
+    "unicorn/prefer-global-this": "warn",
+    "typescript/consistent-type-imports": ["warn", { "disallowTypeAnnotations": false }],
+    "typescript/prefer-for-of": "warn",
+    "typescript/array-type": "warn",
+    "typescript/no-inferrable-types": "warn",
     "sort-imports": [
       "warn",
       {
