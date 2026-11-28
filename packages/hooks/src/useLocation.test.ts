@@ -6,7 +6,6 @@ import { useLocation } from "./useLocation.js";
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     getLocation: vi.fn(),
   };

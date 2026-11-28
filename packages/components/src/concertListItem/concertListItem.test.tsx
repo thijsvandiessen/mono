@@ -7,7 +7,6 @@ import { screen } from "@testing-library/react";
 
 vi.mock("@mono/next-js", () => {
   return {
-    _esModule: true,
     Link: vi.fn(({ href, onClick, className, children }) => (
       <a className={className} href={href} onClick={onClick}>
         {children}
@@ -23,7 +22,6 @@ vi.mock("../location/index.js", async () => {
   const originalModule =
     await vi.importActual<typeof import("../location/index.js")>("../location/index.js");
   return {
-    __esModule: true,
     ...originalModule,
     Location: vi.fn(() => <p>Location Component</p>),
   };
@@ -32,7 +30,6 @@ vi.mock("../location/index.js", async () => {
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     getConcert: vi.fn(),
   };

@@ -6,7 +6,6 @@ import { getPageSeo } from "./getPageSeo.js";
 vi.mock("../gqlClient.js", async () => {
   const originalModule = await vi.importActual<typeof import("../gqlClient.js")>("../gqlClient.js");
   return {
-    __esModule: true,
     ...originalModule,
     client: { query: vi.fn() },
   };

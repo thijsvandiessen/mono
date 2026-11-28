@@ -8,7 +8,6 @@ import { resolvedComponent } from "@mono/utils";
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     getLocation: vi.fn(),
   };

@@ -4,24 +4,20 @@ import { mockMenuData } from "./mocks/mockMenuData.js";
 import { render } from "@testing-library/react";
 
 vi.mock("../mobileMenu/index.js", () => ({
-  __esModule: true,
   MobileMenu: () => <nav>[MobileMenu]</nav>,
 }));
 
 vi.mock("../navigationItem/index.js", () => ({
-  __esModule: true,
   NavigationItem: () => <li>[NavigationItem]</li>,
 }));
 
 vi.mock("../navigationSubMenu/index.js", () => ({
-  __esModule: true,
   NavigationSubMenu: () => <li>[NavigationSubMenu]</li>,
 }));
 
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     client: vi.fn(),
     getGeneralInfo: vi.fn(),
