@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.3.0](https://github.com/thijsvandiessen/mono/compare/v2.2.0...v2.3.0) (2026-11-28)
+
+
+### Features
+
+* open the navigation submenu on hover ([#1249](https://github.com/thijsvandiessen/mono/issues/1249)) ([baa1b10](https://github.com/thijsvandiessen/mono/commit/baa1b10935f13f64d730b27b676ea30dee88141b))
+
+
+### Performance Improvements
+
+* shrink client bundles and lazy-load the location map ([#1248](https://github.com/thijsvandiessen/mono/issues/1248)) ([a2251d8](https://github.com/thijsvandiessen/mono/commit/a2251d83172bb12084a1a8c412b99bd287feaba8))
+
 ## [2.2.0](https://github.com/thijsvandiessen/mono/compare/v2.1.0...v2.2.0) (2026-11-28)
 
 
