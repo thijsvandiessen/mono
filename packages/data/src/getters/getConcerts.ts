@@ -14,9 +14,11 @@ export const getConcerts = async ({
   order = ConcertModelOrderBy.PositionAsc,
 }: GetConcertsQueryVariables): Promise<{
   data: Concert[];
+  /** True when the request failed, so callers can tell a failure from an empty page. */
+  error: boolean;
 }> => {
   try {
-    const { data } = await client.query<GetConcertsQuery, GetConcertsQueryVariables>(
+    const { data, error } = await client.query<GetConcertsQuery, GetConcertsQueryVariables>(
       GetConcertsDocument,
       {
         skip,
@@ -27,9 +29,10 @@ export const getConcerts = async ({
 
     return {
       data: data?.allConcerts ? concertsFormatter(data.allConcerts) : [],
+      error: Boolean(error),
     };
   } catch (error) {
     if (error instanceof Error) console.log(error.message);
-    return { data: [] };
+    return { data: [], error: true };
   }
 };

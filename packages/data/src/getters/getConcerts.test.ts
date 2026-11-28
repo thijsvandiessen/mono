@@ -58,7 +58,8 @@ describe("getConcerts", () => {
       stale: false,
       hasNext: false,
     });
-    const { data } = await getConcerts({ skip: 0, first: 1 });
+    const { data, error } = await getConcerts({ skip: 0, first: 1 });
+    expect(error).toBe(false);
     expect(data).toEqual([
       {
         id: "186234305",
@@ -80,8 +81,9 @@ describe("getConcerts", () => {
   it("should return an error", async () => {
     console.log = vi.fn();
     mockedQuery.mockRejectedValue(new Error("error"));
-    const { data } = await getConcerts({ skip: 0, first: 1 });
+    const { data, error } = await getConcerts({ skip: 0, first: 1 });
     expect(data).toEqual([]);
+    expect(error).toBe(true);
     expect(console.log).toHaveBeenLastCalledWith("error");
   });
 });
