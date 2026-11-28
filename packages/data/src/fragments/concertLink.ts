@@ -1,4 +1,5 @@
 import { type AnyVariables, type TypedDocumentNode, gql } from "@urql/core";
+
 import type { ConcertLinkFragment } from "../generated/graphql.js";
 import { identifiable } from "./identifiable.js";
 

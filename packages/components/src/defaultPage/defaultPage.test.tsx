@@ -1,8 +1,9 @@
-import { DefaultPage, type Props } from "./defaultPage.js";
-import { describe, expect, it, vi } from "vitest";
 import { getPage } from "@mono/data";
-import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { resolvedComponent } from "@mono/utils";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { DefaultPage, type Props } from "./defaultPage.js";
 
 vi.mock("../navigation/index.js", async () => {
   const originalModule =

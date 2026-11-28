@@ -107,17 +107,7 @@
     "typescript/prefer-optional-chain": "error",
     "typescript/no-deprecated": "error",
     "jsx_a11y/anchor-ambiguous-text": "error",
-    "jsx_a11y/prefer-tag-over-role": "error",
-    "sort-imports": [
-      "warn",
-      {
-        "ignoreCase": false,
-        "ignoreDeclarationSort": false,
-        "ignoreMemberSort": false,
-        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"],
-        "allowSeparatedGroups": false
-      }
-    ]
+    "jsx_a11y/prefer-tag-over-role": "error"
   },
   "overrides": [
     {

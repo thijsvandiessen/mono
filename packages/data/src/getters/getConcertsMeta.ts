@@ -1,9 +1,10 @@
+import type { CombinedError } from "@urql/core";
+
 import {
   GetConcertsMetaDocument,
   type GetConcertsMetaQuery,
   type GetConcertsMetaQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
 import { client } from "../gqlClient.js";
 
 export const getConcertsMeta = async (): Promise<

@@ -1,4 +1,5 @@
 import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type { FileFragment } from "../generated/graphql.js";
 import { colors } from "./colors.js";
 import { focalPoint } from "./focalpoint.js";

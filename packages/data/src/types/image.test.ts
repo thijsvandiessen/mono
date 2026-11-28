@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { formatCloudinaryImage } from "../formatters/formatCloudinaryImage.js";
 import { isOfTypeCloudinaryAsset } from "./image.js";
 

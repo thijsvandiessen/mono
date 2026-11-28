@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { metadataFormatter } from "./metadata.js";
 import { mockData } from "./mockData.js";
 

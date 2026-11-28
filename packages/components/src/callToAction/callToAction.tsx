@@ -1,8 +1,9 @@
 import type { CallToActionFragment, ConcertLinkFragment, PageLinkFragment } from "@mono/data";
-import { ArrowRight } from "../icons/index.js";
+import { slugFormatter } from "@mono/utils";
+
 import { Button } from "../button/index.js";
 import { isOfType } from "../contentField/isOfType.js";
-import { slugFormatter } from "@mono/utils";
+import { ArrowRight } from "../icons/index.js";
 
 interface Props {
   record: CallToActionFragment;

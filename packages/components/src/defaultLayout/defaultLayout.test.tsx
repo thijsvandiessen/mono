@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
-import { DefaultLayout } from "./defaultLayout.jsx";
-import { mockMenuData } from "../navigation/mocks/mockMenuData.js";
 import { render } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { mockMenuData } from "../navigation/mocks/mockMenuData.js";
+import { DefaultLayout } from "./defaultLayout.jsx";
 
 vi.mock("../navigation/index.js", () => {
   return {

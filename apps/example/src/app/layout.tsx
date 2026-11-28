@@ -1,7 +1,7 @@
-import React, { type ReactNode } from "react";
-import { getGeneralInfo, getSiteMetadata } from "@mono/data";
 import { Body } from "@mono/components";
+import { getGeneralInfo, getSiteMetadata } from "@mono/data";
 import { getLocale } from "next-intl/server";
+import React, { type ReactNode } from "react";
 
 interface Props {
   children: ReactNode;

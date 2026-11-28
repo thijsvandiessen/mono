@@ -1,7 +1,8 @@
-import { describe, expect, it, vi } from "vitest";
-import { Navigation } from "./navigation.js";
-import { mockMenuData } from "./mocks/mockMenuData.js";
 import { render } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { mockMenuData } from "./mocks/mockMenuData.js";
+import { Navigation } from "./navigation.js";
 
 vi.mock("../mobileMenu/index.js", () => ({
   MobileMenu: () => <nav>[MobileMenu]</nav>,

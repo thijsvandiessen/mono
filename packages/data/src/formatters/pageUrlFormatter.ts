@@ -1,7 +1,8 @@
+import { slugFormatter } from "@mono/utils";
+
 import type { GetPagesQuery } from "../generated/graphql.js";
 import type { PageLink } from "../types/pageLink.js";
 import { pageLinkArraySchema } from "./schemas.js";
-import { slugFormatter } from "@mono/utils";
 
 export const pageUrlFormatter = (pages: GetPagesQuery["allPages"]) =>
   pageLinkArraySchema.parse(

@@ -1,9 +1,10 @@
-import { Concerts, type ConcertsProps } from "./concerts.jsx";
 import { formatCloudinaryImage, getPage, isOfTypeCloudinaryAsset } from "@mono/data";
+import { notFound } from "@mono/next-js";
+
 import { ContentField } from "../contentField/index.js";
 import { Header } from "../header/index.js";
 import { PageContent } from "../pageContent/index.js";
-import { notFound } from "@mono/next-js";
+import { Concerts, type ConcertsProps } from "./concerts.jsx";
 
 interface Props extends ConcertsProps {
   /** Slug of the CMS page that holds the header and the content below the list. */

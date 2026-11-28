@@ -1,7 +1,8 @@
+import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+
 import { NavigationSubMenuItem } from "../navigationSubMenuItem/index.js";
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";
-import { screen } from "@testing-library/react";
 
 vi.mock("@mono/next-js", () => {
   return {

@@ -1,6 +1,6 @@
+import { Header } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { Header } from "@mono/components";
 
 type HeaderCover = NonNullable<ComponentProps<typeof Header>["cover"]>;
 

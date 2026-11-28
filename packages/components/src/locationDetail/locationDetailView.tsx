@@ -1,7 +1,9 @@
 "use client";
 import type { Location } from "@mono/data";
-import { Map } from "../map/index.js";
 import React from "react";
+
+import { Map } from "../map/index.js";
+
 import styles from "./styles.module.scss";
 
 export interface Props {

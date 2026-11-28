@@ -1,12 +1,13 @@
+import type { CombinedError } from "@urql/core";
+
+import { locationFormatter } from "../formatters/index.js";
 import {
   GetLocationDocument,
   type GetLocationQuery,
   type GetLocationQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
-import type { Location } from "../types/location.js";
 import { client } from "../gqlClient.js";
-import { locationFormatter } from "../formatters/index.js";
+import type { Location } from "../types/location.js";
 
 export const getLocation = async ({
   id,

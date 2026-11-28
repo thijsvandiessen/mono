@@ -1,9 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
-import { ConcertListItem } from "./concertListItem.jsx";
 import { getConcert } from "@mono/data";
-import { mockConcert } from "./mocks/mockConcert.js";
-import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { ConcertListItem } from "./concertListItem.jsx";
+import { mockConcert } from "./mocks/mockConcert.js";
 
 vi.mock("@mono/next-js", () => {
   return {

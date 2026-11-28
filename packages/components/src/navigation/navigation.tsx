@@ -1,9 +1,11 @@
-import { MobileMenu } from "../mobileMenu/index.js";
 import { type NavigationData } from "@mono/data";
+import classNames from "classnames";
+import React from "react";
+
+import { MobileMenu } from "../mobileMenu/index.js";
 import { NavigationItem } from "../navigationItem/index.js";
 import { NavigationSubMenu } from "../navigationSubMenu/index.js";
-import React from "react";
-import classNames from "classnames";
+
 import styles from "./styles.module.scss";
 
 interface Props {

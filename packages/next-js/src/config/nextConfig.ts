@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+
 import { headerConfig } from "./headerConfig.js";
 
 type Props = {

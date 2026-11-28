@@ -1,10 +1,11 @@
-import { FutureConcerts, type Props } from "./futureConcerts.js";
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import type { Props as ConcertListItemProps } from "../concertListItem/index.js";
 import { getFutureConcerts } from "@mono/data";
-import { mockConcert } from "./mocks/mockConcerts.js";
 import { resolvedComponent } from "@mono/utils";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import type { Props as ConcertListItemProps } from "../concertListItem/index.js";
+import { FutureConcerts, type Props } from "./futureConcerts.js";
+import { mockConcert } from "./mocks/mockConcerts.js";
 
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
