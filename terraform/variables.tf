@@ -35,10 +35,18 @@ variable "google_project_region" {
   default   = "europe-west1-c"
 }
 
+# Created by hand in the Cloud console (Google Maps Platform > Map management):
+# Map IDs have no API, so Terraform can't manage them. Not a secret, it ships
+# in the client bundle.
 variable "GOOGLE_MAPS_MAP_ID" {
   sensitive = false
   type      = string
-  default   = ""
+  default   = "d5aa15aae23f6ad2b651144e"
+
+  validation {
+    condition     = length(trimspace(var.GOOGLE_MAPS_MAP_ID)) > 0
+    error_message = "GOOGLE_MAPS_MAP_ID must not be empty; advanced markers need a real Map ID."
+  }
 }
 
 variable "DATOCMS_READONLY_TOKEN" {

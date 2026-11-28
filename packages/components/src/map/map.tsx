@@ -34,7 +34,7 @@ export const Map = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) => 
   // Passed to the Map constructor, so it has to keep a stable identity.
   const options = useMemo<google.maps.MapOptions>(
     () => ({
-      mapId: mapId ?? "DEMO_MAP_ID",
+      mapId: mapId || "DEMO_MAP_ID",
       mapTypeControl: false,
     }),
     [mapId],
