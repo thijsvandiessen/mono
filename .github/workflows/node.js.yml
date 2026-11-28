@@ -31,6 +31,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Type-aware lint resolves imports between workspace packages through their
+      # dist/*.d.ts files. Without them every cross-package type is `any` and the
+      # type-aware rules check far less than they do locally.
+      - name: Build type declarations
+        run: pnpm exec tsc --build
+
       # oxlint and oxfmt run from the versions pinned in package.json
       - name: Lint
         run: pnpm exec oxlint --type-aware
