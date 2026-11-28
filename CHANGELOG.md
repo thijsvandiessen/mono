@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/thijsvandiessen/mono/compare/v2.1.0...v2.2.0) (2026-11-28)
+
+
+### Features
+
+* upcoming-only concerts page, concert archive and concert SEO ([#1245](https://github.com/thijsvandiessen/mono/issues/1245)) ([b7b4f0a](https://github.com/thijsvandiessen/mono/commit/b7b4f0aad698ad33fb0a1f3aade4c53eec3a6eb4))
+
+
+### Bug Fixes
+
+* set google maps map id and fall back on empty value ([#1246](https://github.com/thijsvandiessen/mono/issues/1246)) ([da9e112](https://github.com/thijsvandiessen/mono/commit/da9e112a40e0d73bc917bb5ee8aeede560e815e4))
+
 ## [2.1.0](https://github.com/thijsvandiessen/mono/compare/v2.0.2...v2.1.0) (2026-11-28)
 
 
