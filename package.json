@@ -16,7 +16,7 @@
     "e2e": "pnpm --filter @mono/e2e... e2e",
     "e2e:mock": "pnpm --filter @mono/e2e... e2e:mock",
     "e2e:install": "pnpm --filter @mono/e2e... install:browsers",
-    "lint": "oxlint && oxfmt --check",
+    "lint": "oxlint --type-aware && oxfmt --check",
     "format": "oxfmt --write",
     "format:check": "oxfmt --check",
     "test": "vitest run -c ./vitest.config.ts",
@@ -30,6 +30,7 @@
     "dotenv": "18.0.10",
     "oxfmt": "0.80.0",
     "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "turbo": "2.11.13",
     "typescript": "7.0.2",
     "vitest": "5.1.1"

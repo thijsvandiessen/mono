@@ -10,7 +10,7 @@ export const usePagesMeta = () => {
       if (!data?.count) return;
       setNumberOfPages(data.count);
     }
-    getData();
+    void getData();
   }, []);
 
   return { numberOfPages };

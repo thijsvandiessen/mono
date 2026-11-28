@@ -94,6 +94,18 @@
     "react/self-closing-comp": "error",
     "promise/prefer-catch": "error",
     "react/exhaustive-effect-dependencies": "error",
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      {
+        "ignorePrimitives": {
+          "string": true,
+          "number": true,
+          "boolean": true
+        }
+      }
+    ],
+    "typescript/prefer-optional-chain": "error",
+    "typescript/no-deprecated": "error",
     "sort-imports": [
       "warn",
       {
@@ -114,6 +126,12 @@
         "packages/next-js/**"
       ],
       "plugins": ["nextjs", "jsx-a11y"]
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "typescript/unbound-method": "off"
+      }
     }
   ],
   "ignorePatterns": [

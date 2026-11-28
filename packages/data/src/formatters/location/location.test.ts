@@ -23,6 +23,6 @@ describe("locationFormatter", () => {
   });
 
   it("should return an error", () => {
-    expect(() => locationFormatter(undefined)).toThrowError(ZodError);
+    expect(() => locationFormatter(undefined)).toThrow(ZodError);
   });
 });

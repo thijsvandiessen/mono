@@ -112,6 +112,6 @@ describe("navigationFormatter", () => {
       ],
     };
 
-    expect(() => navigationFormatter(input)).toThrowError(ZodError);
+    expect(() => navigationFormatter(input)).toThrow(ZodError);
   });
 });
