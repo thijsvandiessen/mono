@@ -33,7 +33,7 @@ jobs:
 
       # oxlint and oxfmt run from the versions pinned in package.json
       - name: Lint
-        run: pnpm exec oxlint
+        run: pnpm exec oxlint --type-aware
 
       - name: Check formatting
         run: pnpm run format:check

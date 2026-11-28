@@ -43,8 +43,10 @@ const order = (items: Item[], orderBy: ListArgs["orderBy"]) => {
   const match = first?.match(/^(.+)_(ASC|DESC)$/);
   if (!match) return items;
   const [, field = "", direction] = match;
+  const sortKey = (value: unknown) =>
+    typeof value === "string" || typeof value === "number" ? String(value) : "";
   const sorted = [...items].sort((a, b) =>
-    String(a[field] ?? "").localeCompare(String(b[field] ?? ""), undefined, { numeric: true }),
+    sortKey(a[field]).localeCompare(sortKey(b[field]), undefined, { numeric: true }),
   );
   return direction === "DESC" ? sorted.reverse() : sorted;
 };

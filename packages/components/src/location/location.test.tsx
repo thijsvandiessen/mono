@@ -5,8 +5,8 @@ import React from "react";
 import { getLocation } from "@mono/data";
 import { resolvedComponent } from "@mono/utils";
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual("@mono/data");
+vi.mock("@mono/data", async () => {
+  const originalModule = await vi.importActual("@mono/data");
   return {
     __esModule: true,
     ...originalModule,

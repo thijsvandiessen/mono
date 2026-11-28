@@ -13,7 +13,7 @@ export const useLocation = ({ id }: LocationProps) => {
       const { data } = await getLocation({ id });
       setLocation(data);
     }
-    getData();
+    void getData();
   }, [id]);
 
   return location;
