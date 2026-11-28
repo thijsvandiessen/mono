@@ -1,6 +1,6 @@
 import "dotenv/config";
-import { createWriteStream } from "node:fs";
 import { spawn } from "node:child_process";
+import { createWriteStream } from "node:fs";
 
 const token = process.env.DATOCMS_API_TOKEN;
 const environment = process.env.DATOCMS_ENVIRONMENT;

@@ -1,6 +1,7 @@
-import { LocationDetailView } from "./locationDetailView.jsx";
-import React from "react";
 import { getLocation } from "@mono/data";
+import React from "react";
+
+import { LocationDetailView } from "./locationDetailView.jsx";
 
 export interface Props {
   id: string;

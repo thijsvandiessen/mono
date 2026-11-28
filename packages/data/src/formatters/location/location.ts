@@ -1,5 +1,5 @@
-import type { Location } from "../../types/location.js";
 import type { LocationFragment } from "../../generated/graphql.js";
+import type { Location } from "../../types/location.js";
 import { locationSchema } from "../schemas.js";
 
 export const locationFormatter = (location: LocationFragment | undefined): Location =>

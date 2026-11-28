@@ -1,12 +1,13 @@
+import type { CombinedError } from "@urql/core";
+
+import { pageUrlFormatter } from "../formatters/index.js";
 import {
   GetPagesDocument,
   type GetPagesQuery,
   type GetPagesQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
-import type { PageLink } from "../types/pageLink.js";
 import { client } from "../gqlClient.js";
-import { pageUrlFormatter } from "../formatters/index.js";
+import type { PageLink } from "../types/pageLink.js";
 
 export const getPages = async ({
   skip,
