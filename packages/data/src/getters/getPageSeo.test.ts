@@ -48,13 +48,7 @@ describe("getPageSeo", () => {
       }),
       openGraph: {
         description: "",
-        images: [
-          {
-            height: 900,
-            url: "",
-            width: 1200,
-          },
-        ],
+        images: [],
         locale: "nl-NL",
         siteName: "",
         title: "",
@@ -64,7 +58,7 @@ describe("getPageSeo", () => {
       twitter: {
         card: "summary_large_image",
         description: "",
-        images: [""],
+        images: [],
         title: "",
       },
     });
@@ -85,7 +79,7 @@ describe("getPageSeo", () => {
       }),
       openGraph: {
         description: "",
-        images: [{ height: 900, url: "", width: 1200 }],
+        images: [],
         locale: "nl-NL",
         siteName: "",
         title: "",
@@ -96,7 +90,7 @@ describe("getPageSeo", () => {
       twitter: {
         card: "summary_large_image",
         description: "",
-        images: [""],
+        images: [],
         title: "",
       },
     });

@@ -1,6 +1,7 @@
 import { type PageLink, getConcertUrls, getConcertsMeta, getPages, getPagesMeta } from "@mono/data";
 
-const URL = "https://lundibleu.nl";
+// Same host as the canonical URLs on the pages.
+const URL = "https://www.lundibleu.nl";
 
 export default async function sitemap() {
   const pagesMeta = await getPagesMeta();

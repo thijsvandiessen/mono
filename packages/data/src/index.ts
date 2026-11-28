@@ -35,6 +35,7 @@ export { isOfTypeCloudinaryAsset } from "./types/index.js";
 export {
   formatCloudinaryDocument,
   formatCloudinaryImage,
+  type MetadataFallback,
   navigationFormatter,
   type SiteMetadata,
 } from "./formatters/index.js";

@@ -20,6 +20,11 @@ export const en: Messages = {
     past: "Played before",
     noPast: "There are no concerts in the archive yet.",
   },
+  ConcertSeo: {
+    upcoming: "{title}: {performer} plays on {date}{venue, select, none {} other { at {venue}}}.",
+    past: "{title}: {performer} played on {date}{venue, select, none {} other { at {venue}}}.",
+    tickets: "Buy your tickets now.",
+  },
   DocumentBlock: {
     title: "document",
     download: "Download document",

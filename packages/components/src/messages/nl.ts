@@ -22,6 +22,11 @@ export const nl = {
     past: "Eerder gespeeld",
     noPast: "Er staan nog geen concerten in het archief.",
   },
+  ConcertSeo: {
+    upcoming: "{title}: {performer} speelt op {date}{venue, select, none {} other { in {venue}}}.",
+    past: "{title}: {performer} speelde op {date}{venue, select, none {} other { in {venue}}}.",
+    tickets: "Koop nu kaarten.",
+  },
   DocumentBlock: {
     title: "document",
     download: "Download document",
