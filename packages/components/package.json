@@ -4,6 +4,10 @@
   "private": true,
   "description": "components",
   "type": "module",
+  "sideEffects": [
+    "**/*.scss",
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "import": {

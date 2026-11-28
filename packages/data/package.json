@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "data",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": {

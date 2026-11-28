@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "description": "hooks",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "import": {
