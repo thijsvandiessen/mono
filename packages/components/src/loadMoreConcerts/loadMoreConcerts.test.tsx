@@ -1,10 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
+import { fireEvent, screen } from "@testing-library/react";
 import { LoadMoreConcerts } from "./loadMoreConcerts.jsx";
 import React from "react";
 import { getConcerts } from "@mono/data";
 import { mockConcert } from "./mocks/mockConcerts.js";
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";
-import { screen } from "@testing-library/react";
+import { useLoadMoreConcerts } from "@mono/hooks";
 
 vi.mock("@mono/data", () => {
   return {
@@ -17,9 +18,12 @@ vi.mock("@mono/hooks", () => {
   return {
     __esModule: true,
     useIntersectionObserver: vi.fn(() => []),
-    useLoadMoreConcerts: vi
-      .fn()
-      .mockImplementation(() => ({ concerts: [], ref: React.createRef() })),
+    useLoadMoreConcerts: vi.fn().mockImplementation(() => ({
+      concerts: [],
+      failed: false,
+      retry: vi.fn(),
+      ref: React.createRef(),
+    })),
   };
 });
 
@@ -36,6 +40,7 @@ describe("Concerts component", () => {
   it("shows all the data", () => {
     getConcertsMock.mockResolvedValue({
       data: [mockConcert],
+      error: false,
     });
 
     screen.debug();
@@ -48,5 +53,21 @@ describe("Concerts component", () => {
 
     expect(element).toBeInTheDocument();
     expect(container).toMatchSnapshot();
+  });
+
+  it("shows an error with a retry button when loading fails", () => {
+    const retry = vi.fn();
+    vi.mocked(useLoadMoreConcerts).mockReturnValueOnce({
+      concerts: [],
+      failed: true,
+      retry,
+      ref: React.createRef(),
+    });
+
+    renderWithIntl(<LoadMoreConcerts initialSkip={1} numberOfConcerts={10} />);
+
+    expect(screen.getByRole("alert")).toHaveTextContent("Het laden van meer concerten is mislukt.");
+    fireEvent.click(screen.getByRole("button", { name: "Opnieuw proberen" }));
+    expect(retry).toHaveBeenCalledTimes(1);
   });
 });
