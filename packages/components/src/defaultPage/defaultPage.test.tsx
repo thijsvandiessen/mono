@@ -5,9 +5,9 @@ import { describe, expect, it, vi } from "vitest";
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { DefaultPage, type Props } from "./defaultPage.js";
 
-vi.mock("../navigation/index.js", () => {
+vi.mock("../navigation/index.js", async () => {
   const originalModule =
-    vi.importActual<typeof import("../navigation/index.js")>("../navigation/index.js");
+    await vi.importActual<typeof import("../navigation/index.js")>("../navigation/index.js");
   return {
     __esModule: true,
     ...originalModule,
@@ -15,8 +15,8 @@ vi.mock("../navigation/index.js", () => {
   };
 });
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual<typeof import("@mono/data")>("@mono/data");
+vi.mock("@mono/data", async () => {
+  const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
     __esModule: true,
     ...originalModule,

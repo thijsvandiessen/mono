@@ -4,8 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 
 import { useLocation } from "./useLocation.js";
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual<typeof import("@mono/data")>("@mono/data");
+vi.mock("@mono/data", async () => {
+  const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
     __esModule: true,
     ...originalModule,
@@ -61,7 +61,7 @@ describe("useLocation", () => {
     renderHook(() => useLocation({ id: "some-id" }));
 
     await waitFor(() => {
-      expect(getLocationMock).toBeCalledWith({ id: "some-id" });
+      expect(getLocationMock).toHaveBeenCalledWith({ id: "some-id" });
     });
   });
 

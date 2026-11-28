@@ -1,5 +1,3 @@
-import type { CombinedError } from "@urql/core";
-
 import {
   GetPagesMetaDocument,
   type GetPagesMetaQuery,
@@ -9,7 +7,7 @@ import { client } from "../gqlClient.js";
 
 export const getPagesMeta = async (): Promise<{
   data: GetPagesMetaQuery["_allPagesMeta"] | null | undefined;
-  error?: CombinedError | unknown;
+  error?: unknown;
 }> => {
   try {
     const { data, error } = await client.query<GetPagesMetaQuery, GetPagesMetaQueryVariables>(

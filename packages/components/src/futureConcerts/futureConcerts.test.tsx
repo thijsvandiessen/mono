@@ -16,8 +16,8 @@ vi.mock("@mono/data", async () => {
   };
 });
 
-vi.mock("../concertListItem/index.js", () => {
-  const originalModule = vi.importActual<typeof import("../concertListItem/index.js")>(
+vi.mock("../concertListItem/index.js", async () => {
+  const originalModule = await vi.importActual<typeof import("../concertListItem/index.js")>(
     "../concertListItem/index.js",
   );
   return {

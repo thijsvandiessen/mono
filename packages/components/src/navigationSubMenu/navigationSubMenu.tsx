@@ -81,6 +81,8 @@ export const NavigationSubMenu = ({ label, item }: SubMenuProps) => {
   if (!label) return null;
 
   return (
+    // Hover and focus-leave only add to the button, which is the keyboard and screen-reader control.
+    // oxlint-disable-next-line jsx-a11y/no-noninteractive-element-interactions
     <li
       className={classNames(styles.listItem)}
       ref={ref}
