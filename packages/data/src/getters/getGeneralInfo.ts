@@ -1,12 +1,13 @@
+import type { DocumentInput } from "@urql/core";
+
+import { navigationFormatter } from "../formatters/index.js";
 import {
   GetGeneralInfoDocument,
   type GetGeneralInfoQuery,
   type GetGeneralInfoQueryVariables,
 } from "../generated/graphql.js";
-import type { DocumentInput } from "@urql/core";
-import type { NavigationData } from "../types/navigation.js";
 import { client } from "../gqlClient.js";
-import { navigationFormatter } from "../formatters/index.js";
+import type { NavigationData } from "../types/navigation.js";
 
 const emptyNavigation: NavigationData = {
   id: "",

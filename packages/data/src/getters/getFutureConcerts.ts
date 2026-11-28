@@ -1,13 +1,14 @@
+import type { CombinedError } from "@urql/core";
+
+import { concertsFormatter } from "../formatters/index.js";
 import {
   ConcertModelOrderBy,
   GetFutureConcertsDocument,
   type GetFutureConcertsQuery,
   type GetFutureConcertsQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
-import type { Concert } from "../types/concert.js";
 import { client } from "../gqlClient.js";
-import { concertsFormatter } from "../formatters/index.js";
+import type { Concert } from "../types/concert.js";
 
 interface Props extends GetFutureConcertsQueryVariables {
   skip: number;

@@ -1,7 +1,8 @@
-import { describe, expect, it } from "vitest";
 import type { Concert } from "@mono/data";
-import { concertEvents } from "./concertStructuredData.jsx";
+import { describe, expect, it } from "vitest";
+
 import { featuredLocation } from "./concertSeo.js";
+import { concertEvents } from "./concertStructuredData.jsx";
 
 const location = (id: string, startTime: string | null, extra: object = {}) => ({
   id,

@@ -1,5 +1,8 @@
 "use client";
 
+import type { NavigationItem } from "@mono/data";
+import { useEscapeKey, useOutsideClick } from "@mono/hooks";
+import classNames from "classnames";
 import React, {
   type FocusEvent,
   type PointerEvent,
@@ -8,11 +11,10 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { useEscapeKey, useOutsideClick } from "@mono/hooks";
-import type { NavigationItem } from "@mono/data";
+
 import { NavigationSubMenuItem } from "../navigationSubMenuItem/index.js";
 import type { SubMenuProps } from "./navigationSubMenu.types.js";
-import classNames from "classnames";
+
 import styles from "./styles.module.scss";
 
 // Grace period before a hover-opened menu closes, so a pointer that briefly

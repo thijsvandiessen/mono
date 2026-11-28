@@ -1,6 +1,7 @@
+import { z } from "zod";
+
 import type { ConcertPageSeoFragment, PageDetailSeoFragment } from "../generated/graphql.js";
 import type { SiteMetadata } from "./siteMetadata/metadata.type.js";
-import { z } from "zod";
 
 const metaTitleSchema = z.string();
 

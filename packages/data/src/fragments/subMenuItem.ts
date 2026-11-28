@@ -1,4 +1,5 @@
 import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type { SubmenuItemFragment } from "../generated/graphql.js";
 import { menuItem } from "./menuItem.js";
 

@@ -1,3 +1,4 @@
+import { metadataFormatter } from "../formatters/index.js";
 import {
   GetPageSeoDocument,
   type GetPageSeoQuery,
@@ -5,7 +6,6 @@ import {
 } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import { getSiteMetadata } from "./getSiteMetadata.js";
-import { metadataFormatter } from "../formatters/index.js";
 
 export const getPageSeo = async ({ slug }: GetPageSeoQueryVariables) => {
   const { metadata } = await getSiteMetadata();

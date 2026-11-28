@@ -1,6 +1,6 @@
 import type { GetSiteMetadataQuery } from "../../generated/graphql.js";
-import type { SiteMetadata } from "./metadata.type.js";
 import { getSocials } from "./getSocials.js";
+import type { SiteMetadata } from "./metadata.type.js";
 import { siteMetadataSchema } from "./schema.js";
 
 export const formatSiteMetadata = (data?: GetSiteMetadataQuery["general"]): SiteMetadata => {

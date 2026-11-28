@@ -1,5 +1,6 @@
-import type { ImageFragment, ResponsiveImageFragment } from "../generated/graphql.js";
 import { type TypedDocumentNode, gql } from "@urql/core";
+
+import type { ImageFragment, ResponsiveImageFragment } from "../generated/graphql.js";
 import { identifiable } from "./identifiable.js";
 
 export const responsiveImage: TypedDocumentNode<ResponsiveImageFragment> = gql`

@@ -1,7 +1,7 @@
-import type { Metadata, Viewport } from "next";
 import { ConcertArchivePage } from "@mono/components";
 import { getPageSeo } from "@mono/data";
 import { viewport } from "@mono/utils";
+import type { Metadata, Viewport } from "next";
 
 const pageSlug = "concert-archief";
 

@@ -1,6 +1,6 @@
+import { LocationView } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { LocationView } from "@mono/components";
 
 type LocationData = ComponentProps<typeof LocationView>["data"];
 
