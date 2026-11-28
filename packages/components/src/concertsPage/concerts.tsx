@@ -1,7 +1,9 @@
 import type { Concert } from "@mono/data";
-import { ConcertListItem } from "../concertListItem/index.js";
-import type { ReactNode } from "react";
 import classNames from "classnames";
+import type { ReactNode } from "react";
+
+import { ConcertListItem } from "../concertListItem/index.js";
+
 import styles from "./styles.module.scss";
 
 export interface ConcertsProps {

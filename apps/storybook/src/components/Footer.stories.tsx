@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { NavigationData, SiteMetadata } from "@mono/data";
 import { Footer } from "@mono/components";
+import type { NavigationData, SiteMetadata } from "@mono/data";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const mockNavigationData: NavigationData = {
   id: "navigation",

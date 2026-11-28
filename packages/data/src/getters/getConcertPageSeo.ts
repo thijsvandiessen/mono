@@ -1,12 +1,13 @@
+import { slugFormatter } from "@mono/utils";
+
+import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
 import {
   GetConcertSeoDocument,
   type GetConcertSeoQuery,
   type GetConcertSeoQueryVariables,
 } from "../generated/graphql.js";
-import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
 import { client } from "../gqlClient.js";
 import { getSiteMetadata } from "./getSiteMetadata.js";
-import { slugFormatter } from "@mono/utils";
 
 interface Props extends GetConcertSeoQueryVariables {
   /** Description and image to use when the concert has no SEO fields filled in. */

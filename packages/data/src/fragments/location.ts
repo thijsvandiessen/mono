@@ -1,4 +1,5 @@
 import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type { LocationFragment } from "../generated/graphql.js";
 import { coordinates } from "./coordinates.js";
 

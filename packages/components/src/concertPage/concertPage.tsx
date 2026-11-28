@@ -1,12 +1,14 @@
-import { Image, notFound } from "@mono/next-js";
 import { getConcertPage, getSiteMetadata } from "@mono/data";
+import { Image, notFound } from "@mono/next-js";
+import classNames from "classnames";
+import { getTranslations } from "next-intl/server";
+
 import { ConcertListItem } from "../concertListItem/index.js";
-import { ConcertStructuredData } from "./concertStructuredData.jsx";
 import { LocationDetail } from "../locationDetail/index.js";
 import { PageContent } from "../pageContent/index.js";
-import classNames from "classnames";
 import { getConcertDescription } from "./concertSeo.js";
-import { getTranslations } from "next-intl/server";
+import { ConcertStructuredData } from "./concertStructuredData.jsx";
+
 import styles from "./styles.module.scss";
 
 export interface Props {

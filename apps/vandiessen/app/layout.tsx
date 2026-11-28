@@ -1,6 +1,6 @@
 import "./globals.css";
-import { Lato } from "next/font/google";
 import type { Metadata } from "next";
+import { Lato } from "next/font/google";
 import { type ReactNode } from "react";
 
 const font = Lato({

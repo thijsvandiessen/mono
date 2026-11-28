@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
 import { useTranslations } from "next-intl";
+import { useEffect } from "react";
 
 export const ErrorMessage = ({ error, reset }: { error: Error; reset: () => void }) => {
   const t = useTranslations("ErrorMessage");

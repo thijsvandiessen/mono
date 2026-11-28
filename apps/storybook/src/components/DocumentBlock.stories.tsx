@@ -1,6 +1,6 @@
+import { DocumentBlock } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { DocumentBlock } from "@mono/components";
 
 type DocumentRecord = ComponentProps<typeof DocumentBlock>["record"];
 

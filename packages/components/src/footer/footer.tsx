@@ -1,9 +1,10 @@
 import { type NavigationData, type SiteMetadata } from "@mono/data";
 import { Link } from "@mono/next-js";
-import classNames from "classnames";
 import { slugFormatter } from "@mono/utils";
-import styles from "./styles.module.scss";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+
+import styles from "./styles.module.scss";
 
 interface Props {
   data: NavigationData;

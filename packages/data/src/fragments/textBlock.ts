@@ -1,3 +1,5 @@
+import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type {
   LeftContentFragment,
   RightContentFragment,
@@ -5,11 +7,10 @@ import type {
   TextBlockFragment,
   TwoColumFragment,
 } from "../generated/graphql.js";
-import { type TypedDocumentNode, gql } from "@urql/core";
-import { document, image } from "./image.js";
 import { callToAction } from "./callToAction.js";
 import { concertLink } from "./concertLink.js";
 import { identifiable } from "./identifiable.js";
+import { document, image } from "./image.js";
 import { pageLink } from "./pageLink.js";
 import { video } from "./video.js";
 

@@ -1,11 +1,12 @@
-import type { Concert } from "../../types/concert.js";
-import type { ConcertDetailFragment } from "../../generated/graphql.js";
-import type { Location } from "../../types/location.js";
-import { concertSchema } from "../schemas.js";
-import { formatCloudinaryImage } from "../formatCloudinaryImage.js";
-import { isOfTypeCloudinaryAsset } from "../../types/image.js";
-import { locationItemFormatter } from "../location/locationItem.js";
 import { slugFormatter } from "@mono/utils";
+
+import type { ConcertDetailFragment } from "../../generated/graphql.js";
+import type { Concert } from "../../types/concert.js";
+import { isOfTypeCloudinaryAsset } from "../../types/image.js";
+import type { Location } from "../../types/location.js";
+import { formatCloudinaryImage } from "../formatCloudinaryImage.js";
+import { locationItemFormatter } from "../location/locationItem.js";
+import { concertSchema } from "../schemas.js";
 
 export const concertFormatter = (concert?: ConcertDetailFragment): Concert | undefined => {
   if (!concert?.title) return;

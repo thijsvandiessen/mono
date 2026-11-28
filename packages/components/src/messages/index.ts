@@ -1,7 +1,6 @@
 import "./appConfig.js";
-
-import { type Messages, nl } from "./nl.js";
 import { en } from "./en.js";
+import { type Messages, nl } from "./nl.js";
 
 export type { Messages } from "./nl.js";
 

@@ -1,11 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, screen } from "@testing-library/react";
-import { LoadMoreConcerts } from "./loadMoreConcerts.jsx";
-import React from "react";
 import { getConcerts } from "@mono/data";
-import { mockConcert } from "./mocks/mockConcerts.js";
-import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { useLoadMoreConcerts } from "@mono/hooks";
+import { fireEvent, screen } from "@testing-library/react";
+import React from "react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { LoadMoreConcerts } from "./loadMoreConcerts.jsx";
+import { mockConcert } from "./mocks/mockConcerts.js";
 
 vi.mock("@mono/data", () => {
   return {
