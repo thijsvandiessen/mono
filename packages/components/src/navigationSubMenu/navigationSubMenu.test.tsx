@@ -6,13 +6,11 @@ import { NavigationSubMenu } from "./index.js";
 import { mockData } from "./mocks/mockData.js";
 
 vi.mock("../navigationSubMenuItem/index.js", () => ({
-  __esModule: true,
   NavigationSubMenuItem: () => <li>[NavigationSubMenuItem]</li>,
 }));
 
 vi.mock("@mono/next-js", () => {
   return {
-    _esModule: true,
     Link: vi.fn(({ href, onClick, className, children }) => (
       <a className={className} href={href} onClick={onClick}>
         {children}
@@ -22,7 +20,6 @@ vi.mock("@mono/next-js", () => {
 });
 
 vi.mock("@mono/hooks", () => ({
-  __esModule: true,
   useEscapeKey: vi.fn(),
   useOutsideClick: vi.fn(),
 }));

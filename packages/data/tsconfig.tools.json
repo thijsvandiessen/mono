@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "@mono/typescript-config",
+  // Type-checks config files outside src/ (such as codegen.ts) that the
+  // package build leaves out. Emits nothing.
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "noEmit": true
+  },
+  "include": ["codegen.ts"]
+}

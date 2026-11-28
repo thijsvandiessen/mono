@@ -6,14 +6,12 @@ import { DefaultLayout } from "./defaultLayout.jsx";
 
 vi.mock("../navigation/index.js", () => {
   return {
-    _esModule: true,
     Navigation: vi.fn(() => <nav>[Navigation]</nav>),
   };
 });
 
 vi.mock("../footer/index.js", () => {
   return {
-    _esModule: true,
     Footer: vi.fn(() => <footer>[Footer]</footer>),
   };
 });
