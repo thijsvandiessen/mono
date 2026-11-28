@@ -3,7 +3,7 @@ export { formatCloudinaryImage } from "./formatCloudinaryImage.js";
 export { navigationFormatter } from "./navigation/navigation.js";
 export type { SiteMetadata } from "./siteMetadata/metadata.type.js";
 export { concertFormatter } from "./concert/concert.js";
-export { metadataFormatter } from "./metadata/metadata.js";
+export { type MetadataFallback, metadataFormatter } from "./metadata/metadata.js";
 export { concertUrlFormatter } from "./concert/concertUrlFormatter.js";
 export { concertsFormatter } from "./concert/concerts.js";
 export { locationsFormatter } from "./location/locations.js";

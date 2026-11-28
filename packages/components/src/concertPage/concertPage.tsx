@@ -1,9 +1,11 @@
 import { Image, notFound } from "@mono/next-js";
+import { getConcertPage, getSiteMetadata } from "@mono/data";
 import { ConcertListItem } from "../concertListItem/index.js";
+import { ConcertStructuredData } from "./concertStructuredData.jsx";
 import { LocationDetail } from "../locationDetail/index.js";
 import { PageContent } from "../pageContent/index.js";
 import classNames from "classnames";
-import { getConcertPage } from "@mono/data";
+import { getConcertDescription } from "./concertSeo.js";
 import { getTranslations } from "next-intl/server";
 import styles from "./styles.module.scss";
 
@@ -12,12 +14,14 @@ export interface Props {
 }
 
 export const ConcertPage = async ({ slug }: Props) => {
-  const { data } = await getConcertPage({ slug });
+  const [{ data }, { metadata }] = await Promise.all([getConcertPage({ slug }), getSiteMetadata()]);
   const t = await getTranslations("ConcertPage");
   if (!data) return notFound();
+  const description = await getConcertDescription(data, metadata.title);
 
   return (
     <article className={styles.root}>
+      <ConcertStructuredData concert={data} description={description} siteMetadata={metadata} />
       <header className={classNames(styles.header)}>
         <h1 className={classNames(styles.headerTitle)}>{data.title}</h1>
       </header>

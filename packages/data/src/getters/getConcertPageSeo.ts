@@ -3,12 +3,17 @@ import {
   type GetConcertSeoQuery,
   type GetConcertSeoQueryVariables,
 } from "../generated/graphql.js";
+import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
 import { client } from "../gqlClient.js";
 import { getSiteMetadata } from "./getSiteMetadata.js";
-import { metadataFormatter } from "../formatters/index.js";
 import { slugFormatter } from "@mono/utils";
 
-export const getConcertPageSeo = async ({ slug }: GetConcertSeoQueryVariables) => {
+interface Props extends GetConcertSeoQueryVariables {
+  /** Description and image to use when the concert has no SEO fields filled in. */
+  fallback?: MetadataFallback;
+}
+
+export const getConcertPageSeo = async ({ slug, fallback }: Props) => {
   const { metadata } = await getSiteMetadata();
 
   try {
@@ -18,15 +23,16 @@ export const getConcertPageSeo = async ({ slug }: GetConcertSeoQueryVariables) =
     );
 
     return {
-      data: await metadataFormatter(
+      data: metadataFormatter(
         data?.concert ?? undefined,
         metadata,
         slugFormatter({ slug, prefix: "/concerten" }),
+        fallback,
       ),
       error,
     };
   } catch (error) {
     if (error instanceof Error) console.log(error.message);
-    return { data: await metadataFormatter(undefined, metadata, slug), error };
+    return { data: metadataFormatter(undefined, metadata, slug, fallback), error };
   }
 };

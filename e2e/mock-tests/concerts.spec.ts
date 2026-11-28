@@ -1,12 +1,23 @@
 import { expect, test } from "./fixtures.ts";
 
 test.describe("concerts", () => {
-  test("lists every concert from the mock backend", async ({ page }) => {
+  test("lists only upcoming concerts", async ({ page }) => {
     await page.goto("/concerten");
 
     await expect(page).toHaveTitle("Concerten | Lundi Bleu - Strijkorkest");
     await expect(page.getByRole("link", { name: "Voorjaarsconcert" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Winterconcert" })).toHaveCount(0);
+  });
+
+  test("lists past concerts in the archive", async ({ page }) => {
+    await page.goto("/concerten");
+
+    await page.getByRole("link", { name: "Bekijk eerder gespeelde concerten" }).click();
+
+    await expect(page).toHaveURL(/\/concert-archief$/);
+    await expect(page).toHaveTitle("Concertarchief | Lundi Bleu - Strijkorkest");
     await expect(page.getByRole("link", { name: "Winterconcert" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Voorjaarsconcert" })).toHaveCount(0);
     await expect(page.getByText("Concert voorbij")).toBeVisible();
   });
 
