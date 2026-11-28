@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "vitest", "promise"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "vitest", "promise", "jsx-a11y"],
   "categories": {
     "correctness": "error"
   },
@@ -94,6 +94,8 @@
     "react/self-closing-comp": "error",
     "promise/prefer-catch": "error",
     "react/exhaustive-effect-dependencies": "error",
+    "jsx_a11y/anchor-ambiguous-text": "error",
+    "jsx_a11y/prefer-tag-over-role": "error",
     "sort-imports": [
       "warn",
       {
@@ -113,7 +115,7 @@
         "apps/vandiessen/**",
         "packages/next-js/**"
       ],
-      "plugins": ["nextjs", "jsx-a11y"]
+      "plugins": ["nextjs"]
     }
   ],
   "ignorePatterns": [
