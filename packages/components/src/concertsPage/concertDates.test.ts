@@ -90,7 +90,8 @@ describe("pastConcerts", () => {
       concert("tour", ["2026-05-01T20:00:00Z", "2026-06-10T20:00:00Z"]),
     ];
     const listed = [...ids(upcomingConcerts(all, now)), ...ids(pastConcerts(all, now))];
-    expect(listed.toSorted()).toEqual(ids(all).toSorted());
+    const byId = (a: string, b: string) => a.localeCompare(b);
+    expect(listed.toSorted(byId)).toEqual(ids(all).toSorted(byId));
   });
 
   it("puts the most recently played concert first", () => {
