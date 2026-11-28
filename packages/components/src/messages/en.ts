@@ -37,11 +37,6 @@ export const en: Messages = {
     navigation: "Navigation",
     followUs: "Follow us",
   },
-  LoadMoreConcerts: {
-    progress: "{shown} of {total} concerts",
-    error: "Loading more concerts failed.",
-    retry: "Try again",
-  },
   MobileMenu: {
     open: "Menu",
     close: "Close menu",

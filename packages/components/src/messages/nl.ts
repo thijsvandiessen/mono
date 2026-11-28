@@ -39,11 +39,6 @@ export const nl = {
     navigation: "Navigatie",
     followUs: "Volg ons",
   },
-  LoadMoreConcerts: {
-    progress: "{shown} van {total} concerten",
-    error: "Het laden van meer concerten is mislukt.",
-    retry: "Opnieuw proberen",
-  },
   MobileMenu: {
     open: "Menu",
     close: "Sluit menu",
