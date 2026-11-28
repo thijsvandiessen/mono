@@ -1,7 +1,7 @@
 import type { Client } from "@datocms/cma-client-node";
 import fs from "node:fs/promises";
-import path from "node:path";
 import { modelsDir } from "./modelsDir.js";
+import path from "node:path";
 import { validateAndTransform } from "./validators/itemType.js";
 
 export const createModels = async (client: Client) => {
