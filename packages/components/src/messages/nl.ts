@@ -41,6 +41,8 @@ export const nl = {
   },
   LoadMoreConcerts: {
     progress: "{shown} van {total} concerten",
+    error: "Het laden van meer concerten is mislukt.",
+    retry: "Opnieuw proberen",
   },
   MobileMenu: {
     open: "Menu",
