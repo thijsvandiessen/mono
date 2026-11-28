@@ -6,7 +6,6 @@ import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 
 vi.mock("@mono/next-js", () => {
   return {
-    _esModule: true,
     Link: vi.fn(({ href, onClick, className, children }) => (
       <a className={className} href={href} onClick={onClick}>
         {children}

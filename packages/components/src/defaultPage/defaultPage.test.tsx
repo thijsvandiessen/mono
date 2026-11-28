@@ -9,7 +9,6 @@ vi.mock("../navigation/index.js", async () => {
   const originalModule =
     await vi.importActual<typeof import("../navigation/index.js")>("../navigation/index.js");
   return {
-    __esModule: true,
     ...originalModule,
     Navigation: vi.fn(() => <div>[Navigation]</div>),
   };
@@ -18,7 +17,6 @@ vi.mock("../navigation/index.js", async () => {
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     getPage: vi.fn(),
   };

@@ -10,7 +10,6 @@ import { mockConcert } from "./mocks/mockConcerts.js";
 vi.mock("@mono/data", async () => {
   const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     getFutureConcerts: vi.fn(),
   };
@@ -21,7 +20,6 @@ vi.mock("../concertListItem/index.js", async () => {
     "../concertListItem/index.js",
   );
   return {
-    __esModule: true,
     ...originalModule,
     ConcertListItem: ({ data }: ConcertListItemProps) => (
       <div>
