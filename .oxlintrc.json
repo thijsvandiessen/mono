@@ -10,10 +10,10 @@
     "es2025": true
   },
   "rules": {
-    "require-await": "warn",
-    "no-unused-vars": "warn",
+    "require-await": "error",
+    "no-unused-vars": "error",
     "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn",
+    "react/exhaustive-deps": "error",
     "react/react-in-jsx-scope": "off",
     "vitest/require-mock-type-parameters": "off",
     "no-var": "error",
