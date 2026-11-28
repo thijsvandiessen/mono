@@ -39,7 +39,7 @@ export const NavigationSubMenu = ({ label, item }: SubMenuProps) => {
     setState("closed");
   };
 
-  useEffect(() => cancelClose, []);
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
 
   const ref = useOutsideClick<HTMLLIElement>(close);
   useEscapeKey(() => {

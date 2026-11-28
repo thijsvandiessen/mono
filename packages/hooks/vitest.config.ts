@@ -1,9 +1,8 @@
 import { configDefaults, defineConfig } from "vitest/config";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
 import react from "@vitejs/plugin-react";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __dirname = import.meta.dirname;
 
 export default defineConfig({
   plugins: [react()],

@@ -2,7 +2,7 @@ import type { Concert } from "@mono/data";
 
 const startTimes = (concert: Concert): number[] =>
   concert.locations
-    .map((location) => (location.startTime ? new Date(location.startTime).getTime() : NaN))
+    .map((location) => (location.startTime ? new Date(location.startTime).getTime() : Number.NaN))
     .filter((time) => !Number.isNaN(time));
 
 /**
