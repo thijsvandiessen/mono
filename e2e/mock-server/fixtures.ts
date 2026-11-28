@@ -179,6 +179,21 @@ export const general = {
       label: "Contact",
       link: pageLink("contact"),
     },
+    {
+      __typename: "SubmenuItemRecord",
+      id: "menu-orkest",
+      ...timestamps,
+      label: "Het orkest",
+      menu: [
+        {
+          __typename: "MenuItemRecord",
+          id: "menu-orkest-contact",
+          ...timestamps,
+          label: "Neem contact op",
+          link: pageLink("contact"),
+        },
+      ],
+    },
   ],
 };
 
