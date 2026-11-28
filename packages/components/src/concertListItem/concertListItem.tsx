@@ -1,10 +1,12 @@
+import type { Concert } from "@mono/data";
 import { Image, Link } from "@mono/next-js";
 import { dateIsInThePast, formatDate } from "@mono/utils";
-import { ArrowRight } from "../icons/index.js";
-import type { Concert } from "@mono/data";
 import classNames from "classnames";
-import styles from "./styles.module.scss";
 import { useTranslations } from "next-intl";
+
+import { ArrowRight } from "../icons/index.js";
+
+import styles from "./styles.module.scss";
 
 export interface Props {
   data: Concert;

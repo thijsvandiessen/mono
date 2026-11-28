@@ -1,7 +1,8 @@
-import { Image } from "@mono/next-js";
 import type { ImageSchema } from "@mono/data";
-import { type ReactNode } from "react";
+import { Image } from "@mono/next-js";
 import classNames from "classnames";
+import { type ReactNode } from "react";
+
 import styles from "./styles.module.scss";
 
 interface Props {

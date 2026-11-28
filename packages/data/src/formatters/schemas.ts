@@ -1,5 +1,6 @@
-import type { Concert } from "../types/concert.js";
 import { z } from "zod";
+
+import type { Concert } from "../types/concert.js";
 
 export const locationSchema = z.object({
   id: z.string(),

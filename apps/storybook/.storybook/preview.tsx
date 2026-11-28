@@ -1,6 +1,6 @@
 import { type Locale, locales, messages } from "@mono/components";
-import { NextIntlClientProvider } from "next-intl";
 import type { Preview } from "@storybook/react-vite";
+import { NextIntlClientProvider } from "next-intl";
 
 const preview: Preview = {
   parameters: {

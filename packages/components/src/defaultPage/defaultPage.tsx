@@ -1,6 +1,7 @@
-import { PageContent } from "../pageContent/index.js";
 import { getPage } from "@mono/data";
 import { notFound } from "@mono/next-js";
+
+import { PageContent } from "../pageContent/index.js";
 
 export interface Props {
   slug: string;

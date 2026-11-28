@@ -1,6 +1,7 @@
-import { configDefaults, defineConfig } from "vitest/config";
 import path from "node:path";
+
 import react from "@vitejs/plugin-react";
+import { configDefaults, defineConfig } from "vitest/config";
 
 const __dirname = import.meta.dirname;
 

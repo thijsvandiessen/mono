@@ -1,7 +1,8 @@
-import type { ConcertPageSeoFragment, PageDetailSeoFragment } from "../../generated/graphql.js";
 import type { Metadata } from "@mono/next-js";
-import type { SiteMetadata } from "../siteMetadata/metadata.type.js";
+
+import type { ConcertPageSeoFragment, PageDetailSeoFragment } from "../../generated/graphql.js";
 import { metaTitleFormatter } from "../metaTitleFormatter.js";
+import type { SiteMetadata } from "../siteMetadata/metadata.type.js";
 import { metadataSchema } from "./schema.js";
 
 /** Used when the CMS has no SEO description or social image for the page. */

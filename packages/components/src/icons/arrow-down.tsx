@@ -1,4 +1,5 @@
 import classNames from "classnames";
+
 import styles from "./styles.module.scss";
 
 export const ArrowDown = ({ className }: { className?: string }) => (

@@ -1,4 +1,5 @@
 import { LogLevel, buildClient } from "@datocms/cma-client-node";
+
 import { downloadModels } from "./downloadModels.js";
 
 export async function run() {

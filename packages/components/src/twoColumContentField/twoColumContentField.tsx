@@ -1,7 +1,8 @@
-import { ContentField } from "../contentField/index.js";
 import type { TwoColumFragment } from "@mono/data";
 import classNames from "classnames";
 import { isCdaStructuredTextValue } from "datocms-structured-text-utils";
+
+import { ContentField } from "../contentField/index.js";
 
 import styles from "./styles.module.scss";
 

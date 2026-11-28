@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server.js";
 import { revalidateTag } from "next/cache.js";
+import { NextResponse } from "next/server.js";
 
 async function revalidate() {
   revalidateTag("site-content", "max");
