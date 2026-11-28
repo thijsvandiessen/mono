@@ -10,11 +10,7 @@ export const useIntersectionObserver = ({ enabled, ref, options }: Props) => {
   const [entry, setEntry] = useState<IntersectionObserverEntry | undefined>();
 
   useEffect(() => {
-    if (globalThis.window === undefined) return;
-    if (!enabled) return;
-    if (!ref?.current) return;
-    const hasIOSupport = !!globalThis.window.IntersectionObserver;
-    if (!hasIOSupport || !ref.current) return;
+    if (!enabled || !ref.current || !("IntersectionObserver" in globalThis)) return;
 
     const observer = new IntersectionObserver(([entry]) => setEntry(entry), options);
 
