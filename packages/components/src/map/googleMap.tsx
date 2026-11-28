@@ -1,31 +1,12 @@
 "use client";
 import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
 import React, { useMemo } from "react";
+import type { Props } from "./map.jsx";
 import { initMap } from "./initMap.js";
 
-export interface Pin {
-  lat: number;
-  lng: number;
-  title: string;
-  description: string;
-}
-
-interface Dimensions {
-  width: string; // css unit
-  height: string; // css unit
-}
-
-export interface Props {
-  id: string;
-  pin: Pin;
-  googleMapsApiKey: string;
-  // Cloud-console Map ID. Required by AdvancedMarkerElement; falls back to
-  // Google's demo id, which is watermarked and meant for development only.
-  mapId?: string;
-  dimensions: Dimensions;
-}
-
-export const Map = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) => {
+// Loaded lazily by `Map` once it scrolls into view, so this module and the
+// Google Maps script stay out of the initial bundle.
+const GoogleMapView = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) => {
   const { isLoaded } = useJsApiLoader({
     id,
     googleMapsApiKey,
@@ -68,3 +49,5 @@ export const Map = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) => 
     />
   );
 };
+
+export default GoogleMapView;
