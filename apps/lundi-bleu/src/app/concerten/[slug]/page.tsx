@@ -1,6 +1,6 @@
 import { ConcertPage, getConcertMetadata } from "@mono/components";
-import type { Metadata, Viewport } from "next";
 import { viewport } from "@mono/utils";
+import type { Metadata, Viewport } from "next";
 
 interface PageProps {
   params: Promise<{ slug: string }>;

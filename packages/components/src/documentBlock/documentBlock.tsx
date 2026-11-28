@@ -3,12 +3,14 @@ import {
   formatCloudinaryDocument,
   isOfTypeCloudinaryAsset,
 } from "@mono/data";
-import { ArrowDown } from "../icons/index.js";
-import { Button } from "../button/index.js";
-import classNames from "classnames";
 import { formatBytes } from "@mono/utils";
-import styles from "./styles.module.scss";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+
+import { Button } from "../button/index.js";
+import { ArrowDown } from "../icons/index.js";
+
+import styles from "./styles.module.scss";
 
 interface Props {
   record: DocumentFragment;

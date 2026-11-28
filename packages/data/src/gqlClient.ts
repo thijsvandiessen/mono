@@ -1,7 +1,8 @@
 import { Client, fetchExchange, mapExchange } from "@urql/core";
+import { retryExchange } from "@urql/exchange-retry";
+
 import cacheExchange from "./cacheExchange.js";
 import { linkConfig } from "./linkConfig.js";
-import { retryExchange } from "@urql/exchange-retry";
 import { retryExchangeOptions } from "./retryExchange.js";
 
 export const client = new Client({

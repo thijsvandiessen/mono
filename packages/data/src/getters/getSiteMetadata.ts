@@ -1,11 +1,12 @@
+import type { CombinedError } from "@urql/core";
+
+import { formatSiteMetadata } from "../formatters/index.js";
 import {
   GetSiteMetadataDocument,
   type GetSiteMetadataQuery,
   type GetSiteMetadataQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
 import { client } from "../index.js";
-import { formatSiteMetadata } from "../formatters/index.js";
 
 export const getSiteMetadata = async (): Promise<{
   metadata: ReturnType<typeof formatSiteMetadata>;

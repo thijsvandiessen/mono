@@ -1,6 +1,7 @@
-import { describe, expect, it, vi } from "vitest";
-import { renderHook, waitFor } from "@testing-library/react";
 import { getLocation } from "@mono/data";
+import { renderHook, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
 import { useLocation } from "./useLocation.js";
 
 vi.mock("@mono/data", () => {

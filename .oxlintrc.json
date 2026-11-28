@@ -93,17 +93,7 @@
     "react/jsx-no-useless-fragment": "error",
     "react/self-closing-comp": "error",
     "promise/prefer-catch": "error",
-    "react/exhaustive-effect-dependencies": "error",
-    "sort-imports": [
-      "warn",
-      {
-        "ignoreCase": false,
-        "ignoreDeclarationSort": false,
-        "ignoreMemberSort": false,
-        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"],
-        "allowSeparatedGroups": false
-      }
-    ]
+    "react/exhaustive-effect-dependencies": "error"
   },
   "overrides": [
     {

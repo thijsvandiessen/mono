@@ -4,7 +4,6 @@ import type {
   SubmenuItemFragment,
 } from "../../generated/graphql.js";
 import type { NavigationData, NavigationItem, SubMenuItem } from "../../types/navigation.js";
-
 import { navigationDataSchema, navigationItemSchema, navigationSubMenuSchema } from "./schema.js";
 
 const navigationItemFormatter = (item: MenuItemFragment): NavigationItem => {

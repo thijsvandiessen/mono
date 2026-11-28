@@ -1,12 +1,12 @@
+import { concertsFormatter } from "../formatters/index.js";
 import {
   ConcertModelOrderBy,
   GetConcertsDocument,
   type GetConcertsQuery,
   type GetConcertsQueryVariables,
 } from "../generated/graphql.js";
-import type { Concert } from "../types/concert.js";
 import { client } from "../gqlClient.js";
-import { concertsFormatter } from "../formatters/index.js";
+import type { Concert } from "../types/concert.js";
 
 export const getConcerts = async ({
   skip,

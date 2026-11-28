@@ -1,4 +1,5 @@
 import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type { SeoSettingsFragment } from "../generated/graphql.js";
 import { seoField } from "./seoField.js";
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { locales, messages } from "./index.js";
 
 const keysOf = (value: object, prefix = ""): string[] =>

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { GetPageSeoDocument } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import { getPageSeo } from "./getPageSeo.js";

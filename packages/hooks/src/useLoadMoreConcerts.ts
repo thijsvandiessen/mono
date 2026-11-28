@@ -1,5 +1,6 @@
 import { type Concert, ConcertModelOrderBy, getConcerts } from "@mono/data";
 import { useEffect, useRef, useState } from "react";
+
 import { useIntersectionObserver } from "./useIntersectionObserver.js";
 
 interface Props {

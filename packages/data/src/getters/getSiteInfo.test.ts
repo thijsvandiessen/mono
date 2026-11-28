@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { GetSiteInfoDocument } from "../generated/graphql.js";
 import { client } from "../index.js";
 import { getSiteInfo } from "./getSiteInfo.js";

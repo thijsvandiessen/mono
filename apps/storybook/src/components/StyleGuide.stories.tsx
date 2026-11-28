@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StyleGuide } from "@mono/components";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof StyleGuide> = {
   title: "Components/StyleGuide",

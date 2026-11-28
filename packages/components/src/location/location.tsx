@@ -1,5 +1,6 @@
-import { LocationView } from "./locationView.jsx";
 import { getLocation } from "@mono/data";
+
+import { LocationView } from "./locationView.jsx";
 
 export interface Props {
   id: string;

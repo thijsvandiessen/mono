@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { GetConcertPageDocument } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import { getConcertPage } from "./getConcertPage.js";

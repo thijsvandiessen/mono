@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import type { GeneralInfoFragment } from "../../generated/graphql.js";
 import { ZodError } from "zod";
+
+import type { GeneralInfoFragment } from "../../generated/graphql.js";
 import { navigationFormatter } from "./navigation.js";
 
 describe("navigationFormatter", () => {

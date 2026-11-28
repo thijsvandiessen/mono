@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 /*
  * A small stand-in for the DatoCMS GraphQL API.
  *
@@ -7,9 +8,10 @@
  * NEXT_PUBLIC_DATOCMS_GRAPHQL_URL=http://127.0.0.1:4010/
  */
 import { type IncomingMessage, type ServerResponse, createServer } from "node:http";
+
 import { buildSchema, graphql } from "graphql";
+
 import { concerts, general, locations, pages, site } from "./fixtures.ts";
-import { readFileSync } from "node:fs";
 
 const port = Number(process.env.MOCK_GRAPHQL_PORT ?? 4010);
 

@@ -1,5 +1,5 @@
-import { type CloudinaryAsset, CloudinaryAssetSchema } from "../types/image.schema.js";
 import type { ImageSchema } from "../types/image.js";
+import { type CloudinaryAsset, CloudinaryAssetSchema } from "../types/image.schema.js";
 import { imageSchema } from "./schemas.js";
 
 /*

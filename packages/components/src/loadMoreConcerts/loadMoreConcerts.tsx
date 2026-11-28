@@ -1,10 +1,12 @@
 "use client";
 
-import { ConcertListItem } from "../concertListItem/index.js";
-import React from "react";
-import styles from "./styles.module.scss";
 import { useLoadMoreConcerts } from "@mono/hooks";
 import { useTranslations } from "next-intl";
+import React from "react";
+
+import { ConcertListItem } from "../concertListItem/index.js";
+
+import styles from "./styles.module.scss";
 
 export interface Props {
   initialSkip: number;

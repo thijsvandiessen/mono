@@ -1,6 +1,7 @@
-import { describe, expect, it } from "vitest";
-import { pastConcerts, upcomingConcerts } from "./concertDates.js";
 import type { Concert } from "@mono/data";
+import { describe, expect, it } from "vitest";
+
+import { pastConcerts, upcomingConcerts } from "./concertDates.js";
 
 const concert = (id: string, startTimes: (string | null)[]): Concert => ({
   id,
