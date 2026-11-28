@@ -3,7 +3,7 @@ import { type RetryExchangeOptions } from "@urql/exchange-retry";
 
 export const retryExchangeOptions: RetryExchangeOptions = {
   initialDelayMs: 3000,
-  maxDelayMs: 15000,
+  maxDelayMs: 15_000,
   randomDelay: true,
   maxNumberAttempts: 2,
   retryIf: (error: CombinedError) => {

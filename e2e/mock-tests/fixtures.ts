@@ -29,4 +29,4 @@ export const test = base.extend<{ blockedRequests: string[] }>({
   ],
 });
 
-export { expect };
+export { expect } from "@playwright/test";

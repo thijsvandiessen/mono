@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export const useEscapeKey = (callback: () => void) => {
   useEffect(() => {
-    if (typeof globalThis.window === "undefined") return;
+    if (globalThis.window === undefined) return;
 
     function checkKeyPress(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
