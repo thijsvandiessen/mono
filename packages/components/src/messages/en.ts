@@ -11,6 +11,15 @@ export const en: Messages = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertsPage: {
+    upcoming: "Upcoming concerts",
+    noUpcoming: "There are no concerts scheduled at the moment. Check back soon!",
+    archiveLink: "See concerts we played before",
+  },
+  ConcertArchivePage: {
+    past: "Played before",
+    noPast: "There are no concerts in the archive yet.",
+  },
   DocumentBlock: {
     title: "document",
     download: "Download document",
@@ -41,10 +50,6 @@ export const en: Messages = {
   },
   PageContent: {
     unknownComponent: "This component does not exist",
-  },
-  UpcomingConcerts: {
-    upcoming: "Upcoming concerts",
-    other: "Other concerts",
   },
   VideoPlaceholder: {
     play: "Play video",

@@ -13,6 +13,15 @@ export const nl = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertsPage: {
+    upcoming: "Aankomende concerten",
+    noUpcoming: "Er staan op dit moment geen concerten gepland. Kom binnenkort terug!",
+    archiveLink: "Bekijk eerder gespeelde concerten",
+  },
+  ConcertArchivePage: {
+    past: "Eerder gespeeld",
+    noPast: "Er staan nog geen concerten in het archief.",
+  },
   DocumentBlock: {
     title: "document",
     download: "Download document",
@@ -43,10 +52,6 @@ export const nl = {
   },
   PageContent: {
     unknownComponent: "Dit onderdeel bestaat niet",
-  },
-  UpcomingConcerts: {
-    upcoming: "Aankomende concerten",
-    other: "Overige concerten",
   },
   VideoPlaceholder: {
     play: "Start video",

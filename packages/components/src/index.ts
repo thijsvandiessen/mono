@@ -11,6 +11,7 @@ export { Concert } from "./concert/index.js";
 export { ConcertListItem } from "./concertListItem/index.js";
 export { Location, LocationView } from "./location/index.js";
 export { ConcertsPage } from "./concertsPage/index.js";
+export { ConcertArchivePage } from "./concertArchivePage/index.js";
 export { ConcertPage } from "./concertPage/index.js";
 export { Navigation } from "./navigation/index.js";
 export { DefaultLayout } from "./defaultLayout/index.js";

@@ -12,6 +12,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const generateViewport = (): Viewport => viewport;
 
-const Page = () => <ConcertsPage />;
+const Page = () => <ConcertsPage archiveUrl="/concert-archief" />;
 
 export default Page;
