@@ -1,6 +1,6 @@
+import { ConcertListItem } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { ConcertListItem } from "@mono/components";
 
 type ConcertData = ComponentProps<typeof ConcertListItem>["data"];
 type ConcertLocation = ConcertData["locations"][number];

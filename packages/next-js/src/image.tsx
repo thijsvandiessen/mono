@@ -1,5 +1,5 @@
-import type { ComponentProps, ImgHTMLAttributes } from "react";
 import NextImage from "next/image.js";
+import type { ComponentProps, ImgHTMLAttributes } from "react";
 
 export type ImageProps = ComponentProps<typeof NextImage> & ImgHTMLAttributes<HTMLImageElement>;
 

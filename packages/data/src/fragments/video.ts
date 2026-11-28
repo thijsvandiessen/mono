@@ -1,4 +1,5 @@
 import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type {
   VideoFieldFragment,
   VideoFragment,

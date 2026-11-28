@@ -1,13 +1,15 @@
 "use client";
 
-import { Cross, Hamburger } from "../icons/index.js";
-import { useDimensions, useHrefClick } from "@mono/hooks";
-import { useEffect, useState } from "react";
-import { MobileMenuItems } from "../mobileMenuItems/index.js";
 import type { NavigationData } from "@mono/data";
+import { useDimensions, useHrefClick } from "@mono/hooks";
 import classNames from "classnames";
-import styles from "./styles.module.scss";
 import { useTranslations } from "next-intl";
+import { useEffect, useState } from "react";
+
+import { Cross, Hamburger } from "../icons/index.js";
+import { MobileMenuItems } from "../mobileMenuItems/index.js";
+
+import styles from "./styles.module.scss";
 
 export const MobileMenu = ({ escapedMenuString }: { escapedMenuString: string }) => {
   const t = useTranslations("MobileMenu");

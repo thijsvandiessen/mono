@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ErrorMessage } from "@mono/components";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const meta: Meta<typeof ErrorMessage> = {
   title: "Components/ErrorMessage",

@@ -1,4 +1,5 @@
 import { cacheExchange } from "@urql/exchange-graphcache";
+
 import introspectedSchema from "./generated/introspection.json" with { type: "json" };
 
 /*

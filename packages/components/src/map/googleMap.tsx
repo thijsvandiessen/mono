@@ -1,8 +1,9 @@
 "use client";
 import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
 import React, { useMemo } from "react";
-import type { Props } from "./map.jsx";
+
 import { initMap } from "./initMap.js";
+import type { Props } from "./map.jsx";
 
 // Loaded lazily by `Map` once it scrolls into view, so this module and the
 // Google Maps script stay out of the initial bundle.

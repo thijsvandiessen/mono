@@ -1,10 +1,12 @@
-import { ArrowRight } from "../icons/index.js";
-import { ConcertListPage } from "./concertListPage.jsx";
 import { Link } from "@mono/next-js";
-import { getAllConcerts } from "./getAllConcerts.js";
 import { getTranslations } from "next-intl/server";
-import styles from "./styles.module.scss";
+
+import { ArrowRight } from "../icons/index.js";
 import { upcomingConcerts } from "./concertDates.js";
+import { ConcertListPage } from "./concertListPage.jsx";
+import { getAllConcerts } from "./getAllConcerts.js";
+
+import styles from "./styles.module.scss";
 
 export interface Props {
   /** Where the past concerts are listed; leave out when the site has no archive. */

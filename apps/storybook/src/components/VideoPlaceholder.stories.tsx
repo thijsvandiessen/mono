@@ -1,5 +1,5 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
 import { VideoPlaceholder } from "@mono/components";
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
 const placeholderContent = (
   <div

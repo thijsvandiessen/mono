@@ -1,12 +1,13 @@
+import type { CombinedError } from "@urql/core";
+
+import { concertFormatter } from "../formatters/index.js";
 import {
   GetConcertDocument,
   type GetConcertQuery,
   type GetConcertQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
-import type { Concert } from "../types/concert.js";
 import { client } from "../gqlClient.js";
-import { concertFormatter } from "../formatters/index.js";
+import type { Concert } from "../types/concert.js";
 
 export const getConcert = async ({
   id,

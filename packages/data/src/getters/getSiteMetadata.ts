@@ -1,10 +1,10 @@
+import { formatSiteMetadata } from "../formatters/index.js";
 import {
   GetSiteMetadataDocument,
   type GetSiteMetadataQuery,
   type GetSiteMetadataQueryVariables,
 } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
-import { formatSiteMetadata } from "../formatters/index.js";
 
 export const getSiteMetadata = async (): Promise<{
   metadata: ReturnType<typeof formatSiteMetadata>;

@@ -1,6 +1,8 @@
-import type { MobileMenuItemsProps } from "./mobileMenuItems.type.js";
-import { NavigationItem } from "../navigationItem/index.js";
 import classNames from "classnames";
+
+import { NavigationItem } from "../navigationItem/index.js";
+import type { MobileMenuItemsProps } from "./mobileMenuItems.type.js";
+
 import styles from "./styles.module.scss";
 
 export const MobileMenuItems = ({ general }: MobileMenuItemsProps) => (

@@ -1,6 +1,6 @@
+import { Navigation } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { Navigation } from "@mono/components";
 
 type NavigationData = ComponentProps<typeof Navigation>["data"];
 

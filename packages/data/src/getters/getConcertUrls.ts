@@ -1,13 +1,14 @@
+import type { CombinedError } from "@urql/core";
+
+import { concertUrlFormatter } from "../formatters/index.js";
 import {
   ConcertModelOrderBy,
   GetConcertsUrlsDocument,
   type GetConcertsUrlsQuery,
   type GetConcertsUrlsQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
-import type { PageLink } from "../types/pageLink.js";
 import { client } from "../gqlClient.js";
-import { concertUrlFormatter } from "../formatters/index.js";
+import type { PageLink } from "../types/pageLink.js";
 
 interface Props extends GetConcertsUrlsQueryVariables {
   skip: number;

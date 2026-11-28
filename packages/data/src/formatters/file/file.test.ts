@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { fileFormatter } from "./file.js";
 
 describe("fileFormatter", () => {

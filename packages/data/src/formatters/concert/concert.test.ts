@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { concertFormatter } from "./concert.js";
 
 describe("concertFormatter", () => {
