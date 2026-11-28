@@ -18,7 +18,6 @@ const record: VideoRecord = {
   title: "Lundi Bleu live in de Amstelkerk",
   thumbnail: null,
   media: {
-    __typename: "VideoField",
     provider: "youtube",
     providerUid: "M7lc1UVf-VE",
     title: "Lundi Bleu live in de Amstelkerk",
