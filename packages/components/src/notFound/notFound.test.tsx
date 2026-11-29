@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";

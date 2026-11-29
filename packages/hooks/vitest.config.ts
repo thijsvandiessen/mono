@@ -8,7 +8,7 @@ const __dirname = import.meta.dirname;
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
+    environment: "node",
     setupFiles: ["./src/vitest.setup.ts"],
     exclude: [...configDefaults.exclude, "dist/**"],
     pool: "threads",

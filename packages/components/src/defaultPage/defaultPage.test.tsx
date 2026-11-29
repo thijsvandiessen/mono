@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { getPage } from "@mono/data";
 import { resolvedComponent } from "@mono/utils";
 import { describe, expect, it, vi } from "vitest";

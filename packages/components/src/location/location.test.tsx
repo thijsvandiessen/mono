@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { getLocation } from "@mono/data";
 import { resolvedComponent } from "@mono/utils";
 import { render, screen } from "@testing-library/react";
