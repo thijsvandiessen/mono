@@ -10,21 +10,33 @@ export default defineConfig({
   // CI uploads the HTML report (e2e/playwright-report/) as a build artifact.
   reporter: process.env.CI ? [["github"], ["html", { open: "never" }]] : "list",
 
-  use: {
-    baseURL: "http://127.0.0.1:4000",
-  },
-
   projects: [
+    // Lundi Bleu, against the live DatoCMS content.
     {
       name: "chromium",
-      use: { ...devices["Desktop Chrome"] },
+      testIgnore: "vandiessen/**",
+      use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4000" },
+    },
+    {
+      name: "vandiessen",
+      testMatch: "vandiessen/**/*.spec.ts",
+      use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4005" },
     },
   ],
-  webServer: {
-    command: "pnpm --filter=@mono/lundi-bleu dev",
-    reuseExistingServer: false,
-    cwd: "../",
-    url: "http://127.0.0.1:4000",
-    timeout: 30 * 1000,
-  },
+  webServer: [
+    {
+      command: "pnpm --filter=@mono/lundi-bleu dev",
+      reuseExistingServer: false,
+      cwd: "../",
+      url: "http://127.0.0.1:4000",
+      timeout: 30 * 1000,
+    },
+    {
+      command: "pnpm --filter=@mono/vandiessen dev",
+      reuseExistingServer: false,
+      cwd: "../",
+      url: "http://127.0.0.1:4005",
+      timeout: 30 * 1000,
+    },
+  ],
 });
