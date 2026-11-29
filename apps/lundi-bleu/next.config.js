@@ -3,8 +3,6 @@ import createNextIntlPlugin from "next-intl/plugin";
 
 const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-const nextConfig = customNextConfig({
-  domain: "www.lundi-bleu.nl",
-});
+const nextConfig = customNextConfig();
 
 export default withNextIntl(nextConfig);

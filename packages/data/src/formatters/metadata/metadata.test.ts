@@ -20,7 +20,6 @@ describe("metadataFormatter", () => {
         canonical: undefined,
       },
       description: "Default description",
-      // manifest: 'https://example.com/manifest.json', // TODO
       metadataBase: expect.objectContaining({
         host: "example.com",
         hostname: "example.com",
