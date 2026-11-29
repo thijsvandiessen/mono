@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "build": "next build",
-    "dev": "NODE_OPTIONS='--inspect' next dev --turbo -p 3000",
+    "dev": "next dev --turbo -p 3000",
+    "dev:debug": "NODE_OPTIONS='--inspect' next dev --turbo -p 3000",
     "start": "next start"
   },
   "dependencies": {

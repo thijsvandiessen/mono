@@ -15,9 +15,6 @@
     "test": {
       "dependsOn": ["^build"]
     },
-    "test:coverage": {
-      "dependsOn": ["^build"]
-    },
     "e2e": {
       "dependsOn": ["^build"],
       "outputs": ["test-results/.last-run.json"]

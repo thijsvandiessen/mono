@@ -1,10 +1,6 @@
 import { csp } from "./cspConfig.js";
 
-type Props = {
-  domain: string;
-};
-
-export const headerConfig = ({ domain }: Props) => [
+export const headerConfig = () => [
   {
     key: "X-DNS-Prefetch-Control",
     value: "on",
@@ -35,6 +31,6 @@ export const headerConfig = ({ domain }: Props) => [
   },
   {
     key: "Content-Security-Policy",
-    value: csp({ domain }).join("; "),
+    value: csp().join("; "),
   },
 ];
