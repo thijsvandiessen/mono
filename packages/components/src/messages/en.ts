@@ -2,6 +2,9 @@ import type { Messages } from "./nl.js";
 
 /* English UI texts for @mono/components. */
 export const en: Messages = {
+  Button: {
+    opensInNewTab: "(opens in a new tab)",
+  },
   ConcertListItem: {
     concertPast: "Concert has ended",
     buyTickets: "Buy tickets",
