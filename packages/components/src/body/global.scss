@@ -1,7 +1,7 @@
-body {
-  margin: 0;
-}
-
+/*
+ * Site configuration only: design tokens and font faces. Nothing here styles
+ * an element; components own their styles in their CSS modules.
+ */
 :root {
   --color-background: #ffffff;
   --color-light: #e2edef;
@@ -84,44 +84,4 @@ body {
   font-weight: 400;
   font-style: italic;
   font-display: swap;
-}
-
-body {
-  font-family: var(--typography-sans);
-  background-color: var(--color-background);
-  color: var(--color-primary-dark);
-  line-height: 1.6;
-  font-size: 1.125em;
-  word-break: break-word;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
-}
-
-.noscroll {
-  overflow: hidden;
-}
-
-hr {
-  margin: 1rem 0;
-  height: 0.2rem;
-  background-color: var(--color-secondary);
-  border: none;
-}
-
-a {
-  color: var(--color-primary);
-
-  &:hover {
-    color: var(--color-primary-light);
-  }
 }

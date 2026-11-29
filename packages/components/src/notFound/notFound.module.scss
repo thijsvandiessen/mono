@@ -6,3 +6,11 @@
     margin: 0 auto;
   }
 }
+
+.wrapper a {
+  color: var(--color-primary);
+
+  &:hover {
+    color: var(--color-primary-light);
+  }
+}

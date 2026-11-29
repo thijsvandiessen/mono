@@ -85,7 +85,7 @@ export const VideoBlock = ({ record, autoplay, aspectRatio }: Props) => {
             allow="autoplay"
           />
         )}
-        <figcaption className="sr-only">{video.title}</figcaption>
+        <figcaption className={styles.visuallyHidden}>{video.title}</figcaption>
       </figure>
     </VideoPlaceholder>
   );

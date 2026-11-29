@@ -56,3 +56,18 @@
 .structuredText hr + h6 {
   margin-top: 0;
 }
+
+.structuredText hr {
+  margin: 1rem 0;
+  height: 0.2rem;
+  background-color: var(--color-secondary);
+  border: none;
+}
+
+.structuredText a {
+  color: var(--color-primary);
+
+  &:hover {
+    color: var(--color-primary-light);
+  }
+}

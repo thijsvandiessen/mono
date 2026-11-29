@@ -26,7 +26,7 @@ export const Header = ({ title, className, body, cover, tag = "header" }: Props)
         {title && (
           <h1
             className={classNames({
-              "sr-only": body ?? (body && cover?.url),
+              [`${styles.visuallyHidden}`]: body ?? (body && cover?.url),
             })}
           >
             {title}
