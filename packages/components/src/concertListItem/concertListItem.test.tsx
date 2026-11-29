@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { getConcert } from "@mono/data";
 import { screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
@@ -28,13 +29,9 @@ vi.mock("../location/index.js", async () => {
   };
 });
 
-vi.mock("@mono/data", async () => {
-  const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
-  return {
-    ...originalModule,
-    getConcert: vi.fn(),
-  };
-});
+vi.mock("@mono/data", () => ({
+  getConcert: vi.fn(),
+}));
 
 const getConcertMock = vi.mocked(getConcert);
 

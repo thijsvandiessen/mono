@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { getPage } from "@mono/data";
 import { resolvedComponent } from "@mono/utils";
 import { describe, expect, it, vi } from "vitest";
@@ -14,13 +15,9 @@ vi.mock("../navigation/index.js", async () => {
   };
 });
 
-vi.mock("@mono/data", async () => {
-  const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
-  return {
-    ...originalModule,
-    getPage: vi.fn(),
-  };
-});
+vi.mock("@mono/data", () => ({
+  getPage: vi.fn(),
+}));
 
 const getPageMock = vi.mocked(getPage);
 

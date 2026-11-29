@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { getLocation } from "@mono/data";
 import { renderHook, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";

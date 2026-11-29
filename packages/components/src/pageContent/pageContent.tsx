@@ -1,9 +1,5 @@
-import {
-  type Concert,
-  type PageDetailFragment,
-  formatCloudinaryImage,
-  isOfTypeCloudinaryAsset,
-} from "@mono/data";
+import type { Concert, PageDetailFragment } from "@mono/data";
+import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 

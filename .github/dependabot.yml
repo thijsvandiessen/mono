@@ -38,7 +38,7 @@ updates:
         patterns: ["tailwindcss", "@tailwindcss/*"]
         update-types: ["minor", "patch"]
       test:
-        patterns: ["vitest", "@vitest/*", "@testing-library/*", "jsdom", "@playwright/test"]
+        patterns: ["vitest", "@vitest/*", "@testing-library/*", "happy-dom", "@playwright/test"]
         update-types: ["minor", "patch"]
       oxc:
         patterns: ["oxlint", "oxfmt"]

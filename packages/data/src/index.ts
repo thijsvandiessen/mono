@@ -31,12 +31,11 @@ export type {
   SubMenuItem,
 } from "./types/index.js";
 
-export { isOfTypeCloudinaryAsset } from "./types/index.js";
+export type { MetadataFallback, SiteMetadata } from "./formatters/index.js";
 export {
   formatCloudinaryDocument,
   formatCloudinaryImage,
-  type MetadataFallback,
+  isOfTypeCloudinaryAsset,
   navigationFormatter,
-  type SiteMetadata,
-} from "./formatters/index.js";
+} from "./utils.js";
 export * from "./generated/graphql.js";

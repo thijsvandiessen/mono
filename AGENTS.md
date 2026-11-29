@@ -20,7 +20,7 @@ User-facing texts in `@mono/components` never go inline: add them to the next-in
 
 ## Testing Guidelines
 
-Prefer colocated Vitest specs using the `*.test.ts(x)` suffix and RTL for component coverage; snapshot files stay beside their tests under `__snapshots__/`. Keep unit tests deterministic by mocking GraphQL fetchers from `@mono/data`. For integration coverage, add Playwright specs in `e2e/tests/` with descriptive file names (e.g., `navigation.spec.ts`), and execute `pnpm e2e -- --project=chromium` before shipping UI changes.
+Prefer colocated Vitest specs using the `*.test.ts(x)` suffix and RTL for component coverage; snapshot files stay beside their tests under `__snapshots__/`. Tests run in the `node` environment by default; a spec that needs the DOM (RTL `render`, `renderHook`, `document`, `window`) opts in with `// @vitest-environment happy-dom` on its first line. Keep unit tests deterministic by mocking GraphQL fetchers from `@mono/data`. For integration coverage, add Playwright specs in `e2e/tests/` with descriptive file names (e.g., `navigation.spec.ts`), and execute `pnpm e2e -- --project=chromium` before shipping UI changes.
 
 ## Commit & Pull Request Guidelines
 
