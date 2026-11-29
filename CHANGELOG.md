@@ -1,5 +1,31 @@
 # Changelog
 
+## [2.4.0](https://github.com/thijsvandiessen/mono/compare/v2.3.0...v2.4.0) (2026-11-29)
+
+
+### Features
+
+* add web app manifests to lundi-bleu and vandiessen ([#1276](https://github.com/thijsvandiessen/mono/issues/1276)) ([8cc2b1b](https://github.com/thijsvandiessen/mono/commit/8cc2b1b198b01aff7e964c18aa6c5b5359913b80))
+* list concerts without a date in the archive ([#1260](https://github.com/thijsvandiessen/mono/issues/1260)) ([ac5449a](https://github.com/thijsvandiessen/mono/commit/ac5449adf4892fe1e1fa3ccb4d6e41cf78ea6731))
+* **vandiessen:** follow the repo's app conventions and add an e2e smoke test ([#1275](https://github.com/thijsvandiessen/mono/issues/1275)) ([82f8944](https://github.com/thijsvandiessen/mono/commit/82f8944f0b0cc02dc13c7b8082f5e3da27fd0e35))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @types/node from 26.6.6 to 26.6.11 ([#1271](https://github.com/thijsvandiessen/mono/issues/1271)) ([b481fb5](https://github.com/thijsvandiessen/mono/commit/b481fb535aa47752a6df7a074aa47643b94ef2dd))
+* **deps-dev:** bump @types/react from 19.3.0 to 19.3.3 in the react group ([#1267](https://github.com/thijsvandiessen/mono/issues/1267)) ([18358c0](https://github.com/thijsvandiessen/mono/commit/18358c0bb8a69e8341064117db33ce235657271c))
+* **deps-dev:** bump the storybook group across 1 directory with 3 updates ([#1268](https://github.com/thijsvandiessen/mono/issues/1268)) ([de2c3e8](https://github.com/thijsvandiessen/mono/commit/de2c3e8df70377765b4cd03dec1f88a9bcbb629d))
+* **deps-dev:** bump the test group across 1 directory with 2 updates ([#1269](https://github.com/thijsvandiessen/mono/issues/1269)) ([3ce120f](https://github.com/thijsvandiessen/mono/commit/3ce120f8fadb6b4beda3bde390ecceeb5eabf537))
+* **deps:** bump next-intl from 4.16.1 to 4.16.2 ([#1270](https://github.com/thijsvandiessen/mono/issues/1270)) ([8494c5c](https://github.com/thijsvandiessen/mono/commit/8494c5c46f4ff36c2f12c4d22e9ca31ec64220fd))
+* **deps:** install a single copy of next and next-intl ([#1262](https://github.com/thijsvandiessen/mono/issues/1262)) ([b8563d3](https://github.com/thijsvandiessen/mono/commit/b8563d34fc5557436372a58e630a77f24e57ab65))
+* surface load-more failures and ignore responses after unmount ([#1256](https://github.com/thijsvandiessen/mono/issues/1256)) ([0cfc479](https://github.com/thijsvandiessen/mono/commit/0cfc4797d115d18b8a55e964d0fc9b8edcb941d5))
+* type-check Storybook and codegen.ts, and fix their errors ([#1264](https://github.com/thijsvandiessen/mono/issues/1264)) ([e0b275d](https://github.com/thijsvandiessen/mono/commit/e0b275d44d6a1b0a55a8bb47affa73add3384c97))
+
+
+### Performance Improvements
+
+* **test:** speed up Vitest by ~25-30% ([#1272](https://github.com/thijsvandiessen/mono/issues/1272)) ([79e96fb](https://github.com/thijsvandiessen/mono/commit/79e96fb1313438d2cc8862ad31ad6035d752eace))
+
 ## [2.3.0](https://github.com/thijsvandiessen/mono/compare/v2.2.0...v2.3.0) (2026-11-28)
 
 
