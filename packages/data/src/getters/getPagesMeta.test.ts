@@ -1,17 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { GetPagesMetaDocument } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import { getPagesMeta } from "./getPagesMeta.js";
 
-vi.mock("../gqlClient.js", () => {
-  const originalModule = vi.importActual<typeof import("../gqlClient.js")>("../gqlClient.js");
+vi.mock("../gqlClient.js", async () => {
+  const originalModule = await vi.importActual<typeof import("../gqlClient.js")>("../gqlClient.js");
   return {
-    __esModule: true,
     ...originalModule,
-    client: {
-      ...originalModule,
-      query: vi.fn(),
-    },
+    client: { query: vi.fn() },
   };
 });
 

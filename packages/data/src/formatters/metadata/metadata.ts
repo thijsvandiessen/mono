@@ -1,89 +1,63 @@
-import type { ConcertPageSeoFragment, PageDetailSeoFragment } from "../../generated/graphql.js";
 import type { Metadata } from "@mono/next-js";
-import type { SiteMetadata } from "../siteMetadata/metadata.type.js";
+
+import type { ConcertPageSeoFragment, PageDetailSeoFragment } from "../../generated/graphql.js";
 import { metaTitleFormatter } from "../metaTitleFormatter.js";
+import type { SiteMetadata } from "../siteMetadata/metadata.type.js";
 import { metadataSchema } from "./schema.js";
+
+/** Used when the CMS has no SEO description, social image or locale for the page. */
+export interface MetadataFallback {
+  description?: string;
+  image?: { url: string; width?: number; height?: number };
+  /** `og:locale` when the CMS sets none, usually `siteConfig.languageTag`. Defaults to `nl-NL`. */
+  locale?: string;
+}
 
 export const metadataFormatter = (
   data: PageDetailSeoFragment | ConcertPageSeoFragment | undefined | null,
   siteMetadata: SiteMetadata,
   slug: string,
-  /** Fallback `og:locale` when the CMS provides none. */
-  locale = "nl-NL",
+  fallback: MetadataFallback = {},
 ): Metadata => {
   const title = metaTitleFormatter(data, siteMetadata);
   const base = siteMetadata?.base_url || "https://example.com";
 
-  const defaultDescription = siteMetadata?.description || "";
+  const description =
+    data?.seo?.description || fallback.description || siteMetadata?.description || "";
 
   const url = new URL(slug, base);
   const currentUrl = slug === "homepage" ? base : url.href;
   const canonical = data ? currentUrl : undefined;
 
+  const tag = (attribute: "property" | "name", value: string) =>
+    data?._seoMetaTags.find((tags) => tags?.attributes?.[attribute] === value)?.content ||
+    undefined;
+
+  const cmsImage = tag("property", "og:image");
+  const image = cmsImage ? { url: cmsImage, width: 1200, height: 900 } : fallback.image;
+
   return metadataSchema.parse({
     title,
-    description: data?.seo?.description ?? defaultDescription,
+    description,
     metadataBase: new URL(base),
     alternates: {
       canonical,
-      // languages: {
-      //   'en-US': '/en-US',
-      //   'de-DE': '/de-DE',
-      // },
     },
-    // manifest: `${base}/manifest.json`, // TODO
     openGraph: {
-      title:
-        data?._seoMetaTags.find((tags) => tags?.attributes?.property === "og:title")?.content ??
-        title,
-      description:
-        data?._seoMetaTags.find((tags) => tags?.attributes?.property === "og:description")
-          ?.content ?? defaultDescription,
-      url: slug === "homepage" ? base : `${base}/${slug}`,
-      siteName: title,
-      type: "article", // TODO: we only support this type at the moment
-      images: [
-        {
-          url:
-            data?._seoMetaTags.find((tags) => tags?.attributes?.property === "og:image")?.content ??
-            "",
-          width: 1200,
-          height: 900,
-        },
-      ],
-      locale:
-        data?._seoMetaTags.find((tags) => tags?.attributes?.property === "og:locale")?.content ??
-        locale,
+      title: tag("property", "og:title") ?? title,
+      description: tag("property", "og:description") ?? description,
+      url: currentUrl,
+      siteName: siteMetadata?.title || title,
+      // Every CMS page is published as an article.
+      type: "article",
+      images: image ? [image] : [],
+      locale: tag("property", "og:locale") ?? fallback.locale ?? "nl-NL",
     },
     twitter: {
       card: "summary_large_image",
-      title:
-        data?._seoMetaTags.find((tags) => tags?.attributes?.name === "twitter:title")?.content ??
-        title,
-      description:
-        data?._seoMetaTags.find((tags) => tags?.attributes?.name === "twitter:description")
-          ?.content ?? "",
-      // siteId: '24982498249824892498', // TODO: we need a twitter account for this
-      // creator: '@creaOrkest', // TODO: we need a twitter account for this
-      // creatorId: '24982498249824892498', // TODO: we need a twitter account for this
-      images: [
-        data?._seoMetaTags.find((tags) => tags?.attributes?.name === "twitter:image")?.content ??
-          "",
-      ],
+      title: tag("name", "twitter:title") ?? title,
+      description: tag("name", "twitter:description") ?? description,
+      images: [tag("name", "twitter:image") ?? image?.url].filter((item): item is string => !!item),
     },
-    // icons: {
-    //   icon: [{ url: '/icon.png' }, new URL('/icon.png', 'https://example.com')], // TODO
-    //   shortcut: ['/shortcut-icon.png'], // TODO
-    //   apple: [
-    //     { url: '/apple-icon.png' }, // TODO
-    //     { url: '/apple-icon-x3.png', sizes: '180x180', type: 'image/png' }, // TODO
-    //   ],
-    //   other: [
-    //     {
-    //       rel: 'apple-touch-icon-precomposed', // TODO
-    //       url: '/apple-touch-icon-precomposed.png', // TODO
-    //     },
-    //   ],
-    // },
   });
 };

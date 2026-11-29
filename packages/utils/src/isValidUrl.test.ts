@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { isValidUrl } from "./isValidUrl.js";
 
 describe("isValidUrl", () => {

@@ -1,13 +1,17 @@
-import type { Metadata, Viewport } from "next";
 import { DefaultPage } from "@mono/components";
 import { getPageSeo } from "@mono/data";
-import { siteConfig } from "../../site.config";
 import { viewport } from "@mono/utils";
+import type { Metadata, Viewport } from "next";
+
+import { siteConfig } from "../../site.config";
 
 const homepageSlug = "homepage";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const { data } = await getPageSeo({ slug: homepageSlug, locale: siteConfig.languageTag });
+  const { data } = await getPageSeo({
+    slug: homepageSlug,
+    fallback: { locale: siteConfig.languageTag },
+  });
   return data;
 }
 

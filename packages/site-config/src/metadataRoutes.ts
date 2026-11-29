@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+
 import type { SiteConfig } from "./siteConfig.js";
 
 /** Contents of `app/robots.ts`. */
@@ -8,14 +9,21 @@ export const createRobots = (config: SiteConfig): MetadataRoute.Robots => ({
 });
 
 /** Contents of `app/manifest.ts`. */
-export const createManifest = (config: SiteConfig): MetadataRoute.Manifest => ({
-  name: config.name,
-  short_name: config.name,
-  description: config.description,
-  lang: config.languageTag,
+export const createManifest = ({
+  name,
+  description,
+  languageTag,
+  favicon,
+  theme,
+  manifest,
+}: SiteConfig): MetadataRoute.Manifest => ({
+  name,
+  short_name: manifest.shortName ?? name,
+  description,
+  lang: languageTag,
   start_url: "/",
-  display: "browser",
-  background_color: config.theme.colors.background,
-  theme_color: config.theme.colors.primary,
-  icons: [{ src: config.favicon, sizes: "any" }],
+  display: manifest.display ?? "standalone",
+  background_color: manifest.backgroundColor ?? theme.colors.background,
+  theme_color: manifest.themeColor ?? theme.colors.primary,
+  icons: manifest.icons ?? [{ src: favicon, sizes: "any" }],
 });

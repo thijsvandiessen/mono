@@ -1,6 +1,6 @@
+import { VideoBlock } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { VideoBlock } from "@mono/components";
 
 type VideoRecord = ComponentProps<typeof VideoBlock>["record"];
 
@@ -18,7 +18,6 @@ const record: VideoRecord = {
   title: "Lundi Bleu live in de Amstelkerk",
   thumbnail: null,
   media: {
-    __typename: "VideoField",
     provider: "youtube",
     providerUid: "M7lc1UVf-VE",
     title: "Lundi Bleu live in de Amstelkerk",

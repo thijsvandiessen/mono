@@ -106,7 +106,7 @@ const assertSafeTheme = (theme: SiteTheme) => {
   }
 };
 
-const kebab = (key: string) => key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+const kebab = (key: string) => key.replaceAll(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
 
 const fontStack = ({ family, fallback, faces }: ThemeFont) =>
   faces.length > 0 ? `"${family}", ${fallback}` : fallback;

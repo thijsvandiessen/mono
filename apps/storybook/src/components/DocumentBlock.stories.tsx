@@ -1,6 +1,6 @@
+import { DocumentBlock } from "@mono/components";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { DocumentBlock } from "@mono/components";
 
 type DocumentRecord = ComponentProps<typeof DocumentBlock>["record"];
 
@@ -10,7 +10,7 @@ const cloudinaryDocument = {
   resource_type: "raw",
   type: "upload",
   format: "pdf",
-  bytes: 2480000,
+  bytes: 2_480_000,
   width: 0,
   height: 0,
   duration: null,

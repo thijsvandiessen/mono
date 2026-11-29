@@ -1,4 +1,5 @@
 import { type TypedDocumentNode, gql } from "@urql/core";
+
 import type { MenuItemFragment } from "../generated/graphql.js";
 import { concertLink } from "./concertLink.js";
 import { pageLink } from "./pageLink.js";

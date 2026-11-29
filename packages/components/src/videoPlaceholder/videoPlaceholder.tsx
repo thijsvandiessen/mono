@@ -1,10 +1,12 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Play } from "../icons/index.js";
-import styles from "./styles.module.scss";
 import { useIntersectionObserver } from "@mono/hooks";
 import { useTranslations } from "next-intl";
+import { type ReactNode, useEffect, useRef, useState } from "react";
+
+import { Play } from "../icons/index.js";
+
+import styles from "./styles.module.scss";
 
 type Props = {
   children: ReactNode;

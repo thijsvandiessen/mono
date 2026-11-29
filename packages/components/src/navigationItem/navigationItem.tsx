@@ -1,9 +1,10 @@
 import { Link } from "@mono/next-js";
-import React from "react";
-import classNames from "classnames";
 import { slugFormatter } from "@mono/utils";
-import styles from "./styles.module.scss";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+import React from "react";
+
+import styles from "./styles.module.scss";
 
 export interface NavigationItemProps {
   slug?: string;

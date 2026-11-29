@@ -1,31 +1,113 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "vitest"],
+  "plugins": ["typescript", "unicorn", "oxc", "react", "import", "vitest", "promise", "jsx-a11y"],
   "categories": {
     "correctness": "error"
   },
   "env": {
     "browser": true,
     "node": true,
-    "es2024": true
+    "es2025": true
   },
   "rules": {
-    "require-await": "warn",
-    "no-unused-vars": "warn",
+    "require-await": "error",
+    "no-unused-vars": "error",
     "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "warn",
+    "react/exhaustive-deps": "error",
     "react/react-in-jsx-scope": "off",
     "vitest/require-mock-type-parameters": "off",
-    "sort-imports": [
-      "warn",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-template": "error",
+    "prefer-object-spread": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
+    "object-shorthand": "error",
+    "prefer-exponentiation-operator": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "unicorn/prefer-at": "error",
+    "unicorn/prefer-string-replace-all": "error",
+    "unicorn/prefer-structured-clone": "error",
+    "unicorn/prefer-array-flat-map": "error",
+    "unicorn/prefer-includes": "error",
+    "unicorn/prefer-optional-catch-binding": "error",
+    "unicorn/prefer-global-this": "error",
+    "typescript/consistent-type-imports": [
+      "error",
       {
-        "ignoreCase": false,
-        "ignoreDeclarationSort": false,
-        "ignoreMemberSort": false,
-        "memberSyntaxSortOrder": ["none", "all", "multiple", "single"],
-        "allowSeparatedGroups": false
+        "disallowTypeAnnotations": false
       }
-    ]
+    ],
+    "typescript/prefer-for-of": "error",
+    "typescript/array-type": "error",
+    "typescript/no-inferrable-types": "error",
+    "prefer-object-has-own": "error",
+    "logical-assignment-operators": "error",
+    "prefer-numeric-literals": "error",
+    "prefer-arrow-callback": "error",
+    "no-useless-computed-key": "error",
+    "no-useless-concat": "error",
+    "no-useless-constructor": "error",
+    "no-lonely-if": "error",
+    "prefer-regex-literals": "error",
+    "unicorn/prefer-modern-math-apis": "error",
+    "unicorn/prefer-number-properties": "error",
+    "unicorn/prefer-date-now": "error",
+    "unicorn/prefer-math-trunc": "error",
+    "unicorn/prefer-math-min-max": "error",
+    "unicorn/prefer-string-slice": "error",
+    "unicorn/prefer-array-find": "error",
+    "unicorn/prefer-array-flat": "error",
+    "unicorn/prefer-array-some": "error",
+    "unicorn/prefer-array-index-of": "error",
+    "unicorn/prefer-set-has": "error",
+    "unicorn/prefer-code-point": "error",
+    "unicorn/prefer-dom-node-append": "error",
+    "unicorn/prefer-dom-node-dataset": "error",
+    "unicorn/prefer-dom-node-remove": "error",
+    "unicorn/prefer-dom-node-text-content": "error",
+    "unicorn/prefer-query-selector": "error",
+    "unicorn/prefer-regexp-test": "error",
+    "unicorn/prefer-add-event-listener": "error",
+    "unicorn/prefer-event-target": "error",
+    "unicorn/prefer-top-level-await": "error",
+    "unicorn/prefer-class-fields": "error",
+    "unicorn/prefer-import-meta-properties": "error",
+    "unicorn/prefer-blob-reading-methods": "error",
+    "unicorn/prefer-export-from": "error",
+    "unicorn/prefer-default-parameters": "error",
+    "unicorn/prefer-native-coercion-functions": "error",
+    "unicorn/prefer-prototype-methods": "error",
+    "unicorn/prefer-classlist-toggle": "error",
+    "unicorn/prefer-single-call": "error",
+    "unicorn/prefer-negative-index": "error",
+    "unicorn/no-instanceof-array": "error",
+    "unicorn/no-typeof-undefined": "error",
+    "unicorn/no-useless-promise-resolve-reject": "error",
+    "unicorn/numeric-separators-style": "error",
+    "typescript/prefer-function-type": "error",
+    "typescript/prefer-includes": "error",
+    "typescript/prefer-string-starts-ends-with": "error",
+    "typescript/prefer-find": "error",
+    "typescript/prefer-ts-expect-error": "error",
+    "react/jsx-no-useless-fragment": "error",
+    "react/self-closing-comp": "error",
+    "promise/prefer-catch": "error",
+    "react/exhaustive-effect-dependencies": "error",
+    "typescript/prefer-nullish-coalescing": [
+      "error",
+      {
+        "ignorePrimitives": {
+          "string": true,
+          "number": true,
+          "boolean": true
+        }
+      }
+    ],
+    "typescript/prefer-optional-chain": "error",
+    "typescript/no-deprecated": "error",
+    "jsx_a11y/anchor-ambiguous-text": "error",
+    "jsx_a11y/prefer-tag-over-role": "error"
   },
   "overrides": [
     {
@@ -35,7 +117,13 @@
         "apps/vandiessen/**",
         "packages/next-js/**"
       ],
-      "plugins": ["nextjs", "jsx-a11y"]
+      "plugins": ["nextjs"]
+    },
+    {
+      "files": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "typescript/unbound-method": "off"
+      }
     }
   ],
   "ignorePatterns": [

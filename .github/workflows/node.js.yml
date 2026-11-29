@@ -31,9 +31,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # Type-aware lint resolves imports between workspace packages through their
+      # dist/*.d.ts files. Without them every cross-package type is `any` and the
+      # type-aware rules check far less than they do locally.
+      - name: Build type declarations
+        run: pnpm exec tsc --build
+
       # oxlint and oxfmt run from the versions pinned in package.json
       - name: Lint
-        run: pnpm exec oxlint
+        run: pnpm exec oxlint --type-aware
 
       - name: Check formatting
         run: pnpm run format:check
@@ -45,12 +51,16 @@ jobs:
       - name: Type-check tests
         run: pnpm exec turbo typecheck
 
+      # Runs the root Vitest config, which covers every package through
+      # `projects` and writes the report to coverage/. Packages have no
+      # test:coverage script, so `turbo test:coverage` would run no tests.
       - name: Test project with coverage
-        run: pnpm exec turbo test:coverage
+        run: pnpm test:coverage
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v7
         with:
           name: coverage-report-node-${{ matrix.node-version }}
           path: coverage/
+          if-no-files-found: error
           retention-days: 30

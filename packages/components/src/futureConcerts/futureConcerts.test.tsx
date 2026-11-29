@@ -1,26 +1,22 @@
-import { FutureConcerts, type Props } from "./futureConcerts.js";
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import type { Props as ConcertListItemProps } from "../concertListItem/index.js";
+// @vitest-environment happy-dom
 import { getFutureConcerts } from "@mono/data";
-import { mockConcert } from "./mocks/mockConcerts.js";
 import { resolvedComponent } from "@mono/utils";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@mono/data", async () => {
-  const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
-  return {
-    __esModule: true,
-    ...originalModule,
-    getFutureConcerts: vi.fn(),
-  };
-});
+import type { Props as ConcertListItemProps } from "../concertListItem/index.js";
+import { FutureConcerts, type Props } from "./futureConcerts.js";
+import { mockConcert } from "./mocks/mockConcerts.js";
 
-vi.mock("../concertListItem/index.js", () => {
-  const originalModule = vi.importActual<typeof import("../concertListItem/index.js")>(
+vi.mock("@mono/data", () => ({
+  getFutureConcerts: vi.fn(),
+}));
+
+vi.mock("../concertListItem/index.js", async () => {
+  const originalModule = await vi.importActual<typeof import("../concertListItem/index.js")>(
     "../concertListItem/index.js",
   );
   return {
-    __esModule: true,
     ...originalModule,
     ConcertListItem: ({ data }: ConcertListItemProps) => (
       <div>

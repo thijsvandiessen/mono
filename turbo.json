@@ -15,9 +15,6 @@
     "test": {
       "dependsOn": ["^build"]
     },
-    "test:coverage": {
-      "dependsOn": ["^build"]
-    },
     "e2e": {
       "dependsOn": ["^build"],
       "outputs": ["test-results/.last-run.json"]
@@ -34,6 +31,7 @@
   "globalEnv": [
     "FULL_ACCESS_API_TOKEN",
     "NEXT_PUBLIC_GOOGLE_MAPS_API_KEY",
+    "NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID",
     "NEXT_PUBLIC_ALGOLIA_APPLICATION_ID",
     "NEXT_PUBLIC_ALGOLIA_API_KEY",
     "NEXT_PUBLIC_ALGOLIA_INDEX_NAME",

@@ -1,18 +1,15 @@
-import { Location, type Props } from "./location.js";
-import { describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import React from "react";
+// @vitest-environment happy-dom
 import { getLocation } from "@mono/data";
 import { resolvedComponent } from "@mono/utils";
+import { render, screen } from "@testing-library/react";
+import React from "react";
+import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual("@mono/data");
-  return {
-    __esModule: true,
-    ...originalModule,
-    getLocation: vi.fn(),
-  };
-});
+import { Location, type Props } from "./location.js";
+
+vi.mock("@mono/data", () => ({
+  getLocation: vi.fn(),
+}));
 
 const getLocationMock = vi.mocked(getLocation);
 

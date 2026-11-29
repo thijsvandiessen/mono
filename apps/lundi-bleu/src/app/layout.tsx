@@ -1,6 +1,7 @@
-import React, { type ReactNode } from "react";
-import { getGeneralInfo, getSiteMetadata } from "@mono/data";
 import { Body } from "@mono/components";
+import { getGeneralInfo, getSiteMetadata } from "@mono/data";
+import React, { type ReactNode } from "react";
+
 import { siteConfig } from "../../site.config";
 
 interface Props {

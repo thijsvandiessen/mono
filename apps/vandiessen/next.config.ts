@@ -1,7 +1,8 @@
 import { customNextConfig } from "@mono/next-js";
+import createNextIntlPlugin from "next-intl/plugin";
 
-const nextConfig = customNextConfig({
-  domain: "vandiessen.com",
-});
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
-export default nextConfig;
+const nextConfig = customNextConfig();
+
+export default withNextIntl(nextConfig);

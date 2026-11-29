@@ -1,11 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
-import { NavigationItem } from "./index.js";
-import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+// @vitest-environment happy-dom
 import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { NavigationItem } from "./index.js";
 
 vi.mock("@mono/next-js", () => {
   return {
-    _esModule: true,
     Link: vi.fn(({ href, onClick, className, children }) => (
       <a className={className} href={href} onClick={onClick}>
         {children}

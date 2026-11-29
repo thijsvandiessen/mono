@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { ZodError } from "zod";
+
 import { locationFormatter } from "../location/location.js";
 
 describe("locationFormatter", () => {
@@ -23,6 +24,6 @@ describe("locationFormatter", () => {
   });
 
   it("should return an error", () => {
-    expect(() => locationFormatter(undefined)).toThrowError(ZodError);
+    expect(() => locationFormatter(undefined)).toThrow(ZodError);
   });
 });

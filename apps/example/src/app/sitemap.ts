@@ -1,4 +1,5 @@
 import { type PageLink, getConcertUrls, getConcertsMeta, getPages, getPagesMeta } from "@mono/data";
+
 import { siteConfig } from "../../site.config";
 
 export default async function sitemap() {

@@ -1,6 +1,6 @@
 packages:
-  - apps/**/*
-  - packages/**/*
+  - packages/*
+  - apps/*
   - e2e
 
 allowBuilds:
@@ -21,3 +21,8 @@ minimumReleaseAgeExclude:
 # the Storybook docgen plugin. Remove once both depend on glob >= 14.0.2.
 overrides:
   "glob@13": 14.0.6
+  # styled-jsx (via next) has an optional peer on @babel/core, used only by its
+  # Babel plugin, which Next.js doesn't use (it compiles with SWC). pnpm filled
+  # that peer with @babel/core 7 in some workspaces and 8 in others, which split
+  # next and next-intl into two copies each. Leaving it unfilled keeps one copy.
+  "styled-jsx>@babel/core": "-"

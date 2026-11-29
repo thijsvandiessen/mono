@@ -1,7 +1,9 @@
+// @vitest-environment happy-dom
 import { act, renderHook } from "@testing-library/react";
-import { afterEach, describe, expect, test, vi } from "vitest";
-import { useIntersectionObserver } from "./useIntersectionObserver.js";
 import { useRef } from "react";
+import { afterEach, describe, expect, test, vi } from "vitest";
+
+import { useIntersectionObserver } from "./useIntersectionObserver.js";
 
 describe("useIntersectionObserver", () => {
   afterEach(() => {

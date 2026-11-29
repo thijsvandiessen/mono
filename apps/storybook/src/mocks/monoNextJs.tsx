@@ -38,9 +38,16 @@ type ImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 
 export const Image = forwardRef<HTMLImageElement, ImageProps>(
   (
-    { fill: _fill, priority: _priority, quality: _quality, unoptimized: _unoptimized, ...props },
+    {
+      alt,
+      fill: _fill,
+      priority: _priority,
+      quality: _quality,
+      unoptimized: _unoptimized,
+      ...props
+    },
     ref,
-  ) => <img ref={ref} {...props} />,
+  ) => <img ref={ref} alt={alt} {...props} />,
 );
 
 Image.displayName = "MockNextImage";

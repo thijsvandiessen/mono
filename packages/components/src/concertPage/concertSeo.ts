@@ -1,0 +1,82 @@
+import {
+  type Concert,
+  type Location,
+  getConcertPage,
+  getConcertPageSeo,
+  getSiteMetadata,
+} from "@mono/data";
+import { getFormatter, getTranslations } from "next-intl/server";
+
+/**
+ * The date a concert is best described by: the next one still to come, or the
+ * last one played when every date has passed.
+ */
+export const featuredLocation = (
+  concert: Concert,
+  now: Date = new Date(),
+): Location | undefined => {
+  const dated = concert.locations
+    .filter((location) => location.startTime && !Number.isNaN(Date.parse(location.startTime)))
+    .sort((a, b) => Date.parse(a.startTime ?? "") - Date.parse(b.startTime ?? ""));
+
+  return (
+    dated.find((location) => Date.parse(location.startTime ?? "") > now.getTime()) ?? dated.at(-1)
+  );
+};
+
+/** A search snippet for a concert: what is played, by whom, when and where. */
+export const getConcertDescription = async (
+  concert: Concert,
+  performer: string,
+): Promise<string | undefined> => {
+  const location = featuredLocation(concert);
+  if (!location?.startTime) return;
+
+  const t = await getTranslations("ConcertSeo");
+  const format = await getFormatter();
+  const startTime = new Date(location.startTime);
+  const isUpcoming = startTime.getTime() > Date.now();
+
+  const values = {
+    title: concert.title,
+    performer,
+    date: format.dateTime(startTime, {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      hour: "numeric",
+      minute: "numeric",
+    }),
+    venue: location.title || location.address || "none",
+  };
+
+  const sentence = isUpcoming ? t("upcoming", values) : t("past", values);
+  return isUpcoming && location.ticketLink ? `${sentence} ${t("tickets")}` : sentence;
+};
+
+/**
+ * Metadata for a concert page. SEO fields filled in the CMS win; otherwise the
+ * description is generated from the concert and the poster is the social image.
+ */
+export const getConcertMetadata = async ({
+  slug,
+  locale,
+}: {
+  slug: string;
+  /** `og:locale` when the CMS sets none, usually `siteConfig.languageTag`. */
+  locale?: string;
+}) => {
+  const [{ data: concert }, { metadata }] = await Promise.all([
+    getConcertPage({ slug }),
+    getSiteMetadata(),
+  ]);
+
+  const description = concert ? await getConcertDescription(concert, metadata.title) : undefined;
+  const image = concert?.image?.url
+    ? { url: concert.image.url, width: concert.image.width, height: concert.image.height }
+    : undefined;
+
+  const { data } = await getConcertPageSeo({ slug, fallback: { description, image, locale } });
+  return data;
+};

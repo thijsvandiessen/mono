@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 /*
  * A small stand-in for the DatoCMS GraphQL API.
  *
@@ -7,9 +8,10 @@
  * NEXT_PUBLIC_DATOCMS_GRAPHQL_URL=http://127.0.0.1:4010/
  */
 import { type IncomingMessage, type ServerResponse, createServer } from "node:http";
+
 import { buildSchema, graphql } from "graphql";
+
 import { concerts, general, locations, pages, site } from "./fixtures.ts";
-import { readFileSync } from "node:fs";
 
 const port = Number(process.env.MOCK_GRAPHQL_PORT ?? 4010);
 
@@ -43,8 +45,10 @@ const order = (items: Item[], orderBy: ListArgs["orderBy"]) => {
   const match = first?.match(/^(.+)_(ASC|DESC)$/);
   if (!match) return items;
   const [, field = "", direction] = match;
+  const sortKey = (value: unknown) =>
+    typeof value === "string" || typeof value === "number" ? String(value) : "";
   const sorted = [...items].sort((a, b) =>
-    String(a[field] ?? "").localeCompare(String(b[field] ?? ""), undefined, { numeric: true }),
+    sortKey(a[field]).localeCompare(sortKey(b[field]), undefined, { numeric: true }),
   );
   return direction === "DESC" ? sorted.reverse() : sorted;
 };

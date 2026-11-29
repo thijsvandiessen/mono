@@ -1,5 +1,7 @@
-import { describe, expect, it } from "vitest";
+// @vitest-environment happy-dom
 import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
+
 import { Hit } from "./hit.jsx";
 
 describe("Hit component", () => {

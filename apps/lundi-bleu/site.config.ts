@@ -6,10 +6,26 @@ const dmSans = (file: string) => `/fonts/dm-sans-${file}.woff2`;
  * Everything that makes this site this brand. See SiteConfigInput in
  * @mono/site-config for all options and their defaults.
  */
+// Lundi Bleu's primary colour, behind the gold logo.
+const navy = "#00204d";
+
 export const siteConfig = defineSiteConfig({
-  name: "Lundi Bleu",
+  name: "Lundi Bleu - Strijkorkest",
+  description:
+    "Lundi Bleu sleept met spetterende concerten het publiek mee langs bekende en minder bekende hoogtepunten uit het strijkersrepertoire.",
   url: "https://www.lundibleu.nl",
   locale: "nl",
+  manifest: {
+    shortName: "Lundi Bleu",
+    backgroundColor: navy,
+    themeColor: navy,
+    icons: [
+      { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+      // The logo sits in the centre 60%, inside the maskable safe zone.
+      { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+    ],
+  },
   theme: {
     colors: {
       background: "#ffffff",

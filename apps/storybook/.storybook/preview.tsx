@@ -1,7 +1,8 @@
 import { type Locale, locales, messages } from "@mono/components";
 import { type SiteTheme, defaultTheme, themeToCss } from "@mono/site-config";
-import { NextIntlClientProvider } from "next-intl";
 import type { Preview } from "@storybook/react-vite";
+import { NextIntlClientProvider } from "next-intl";
+
 import { siteConfig as lundiBleu } from "../../lundi-bleu/site.config";
 
 const themes: Record<string, SiteTheme> = {

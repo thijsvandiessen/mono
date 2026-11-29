@@ -1,10 +1,10 @@
-import { NextResponse } from "next/server.js";
 import { revalidateTag } from "next/cache.js";
+import { NextResponse } from "next/server.js";
 
-function revalidate() {
+async function revalidate() {
   revalidateTag("site-content", "max");
 
-  fetch("https://webhooks.datocms.com/lIkDB28WrL/deploy-results", {
+  await fetch("https://webhooks.datocms.com/lIkDB28WrL/deploy-results", {
     method: "POST",
     body: JSON.stringify({ status: "success" }),
   });

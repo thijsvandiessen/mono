@@ -1,15 +1,14 @@
+import { formatSiteMetadata } from "../formatters/index.js";
 import {
   GetSiteMetadataDocument,
   type GetSiteMetadataQuery,
   type GetSiteMetadataQueryVariables,
 } from "../generated/graphql.js";
-import type { CombinedError } from "@urql/core";
-import { client } from "../index.js";
-import { formatSiteMetadata } from "../formatters/index.js";
+import { client } from "../gqlClient.js";
 
 export const getSiteMetadata = async (): Promise<{
   metadata: ReturnType<typeof formatSiteMetadata>;
-  error?: unknown | CombinedError;
+  error?: unknown;
 }> => {
   try {
     const { data, error } = await client.query<GetSiteMetadataQuery, GetSiteMetadataQueryVariables>(

@@ -1,17 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
+
 import { GetPageSeoDocument } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import { getPageSeo } from "./getPageSeo.js";
 
-vi.mock("../gqlClient.js", () => {
-  const originalModule = vi.importActual<typeof import("../gqlClient.js")>("../gqlClient.js");
+vi.mock("../gqlClient.js", async () => {
+  const originalModule = await vi.importActual<typeof import("../gqlClient.js")>("../gqlClient.js");
   return {
-    __esModule: true,
     ...originalModule,
-    client: {
-      ...originalModule,
-      query: vi.fn(),
-    },
+    client: { query: vi.fn() },
   };
 });
 
@@ -48,13 +45,7 @@ describe("getPageSeo", () => {
       }),
       openGraph: {
         description: "",
-        images: [
-          {
-            height: 900,
-            url: "",
-            width: 1200,
-          },
-        ],
+        images: [],
         locale: "nl-NL",
         siteName: "",
         title: "",
@@ -64,7 +55,7 @@ describe("getPageSeo", () => {
       twitter: {
         card: "summary_large_image",
         description: "",
-        images: [""],
+        images: [],
         title: "",
       },
     });
@@ -85,7 +76,7 @@ describe("getPageSeo", () => {
       }),
       openGraph: {
         description: "",
-        images: [{ height: 900, url: "", width: 1200 }],
+        images: [],
         locale: "nl-NL",
         siteName: "",
         title: "",
@@ -96,7 +87,7 @@ describe("getPageSeo", () => {
       twitter: {
         card: "summary_large_image",
         description: "",
-        images: [""],
+        images: [],
         title: "",
       },
     });

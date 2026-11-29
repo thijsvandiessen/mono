@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { formatCloudinaryImage } from "../formatters/formatCloudinaryImage.js";
 import { isOfTypeCloudinaryAsset } from "./image.js";
 
@@ -6,7 +7,7 @@ const user = { type: "user", id: "some-user-id" };
 
 // Shape of a poster as returned by the DatoCMS Cloudinary plugin.
 const asset = {
-  bytes: 214189,
+  bytes: 214_189,
   created_at: "2026-11-17T17:59:26Z",
   created_by: user,
   format: "jpg",
@@ -21,7 +22,7 @@ const asset = {
   type: "upload",
   uploaded_by: user,
   url: "http://res.cloudinary.com/demo/image/upload/v1/some_poster_abc123.jpg",
-  version: 1794938366,
+  version: 1_794_938_366,
 };
 
 const toImage = (value: unknown) =>

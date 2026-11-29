@@ -13,6 +13,20 @@ export const nl = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertsPage: {
+    upcoming: "Aankomende concerten",
+    noUpcoming: "Er staan op dit moment geen concerten gepland. Kom binnenkort terug!",
+    archiveLink: "Bekijk eerder gespeelde concerten",
+  },
+  ConcertArchivePage: {
+    past: "Eerder gespeeld",
+    noPast: "Er staan nog geen concerten in het archief.",
+  },
+  ConcertSeo: {
+    upcoming: "{title}: {performer} speelt op {date}{venue, select, none {} other { in {venue}}}.",
+    past: "{title}: {performer} speelde op {date}{venue, select, none {} other { in {venue}}}.",
+    tickets: "Koop nu kaarten.",
+  },
   DocumentBlock: {
     title: "document",
     download: "Download document",
@@ -24,9 +38,6 @@ export const nl = {
   Footer: {
     navigation: "Navigatie",
     followUs: "Volg ons",
-  },
-  LoadMoreConcerts: {
-    progress: "{shown} van {total} concerten",
   },
   MobileMenu: {
     open: "Menu",
@@ -43,10 +54,6 @@ export const nl = {
   },
   PageContent: {
     unknownComponent: "Dit onderdeel bestaat niet",
-  },
-  UpcomingConcerts: {
-    upcoming: "Aankomende concerten",
-    other: "Overige concerten",
   },
   VideoPlaceholder: {
     play: "Start video",

@@ -1,11 +1,8 @@
 import type { NextConfig } from "next";
+
 import { headerConfig } from "./headerConfig.js";
 
-type Props = {
-  domain: string;
-};
-
-export const customNextConfig = ({ domain }: Props): NextConfig => ({
+export const customNextConfig = (): NextConfig => ({
   // Let `next dev` keep each app's AGENTS.md in sync with the installed Next.js docs.
   agentRules: true,
   poweredByHeader: false,
@@ -35,6 +32,6 @@ export const customNextConfig = ({ domain }: Props): NextConfig => ({
         destination: "https://graphql.datocms.com/",
       },
     ]),
-  headers: () => Promise.resolve([{ source: "/(.*)", headers: headerConfig({ domain }) }]),
+  headers: () => Promise.resolve([{ source: "/(.*)", headers: headerConfig() }]),
   allowedDevOrigins: ["127.0.0.1"],
 });

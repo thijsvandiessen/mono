@@ -1,10 +1,11 @@
+// @vitest-environment happy-dom
 import { describe, expect, it, vi } from "vitest";
-import { NotFound } from "./notFound.jsx";
+
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { NotFound } from "./notFound.jsx";
 
 vi.mock("@mono/next-js", () => {
   return {
-    _esModule: true,
     Link: vi.fn(({ href, onClick, className, children }) => (
       <a className={className} href={href} onClick={onClick}>
         {children}

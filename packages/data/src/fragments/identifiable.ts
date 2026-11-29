@@ -1,4 +1,5 @@
 import { type AnyVariables, type TypedDocumentNode, gql } from "@urql/core";
+
 import type { IdentifiableFragment } from "../generated/graphql.js";
 
 export const identifiable: TypedDocumentNode<IdentifiableFragment, AnyVariables> = gql`

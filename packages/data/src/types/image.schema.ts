@@ -20,6 +20,8 @@ export const CloudinaryAssetSchema = z
     url: optional(z.string().min(1)),
     id: optional(z.string()),
     public_id: optional(z.string()),
+    display_name: optional(z.string().min(1)),
+    original_filename: optional(z.string().min(1)),
     bytes: optional(z.number()),
     resource_type: optional(z.string()),
     width: optional(z.number()),

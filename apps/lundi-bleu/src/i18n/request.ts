@@ -1,5 +1,6 @@
-import { getRequestConfig } from "next-intl/server";
 import { messages } from "@mono/components";
+import { getRequestConfig } from "next-intl/server";
+
 import { siteConfig } from "../../site.config";
 
 /*

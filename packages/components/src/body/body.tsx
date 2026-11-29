@@ -1,9 +1,10 @@
 import "./global.scss";
 import type { NavigationData, SiteMetadata } from "@mono/data";
-import React, { type ReactNode } from "react";
 import { type SiteLogo, type SiteTheme, defaultTheme, themeToCss } from "@mono/site-config";
-import { DefaultLayout } from "../defaultLayout/index.js";
 import { NextIntlClientProvider } from "next-intl";
+import React, { type ReactNode } from "react";
+
+import { DefaultLayout } from "../defaultLayout/index.js";
 
 interface Props {
   children: ReactNode;

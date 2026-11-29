@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { metadataFormatter } from "./metadata.js";
 import { mockData } from "./mockData.js";
 
@@ -19,7 +20,6 @@ describe("metadataFormatter", () => {
         canonical: undefined,
       },
       description: "Default description",
-      // manifest: 'https://example.com/manifest.json', // TODO
       metadataBase: expect.objectContaining({
         host: "example.com",
         hostname: "example.com",
@@ -29,13 +29,7 @@ describe("metadataFormatter", () => {
       openGraph: {
         description: "Default description",
 
-        images: [
-          {
-            height: 900,
-            url: "", // TODO: not good
-            width: 1200,
-          },
-        ],
+        images: [],
         locale: "nl-NL",
         siteName: "Default title",
         title: "Default title",
@@ -45,8 +39,8 @@ describe("metadataFormatter", () => {
       title: "Default title",
       twitter: {
         card: "summary_large_image",
-        description: "",
-        images: [""],
+        description: "Default description",
+        images: [],
         title: "Default title",
       },
     });
@@ -104,17 +98,10 @@ describe("metadataFormatter", () => {
         origin: "https://example.com",
       }),
       openGraph: {
-        description: "Default description",
-
-        images: [
-          {
-            height: 900,
-            url: "",
-            width: 1200,
-          },
-        ],
+        description: "Kom in contact met Default title",
+        images: [],
         locale: "nl-NL",
-        siteName: "Contact | Default title",
+        siteName: "Default title",
         title: "Contact | Default title",
         type: "article",
         url: "https://example.com/some-page",
@@ -122,20 +109,58 @@ describe("metadataFormatter", () => {
       title: "Contact | Default title",
       twitter: {
         card: "summary_large_image",
-        description: "",
-        images: [""],
+        description: "Kom in contact met Default title",
+        images: [],
         title: "Contact | Default title",
       },
     });
   });
 
-  it("falls back to the given locale when the CMS sets no og:locale", () => {
+  const siteMetadata = {
+    title: "Default title",
+    description: "Default description",
+    base_url: "https://example.com",
+    socials: [],
+  };
+
+  it("uses the fallback description and image when the CMS has none", () => {
     const res = metadataFormatter(
-      undefined,
-      { title: "Site", description: "", base_url: "https://example.com", socials: [] },
-      "some-page",
-      "en-GB",
+      mockData && { ...mockData, seo: null, _seoMetaTags: [] },
+      siteMetadata,
+      "/concerten/blue-monday",
+      {
+        description: "Generated description",
+        image: { url: "https://img.example.com/poster.jpg", width: 800, height: 1131 },
+      },
     );
+    expect(res.description).toBe("Generated description");
+    expect(res.openGraph).toEqual(
+      expect.objectContaining({
+        description: "Generated description",
+        images: [{ url: "https://img.example.com/poster.jpg", width: 800, height: 1131 }],
+      }),
+    );
+    expect(res.twitter).toEqual(
+      expect.objectContaining({ images: ["https://img.example.com/poster.jpg"] }),
+    );
+  });
+
+  it("prefers the CMS description over the fallback", () => {
+    const res = metadataFormatter(mockData, siteMetadata, "some-page", {
+      description: "Generated description",
+    });
+    expect(res.description).toBe("Kom in contact met Default title");
+  });
+
+  it("builds og:url without a double slash for nested pages", () => {
+    const res = metadataFormatter(mockData, siteMetadata, "/concerten/blue-monday");
+    expect(res.openGraph).toEqual(
+      expect.objectContaining({ url: "https://example.com/concerten/blue-monday" }),
+    );
+  });
+
+  it("falls back to the given locale when the CMS sets no og:locale", () => {
+    const res = metadataFormatter(undefined, siteMetadata, "some-page", { locale: "en-GB" });
     expect(res.openGraph).toEqual(expect.objectContaining({ locale: "en-GB" }));
   });
 });

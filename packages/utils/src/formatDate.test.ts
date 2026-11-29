@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import { formatDate } from "./formatDate.js";
 
 // 19:30 in Amsterdam (CET) on a Monday.

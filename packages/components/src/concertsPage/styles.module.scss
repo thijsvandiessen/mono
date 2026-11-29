@@ -6,21 +6,39 @@
     margin-top: var(--layout-default-desktop-spacing);
     margin-bottom: var(--layout-default-desktop-spacing);
   }
+}
 
-  & > *:last-child {
-    margin-top: 2rem;
+.header,
+.text {
+  margin: 1rem;
+
+  @media screen and (min-width: 50rem) {
+    max-width: var(--max-content-width);
+    margin: 0 auto;
   }
 }
 
 .header {
-  padding: var(--layout-content-padding);
-  padding-left: 0;
+  color: var(--color-primary);
+  background: var(--color-background);
+}
+
+.text {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
 
   @media screen and (min-width: 50rem) {
-    padding: var(--layout-content-padding);
+    margin-top: 1rem;
+    margin-bottom: 1rem;
   }
+}
 
+.archiveLink {
+  font-family: var(--typography-sans);
+  font-weight: bold;
   color: var(--color-primary);
 
-  background: var(--color-background);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
 }

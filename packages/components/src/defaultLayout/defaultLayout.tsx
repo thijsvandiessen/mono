@@ -1,9 +1,11 @@
 import type { NavigationData, SiteMetadata } from "@mono/data";
-import React, { type ReactNode } from "react";
-import { Footer } from "../footer/index.js";
-import { Navigation } from "../navigation/index.js";
 import type { SiteLogo } from "@mono/site-config";
 import classNames from "classnames";
+import React, { type ReactNode } from "react";
+
+import { Footer } from "../footer/index.js";
+import { Navigation } from "../navigation/index.js";
+
 import styles from "./styles.module.scss";
 
 type Props = {

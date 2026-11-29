@@ -1,7 +1,8 @@
-import { createManifest, createRobots } from "./metadataRoutes.js";
 import { describe, expect, it } from "vitest";
-import { defaultTheme } from "./theme.js";
+
+import { createManifest, createRobots } from "./metadataRoutes.js";
 import { defineSiteConfig } from "./siteConfig.js";
+import { defaultTheme } from "./theme.js";
 
 describe("defineSiteConfig", () => {
   it("fills in the defaults", () => {
@@ -16,6 +17,7 @@ describe("defineSiteConfig", () => {
       favicon: "/favicon.ico",
       disallow: ["/style-guide"],
       theme: defaultTheme,
+      manifest: {},
     });
   });
 
@@ -68,7 +70,30 @@ describe("metadata routes", () => {
 
   it("builds the manifest from the config", () => {
     expect(createManifest(config)).toEqual(
-      expect.objectContaining({ name: "Acme", lang: "en-GB", start_url: "/" }),
+      expect.objectContaining({
+        name: "Acme",
+        short_name: "Acme",
+        lang: "en-GB",
+        start_url: "/",
+        display: "standalone",
+        background_color: defaultTheme.colors.background,
+        theme_color: defaultTheme.colors.primary,
+        icons: [{ src: "/favicon.ico", sizes: "any" }],
+      }),
+    );
+  });
+
+  it("uses the manifest settings a site sets", () => {
+    const icons = [{ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }];
+    const manifest = createManifest(
+      defineSiteConfig({
+        name: "Acme Inc.",
+        url: "https://acme.test",
+        manifest: { shortName: "Acme", themeColor: "#123456", icons },
+      }),
+    );
+    expect(manifest).toEqual(
+      expect.objectContaining({ short_name: "Acme", theme_color: "#123456", icons }),
     );
   });
 });

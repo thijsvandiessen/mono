@@ -1,14 +1,13 @@
-import {
-  type DocumentFragment,
-  formatCloudinaryDocument,
-  isOfTypeCloudinaryAsset,
-} from "@mono/data";
-import { ArrowDown } from "../icons/index.js";
-import { Button } from "../button/index.js";
-import classNames from "classnames";
+import type { DocumentFragment } from "@mono/data";
+import { formatCloudinaryDocument, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { formatBytes } from "@mono/utils";
-import styles from "./styles.module.scss";
+import classNames from "classnames";
 import { useTranslations } from "next-intl";
+
+import { Button } from "../button/index.js";
+import { ArrowDown } from "../icons/index.js";
+
+import styles from "./styles.module.scss";
 
 interface Props {
   record: DocumentFragment;
@@ -23,10 +22,7 @@ export const DocumentBlock = ({ record }: Props) => {
 
   return (
     <p className={styles.root}>
-      <span className={classNames(styles.title, "h4")}>
-        {t("title")}
-        {/* TODO: the name of the document */}
-      </span>
+      <span className={classNames(styles.title, "h4")}>{asset.name ?? t("title")}</span>
       <span className={styles.download}>
         <Button
           href={asset.url}

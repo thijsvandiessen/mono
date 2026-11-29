@@ -1,7 +1,5 @@
 "use client";
-import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
-import React, { useId } from "react";
-import { initMap } from "./initMap.js";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 
 export interface Pin {
   lat: number;
@@ -19,39 +17,49 @@ export interface Props {
   id: string;
   pin: Pin;
   googleMapsApiKey: string;
+  // Cloud-console Map ID. Required by AdvancedMarkerElement; falls back to
+  // Google's demo id, which is watermarked and meant for development only.
+  mapId?: string;
   dimensions: Dimensions;
 }
 
-export const Map = ({ id, pin, googleMapsApiKey, dimensions }: Props) => {
-  const mapId = useId();
-  const { isLoaded } = useJsApiLoader({
-    id,
-    googleMapsApiKey,
-  });
+const GoogleMapView = lazy(() => import("./googleMap.jsx"));
 
-  if (!isLoaded)
-    return (
-      <div
-        style={{
-          width: dimensions.width,
-          height: dimensions.height,
-          background: "lightgray",
-        }}
-      />
-    );
+// Start loading a little before the map scrolls into view.
+const observerOptions: IntersectionObserverInit = { rootMargin: "200px" };
 
-  return (
-    <GoogleMap
-      id={mapId}
-      mapContainerStyle={{
+export const Map = (props: Props) => {
+  const { dimensions } = props;
+  const ref = useRef<HTMLDivElement>(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (isInView || !element) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) setIsInView(true);
+    }, observerOptions);
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [isInView]);
+
+  const placeholder = (
+    <div
+      ref={ref}
+      style={{
         width: dimensions.width,
         height: dimensions.height,
-      }}
-      onLoad={(map) => initMap({ googleMap: map, pin, mapId })}
-      center={{
-        lat: pin.lat,
-        lng: pin.lng,
+        background: "lightgray",
       }}
     />
+  );
+
+  if (!isInView) return placeholder;
+
+  return (
+    <Suspense fallback={placeholder}>
+      <GoogleMapView {...props} />
+    </Suspense>
   );
 };

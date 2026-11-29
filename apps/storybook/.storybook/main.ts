@@ -1,11 +1,11 @@
-import { dirname, join } from "node:path";
-import type { StorybookConfig } from "@storybook/react-vite";
 import { createRequire } from "node:module";
-import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+import type { StorybookConfig } from "@storybook/react-vite";
 import { mergeConfig } from "vite";
 
 const require = createRequire(import.meta.url);
-const configDir = dirname(fileURLToPath(import.meta.url));
+const configDir = import.meta.dirname;
 
 const config: StorybookConfig = {
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],

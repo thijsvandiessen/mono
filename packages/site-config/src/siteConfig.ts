@@ -1,3 +1,5 @@
+import type { MetadataRoute } from "next";
+
 import { type Locale, defaultLanguageTags, locales } from "./locales.js";
 import { type SiteTheme, type SiteThemeInput, resolveTheme } from "./theme.js";
 
@@ -7,6 +9,20 @@ export interface SiteLogo {
   alt: string;
   width: number;
   height: number;
+}
+
+/** How the site installs as a web app. Everything left out has a default. */
+export interface SiteManifest {
+  /** Name under the home screen icon. Defaults to `name`. */
+  shortName?: string;
+  /** Defaults to `standalone`. */
+  display?: MetadataRoute.Manifest["display"];
+  /** Splash screen color. Defaults to the theme's `background` color. */
+  backgroundColor?: string;
+  /** Browser UI color. Defaults to the theme's `primary` color. */
+  themeColor?: string;
+  /** App icons, usually under `/icons/` in `public/`. Defaults to the favicon. */
+  icons?: MetadataRoute.Manifest["icons"];
 }
 
 /** What a site writes in its `site.config.ts`. Everything optional has a default. */
@@ -31,14 +47,17 @@ export interface SiteConfigInput {
   logo?: SiteLogo;
   /** Colors and fonts. Anything left out uses the neutral default theme. */
   theme?: SiteThemeInput;
+  /** Web app manifest settings. */
+  manifest?: SiteManifest;
 }
 
 export interface SiteConfig extends Required<
-  Omit<SiteConfigInput, "description" | "logo" | "theme">
+  Omit<SiteConfigInput, "description" | "logo" | "theme" | "manifest">
 > {
   description: string;
   logo?: SiteLogo;
   theme: SiteTheme;
+  manifest: SiteManifest;
   /** Host of `url`, for example `www.example.com`. */
   domain: string;
 }
@@ -68,5 +87,6 @@ export const defineSiteConfig = (input: SiteConfigInput): SiteConfig => {
     disallow: input.disallow ?? ["/style-guide"],
     ...(input.logo ? { logo: input.logo } : {}),
     theme: resolveTheme(input.theme),
+    manifest: input.manifest ?? {},
   };
 };

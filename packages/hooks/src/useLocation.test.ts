@@ -1,12 +1,13 @@
-import { describe, expect, it, vi } from "vitest";
-import { renderHook, waitFor } from "@testing-library/react";
+// @vitest-environment happy-dom
 import { getLocation } from "@mono/data";
+import { renderHook, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
 import { useLocation } from "./useLocation.js";
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual<typeof import("@mono/data")>("@mono/data");
+vi.mock("@mono/data", async () => {
+  const originalModule = await vi.importActual<typeof import("@mono/data")>("@mono/data");
   return {
-    __esModule: true,
     ...originalModule,
     getLocation: vi.fn(),
   };
@@ -60,7 +61,7 @@ describe("useLocation", () => {
     renderHook(() => useLocation({ id: "some-id" }));
 
     await waitFor(() => {
-      expect(getLocationMock).toBeCalledWith({ id: "some-id" });
+      expect(getLocationMock).toHaveBeenCalledWith({ id: "some-id" });
     });
   });
 

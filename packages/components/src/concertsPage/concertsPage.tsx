@@ -1,50 +1,38 @@
-import {
-  ConcertModelOrderBy,
-  formatCloudinaryImage,
-  getConcerts,
-  getConcertsMeta,
-  getPage,
-  isOfTypeCloudinaryAsset,
-} from "@mono/data";
-import { Concerts } from "./concerts.jsx";
-import { ContentField } from "../contentField/index.js";
-import { Header } from "../header/index.js";
-import { PageContent } from "../pageContent/index.js";
-import { notFound } from "@mono/next-js";
+import { Link } from "@mono/next-js";
+import { getTranslations } from "next-intl/server";
 
-export const ConcertsPage = async () => {
-  const first = 10;
-  const { data: concertData } = await getConcerts({
-    skip: 0,
-    first,
-    order: ConcertModelOrderBy.PositionAsc,
-  });
-  const concertsMeta = await getConcertsMeta();
-  const { data: pageData } = await getPage({ slug: "concerten" });
+import { ArrowRight } from "../icons/index.js";
+import { upcomingConcerts } from "./concertDates.js";
+import { ConcertListPage } from "./concertListPage.jsx";
+import { getAllConcerts } from "./getAllConcerts.js";
 
-  if (!concertData && !pageData) return notFound();
+import styles from "./styles.module.scss";
+
+export interface Props {
+  /** Where the past concerts are listed; leave out when the site has no archive. */
+  archiveUrl?: string;
+}
+
+export const ConcertsPage = async ({ archiveUrl }: Props) => {
+  const t = await getTranslations("ConcertsPage");
+  const concerts = upcomingConcerts(await getAllConcerts());
 
   return (
-    <>
-      {pageData?.content[0]?.__typename === "HeaderRecord" && pageData?.content[0] && (
-        <Header
-          body={<ContentField data={pageData?.content[0].body} />}
-          cover={formatCloudinaryImage(
-            isOfTypeCloudinaryAsset(pageData?.content[0].cover)
-              ? pageData?.content[0].cover
-              : undefined,
-          )}
-          title={pageData?.title ?? undefined}
-        />
-      )}
-      <Concerts
-        concertData={concertData}
-        first={first}
-        numberOfConcerts={concertsMeta.data?.count ?? 0}
-      />
-      {pageData?.content.slice(1) && (
-        <PageContent pageTitle={pageData?.title ?? undefined} items={pageData?.content.slice(1)} />
-      )}
-    </>
+    <ConcertListPage
+      slug="concerten"
+      title={t("upcoming")}
+      concerts={concerts}
+      emptyMessage={t("noUpcoming")}
+      footer={
+        archiveUrl && (
+          <p className={styles.text}>
+            <Link className={styles.archiveLink} href={archiveUrl}>
+              {t("archiveLink")}
+              <ArrowRight />
+            </Link>
+          </p>
+        )
+      }
+    />
   );
 };

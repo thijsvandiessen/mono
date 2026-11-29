@@ -1,6 +1,7 @@
 export { type Locale, defaultLanguageTags, locales } from "./locales.js";
 export {
   type SiteLogo,
+  type SiteManifest,
   type SiteConfig,
   type SiteConfigInput,
   defineSiteConfig,

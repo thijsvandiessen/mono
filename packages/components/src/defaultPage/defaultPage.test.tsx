@@ -1,27 +1,23 @@
-import { DefaultPage, type Props } from "./defaultPage.js";
-import { describe, expect, it, vi } from "vitest";
+// @vitest-environment happy-dom
 import { getPage } from "@mono/data";
-import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { resolvedComponent } from "@mono/utils";
+import { describe, expect, it, vi } from "vitest";
 
-vi.mock("../navigation/index.js", () => {
+import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { DefaultPage, type Props } from "./defaultPage.js";
+
+vi.mock("../navigation/index.js", async () => {
   const originalModule =
-    vi.importActual<typeof import("../navigation/index.js")>("../navigation/index.js");
+    await vi.importActual<typeof import("../navigation/index.js")>("../navigation/index.js");
   return {
-    __esModule: true,
     ...originalModule,
     Navigation: vi.fn(() => <div>[Navigation]</div>),
   };
 });
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual<typeof import("@mono/data")>("@mono/data");
-  return {
-    __esModule: true,
-    ...originalModule,
-    getPage: vi.fn(),
-  };
-});
+vi.mock("@mono/data", () => ({
+  getPage: vi.fn(),
+}));
 
 const getPageMock = vi.mocked(getPage);
 

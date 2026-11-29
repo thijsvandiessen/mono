@@ -1,11 +1,13 @@
-import { Image, Link } from "@mono/next-js";
-import { MobileMenu } from "../mobileMenu/index.js";
 import { type NavigationData } from "@mono/data";
-import { NavigationItem } from "../navigationItem/index.js";
-import { NavigationSubMenu } from "../navigationSubMenu/index.js";
-import React from "react";
+import { Image, Link } from "@mono/next-js";
 import type { SiteLogo } from "@mono/site-config";
 import classNames from "classnames";
+import React from "react";
+
+import { MobileMenu } from "../mobileMenu/index.js";
+import { NavigationItem } from "../navigationItem/index.js";
+import { NavigationSubMenu } from "../navigationSubMenu/index.js";
+
 import styles from "./styles.module.scss";
 
 interface Props {

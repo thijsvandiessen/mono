@@ -1,5 +1,6 @@
-import { ConcertListItem } from "../concertListItem/index.js";
 import { getFutureConcerts } from "@mono/data";
+
+import { ConcertListItem } from "../concertListItem/index.js";
 export interface Props {
   skip: number;
   first: number;

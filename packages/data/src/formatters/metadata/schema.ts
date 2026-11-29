@@ -16,8 +16,8 @@ export const metadataSchema = z.object({
     images: z.array(
       z.object({
         url: z.string(),
-        width: z.number(),
-        height: z.number(),
+        width: z.number().optional(),
+        height: z.number().optional(),
       }),
     ),
     locale: z.string(),

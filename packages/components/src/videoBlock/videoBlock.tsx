@@ -1,9 +1,12 @@
 "use client";
 
-import { type VideoFragment, formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data";
-import { useCallback, useState } from "react";
+import type { VideoFragment } from "@mono/data";
+import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { Image } from "@mono/next-js";
+import { useCallback, useState } from "react";
+
 import { VideoPlaceholder } from "../videoPlaceholder/index.js";
+
 import styles from "./styles.module.scss";
 
 type Props = {

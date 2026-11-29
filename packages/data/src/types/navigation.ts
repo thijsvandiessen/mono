@@ -13,5 +13,5 @@ export interface SubMenuItem {
 export interface NavigationData {
   id: string;
   title: string;
-  menu: Array<NavigationItem | SubMenuItem>;
+  menu: (NavigationItem | SubMenuItem)[];
 }

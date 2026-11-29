@@ -36,6 +36,18 @@
   z-index: 10;
   box-shadow: 0px 3px 4px 0px rgba(0, 0, 0, 0.1);
   border-radius: 0.25rem;
+  animation: appear 150ms ease-out;
+
+  // Invisible bridge over the gap above the list, so the pointer stays inside
+  // the menu while it moves from the button to the items.
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 1.5rem;
+  }
 
   @media screen and (min-width: 50rem) {
     left: 50%;
@@ -55,4 +67,18 @@
   background-color: var(--color-light);
   box-shadow: 1px 0 4px rgba(0, 0, 0, 0.15);
   border-radius: 0.1rem;
+  animation: appear 150ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list,
+  .arrow {
+    animation: none;
+  }
 }

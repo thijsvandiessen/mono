@@ -11,6 +11,20 @@ export const en: Messages = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertsPage: {
+    upcoming: "Upcoming concerts",
+    noUpcoming: "There are no concerts scheduled at the moment. Check back soon!",
+    archiveLink: "See concerts we played before",
+  },
+  ConcertArchivePage: {
+    past: "Played before",
+    noPast: "There are no concerts in the archive yet.",
+  },
+  ConcertSeo: {
+    upcoming: "{title}: {performer} plays on {date}{venue, select, none {} other { at {venue}}}.",
+    past: "{title}: {performer} played on {date}{venue, select, none {} other { at {venue}}}.",
+    tickets: "Buy your tickets now.",
+  },
   DocumentBlock: {
     title: "document",
     download: "Download document",
@@ -22,9 +36,6 @@ export const en: Messages = {
   Footer: {
     navigation: "Navigation",
     followUs: "Follow us",
-  },
-  LoadMoreConcerts: {
-    progress: "{shown} of {total} concerts",
   },
   MobileMenu: {
     open: "Menu",
@@ -41,10 +52,6 @@ export const en: Messages = {
   },
   PageContent: {
     unknownComponent: "This component does not exist",
-  },
-  UpcomingConcerts: {
-    upcoming: "Upcoming concerts",
-    other: "Other concerts",
   },
   VideoPlaceholder: {
     play: "Play video",

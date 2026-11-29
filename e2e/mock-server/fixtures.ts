@@ -81,6 +81,14 @@ export const pages = [
     _seoMetaTags: [],
     content: [headerBlock("page-concerten-header", heading(2, "Concerten"))],
   }),
+  record("PageRecord", "page-concert-archief", {
+    title: "Concertarchief",
+    slug: "concert-archief",
+    position: 4,
+    seo: seo("Concertarchief", "Eerder gespeelde concerten van Lundi Bleu"),
+    _seoMetaTags: [],
+    content: [headerBlock("page-concert-archief-header", heading(2, "Concertarchief"))],
+  }),
   record("PageRecord", "page-contact", {
     title: "Contact",
     slug: "contact",
@@ -170,6 +178,21 @@ export const general = {
       ...timestamps,
       label: "Contact",
       link: pageLink("contact"),
+    },
+    {
+      __typename: "SubmenuItemRecord",
+      id: "menu-orkest",
+      ...timestamps,
+      label: "Het orkest",
+      menu: [
+        {
+          __typename: "MenuItemRecord",
+          id: "menu-orkest-contact",
+          ...timestamps,
+          label: "Neem contact op",
+          link: pageLink("contact"),
+        },
+      ],
     },
   ],
 };

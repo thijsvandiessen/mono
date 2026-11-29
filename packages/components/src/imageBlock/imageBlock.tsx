@@ -1,4 +1,5 @@
-import { type ImageFragment, formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data";
+import type { ImageFragment } from "@mono/data";
+import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { Image } from "@mono/next-js";
 import React from "react";
 

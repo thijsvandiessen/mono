@@ -1,6 +1,7 @@
 import type { HeaderFragment, TextBlockFragment, TwoColumFragment } from "@mono/data";
-import { StructuredText } from "react-datocms/structured-text";
 import { isCdaStructuredTextValue } from "datocms-structured-text-utils";
+import { StructuredText } from "react-datocms/structured-text";
+
 import { renderBlock } from "./renderBlock.jsx";
 import { renderInlineRecord } from "./renderInlineRecord.jsx";
 import { renderLinkToRecord } from "./renderLinkToRecord.jsx";

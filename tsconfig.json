@@ -9,13 +9,13 @@
       "path": "./apps/lundi-bleu"
     },
     {
+      "path": "./apps/vandiessen"
+    },
+    {
       "path": "./packages/components"
     },
     {
       "path": "./packages/data"
-    },
-    {
-      "path": "./packages/datocms-config"
     },
     {
       "path": "./packages/hooks"

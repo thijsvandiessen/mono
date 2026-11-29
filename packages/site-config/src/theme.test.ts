@@ -1,5 +1,6 @@
-import { defaultTheme, resolveTheme, themeToCss } from "./theme.js";
 import { describe, expect, it } from "vitest";
+
+import { defaultTheme, resolveTheme, themeToCss } from "./theme.js";
 
 describe("resolveTheme", () => {
   it("uses the default theme when a site sets nothing", () => {

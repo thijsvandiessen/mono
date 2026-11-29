@@ -1,7 +1,7 @@
-import type { Concert } from "../../types/concert.js";
 import type { ConcertDetailFragment } from "../../generated/graphql.js";
-import { concertFormatter } from "./concert.js";
+import type { Concert } from "../../types/concert.js";
 import { concertsSchema } from "../schemas.js";
+import { concertFormatter } from "./concert.js";
 
 export const concertsFormatter = (concerts: ConcertDetailFragment[]): Concert[] =>
   concertsSchema.parse(

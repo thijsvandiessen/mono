@@ -1,13 +1,14 @@
-import { describe, expect, it, vi } from "vitest";
-import { ConcertListItem } from "./concertListItem.jsx";
+// @vitest-environment happy-dom
 import { getConcert } from "@mono/data";
-import { mockConcert } from "./mocks/mockConcert.js";
-import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import { renderWithIntl } from "../test-utils/renderWithIntl.js";
+import { ConcertListItem } from "./concertListItem.jsx";
+import { mockConcert } from "./mocks/mockConcert.js";
 
 vi.mock("@mono/next-js", () => {
   return {
-    _esModule: true,
     Link: vi.fn(({ href, onClick, className, children }) => (
       <a className={className} href={href} onClick={onClick}>
         {children}
@@ -19,24 +20,18 @@ vi.mock("@mono/next-js", () => {
   };
 });
 
-vi.mock("../location/index.js", () => {
+vi.mock("../location/index.js", async () => {
   const originalModule =
-    vi.importActual<typeof import("../location/index.js")>("../location/index.js");
+    await vi.importActual<typeof import("../location/index.js")>("../location/index.js");
   return {
-    __esModule: true,
     ...originalModule,
     Location: vi.fn(() => <p>Location Component</p>),
   };
 });
 
-vi.mock("@mono/data", () => {
-  const originalModule = vi.importActual<typeof import("@mono/data")>("@mono/data");
-  return {
-    __esModule: true,
-    ...originalModule,
-    getConcert: vi.fn(),
-  };
-});
+vi.mock("@mono/data", () => ({
+  getConcert: vi.fn(),
+}));
 
 const getConcertMock = vi.mocked(getConcert);
 

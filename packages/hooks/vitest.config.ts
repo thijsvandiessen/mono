@@ -1,14 +1,14 @@
-import { configDefaults, defineConfig } from "vitest/config";
-import { fileURLToPath } from "url";
-import path from "path";
-import react from "@vitejs/plugin-react";
+import path from "node:path";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import react from "@vitejs/plugin-react";
+import { configDefaults, defineConfig } from "vitest/config";
+
+const __dirname = import.meta.dirname;
 
 export default defineConfig({
   plugins: [react()],
   test: {
-    environment: "jsdom",
+    environment: "node",
     setupFiles: ["./src/vitest.setup.ts"],
     exclude: [...configDefaults.exclude, "dist/**"],
     pool: "threads",

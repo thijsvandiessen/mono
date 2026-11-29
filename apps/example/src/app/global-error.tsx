@@ -2,6 +2,7 @@
 
 import { ErrorMessage, messages } from "@mono/components";
 import { NextIntlClientProvider } from "next-intl";
+
 import { siteConfig } from "../../site.config";
 
 /* Renders outside the root layout, so it brings its own translations. */
