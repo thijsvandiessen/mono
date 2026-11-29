@@ -26,6 +26,6 @@ export const renderInlineRecord = ({
       </Link>
     );
   }
-  // TODO: error logging
+  console.error("renderInlineRecord: Unknown record type", record);
   return null;
 };
