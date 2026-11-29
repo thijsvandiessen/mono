@@ -1,5 +1,6 @@
-import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+
+import { findA11yViolations } from "../../support/axe.ts";
 
 // The hero colours must hold up whichever colour scheme the visitor's OS uses.
 for (const colorScheme of ["light", "dark"] as const) {
@@ -8,10 +9,7 @@ for (const colorScheme of ["light", "dark"] as const) {
 
     test("homepage has no WCAG 2.2 AA violations", async ({ page }) => {
       await page.goto("/");
-      const results = await new AxeBuilder({ page })
-        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-        .analyze();
-      expect(results.violations).toEqual([]);
+      expect(await findA11yViolations(page)).toEqual([]);
     });
   });
 }
