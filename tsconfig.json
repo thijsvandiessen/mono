@@ -9,6 +9,9 @@
       "path": "./apps/lundi-bleu"
     },
     {
+      "path": "./apps/vandiessen"
+    },
+    {
       "path": "./packages/components"
     },
     {
