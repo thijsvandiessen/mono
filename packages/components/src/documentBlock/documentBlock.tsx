@@ -22,10 +22,7 @@ export const DocumentBlock = ({ record }: Props) => {
 
   return (
     <p className={styles.root}>
-      <span className={classNames(styles.title, "h4")}>
-        {t("title")}
-        {/* TODO: the name of the document */}
-      </span>
+      <span className={classNames(styles.title, "h4")}>{asset.name ?? t("title")}</span>
       <span className={styles.download}>
         <Button
           href={asset.url}
