@@ -4,6 +4,11 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
+    # Every update may carry a security fix, so commit as fix(deps)/fix(deps-dev):
+    # release-please then puts it in the changelog and cuts a patch release.
+    commit-message:
+      prefix: "fix"
+      include: "scope"
     # Group related packages so they land in one PR. Groups only cover minor
     # and patch updates; majors still get their own PR (and are not
     # auto-merged).
@@ -49,6 +54,11 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Every update may carry a security fix, so commit as fix(deps)/fix(deps-dev):
+    # release-please then puts it in the changelog and cuts a patch release.
+    commit-message:
+      prefix: "fix"
+      include: "scope"
     groups:
       actions:
         patterns: ["*"]
