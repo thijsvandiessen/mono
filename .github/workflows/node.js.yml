@@ -51,12 +51,16 @@ jobs:
       - name: Type-check tests
         run: pnpm exec turbo typecheck
 
+      # Runs the root Vitest config, which covers every package through
+      # `projects` and writes the report to coverage/. Packages have no
+      # test:coverage script, so `turbo test:coverage` would run no tests.
       - name: Test project with coverage
-        run: pnpm exec turbo test:coverage
+        run: pnpm test:coverage
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v7
         with:
           name: coverage-report-node-${{ matrix.node-version }}
           path: coverage/
+          if-no-files-found: error
           retention-days: 30
