@@ -1,4 +1,5 @@
-import { formatCloudinaryImage, getPage, isOfTypeCloudinaryAsset } from "@mono/data";
+import { getPage } from "@mono/data";
+import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { notFound } from "@mono/next-js";
 
 import { ContentField } from "../contentField/index.js";

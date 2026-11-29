@@ -6,13 +6,9 @@ import { describe, expect, it, vi } from "vitest";
 
 import { Location, type Props } from "./location.js";
 
-vi.mock("@mono/data", async () => {
-  const originalModule = await vi.importActual("@mono/data");
-  return {
-    ...originalModule,
-    getLocation: vi.fn(),
-  };
-});
+vi.mock("@mono/data", () => ({
+  getLocation: vi.fn(),
+}));
 
 const getLocationMock = vi.mocked(getLocation);
 

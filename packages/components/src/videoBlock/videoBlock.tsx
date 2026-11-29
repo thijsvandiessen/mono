@@ -1,6 +1,7 @@
 "use client";
 
-import { type VideoFragment, formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data";
+import type { VideoFragment } from "@mono/data";
+import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { Image } from "@mono/next-js";
 import { useCallback, useState } from "react";
 

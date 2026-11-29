@@ -1,8 +1,5 @@
-import {
-  type DocumentFragment,
-  formatCloudinaryDocument,
-  isOfTypeCloudinaryAsset,
-} from "@mono/data";
+import type { DocumentFragment } from "@mono/data";
+import { formatCloudinaryDocument, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { formatBytes } from "@mono/utils";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
