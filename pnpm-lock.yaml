@@ -673,9 +673,15 @@ importers:
 
   packages/next-js:
     dependencies:
+      '@mono/site-config':
+        specifier: workspace:*
+        version: link:../site-config
       next:
         specifier: 16.4.6
         version: 16.4.6(@playwright/test@1.65.1)(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
+      next-intl:
+        specifier: 4.16.2
+        version: 4.16.2(@swc/helpers@0.5.23)(@types/react@19.3.3)(next@16.4.6(@playwright/test@1.65.1)(@types/node@26.6.11)(babel-plugin-react-compiler@1.0.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       react:
         specifier: 19.3.1
         version: 19.3.1

@@ -3,8 +3,6 @@ import { getPageSeo } from "@mono/data";
 import { viewport } from "@mono/utils";
 import type { Metadata, Viewport } from "next";
 
-import { siteConfig } from "../../../site.config";
-
 interface PageProps {
   params: Promise<{ slug: string[] }>;
   searchParams: Promise<{ [key: string]: string[] | undefined }>;
@@ -12,10 +10,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const { data } = await getPageSeo({
-    slug: slug.join("/"),
-    fallback: { locale: siteConfig.languageTag },
-  });
+  const { data } = await getPageSeo({ slug: slug.join("/") });
   return data;
 }
 

@@ -9,13 +9,21 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
+    },
+    "./config": {
+      "types": "./dist/config/index.d.ts",
+      "import": "./dist/config/index.js",
+      "default": "./dist/config/index.js"
     }
   },
   "scripts": {
-    "build": "tsc"
+    "build": "tsc",
+    "test": "vitest run -c ./vitest.config.ts"
   },
   "dependencies": {
+    "@mono/site-config": "workspace:*",
     "next": "16.4.6",
+    "next-intl": "4.16.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "zod": "4.6.7"

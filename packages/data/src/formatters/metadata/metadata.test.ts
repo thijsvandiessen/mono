@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { metadataFormatter } from "./metadata.js";
 import { mockData } from "./mockData.js";
@@ -162,5 +162,12 @@ describe("metadataFormatter", () => {
   it("falls back to the given locale when the CMS sets no og:locale", () => {
     const res = metadataFormatter(undefined, siteMetadata, "some-page", { locale: "en-GB" });
     expect(res.openGraph).toEqual(expect.objectContaining({ locale: "en-GB" }));
+  });
+
+  it("falls back to the site's content language when no locale is given", () => {
+    vi.stubEnv("NEXT_PUBLIC_CONTENT_LANGUAGE", "en-US");
+    const res = metadataFormatter(undefined, siteMetadata, "some-page");
+    vi.unstubAllEnvs();
+    expect(res.openGraph).toEqual(expect.objectContaining({ locale: "en-US" }));
   });
 });

@@ -64,7 +64,7 @@ export const getConcertMetadata = async ({
   locale,
 }: {
   slug: string;
-  /** `og:locale` when the CMS sets none, usually `siteConfig.languageTag`. */
+  /** `og:locale` when the CMS sets none. Defaults to the site's content language. */
   locale?: string;
 }) => {
   const [{ data: concert }, { metadata }] = await Promise.all([

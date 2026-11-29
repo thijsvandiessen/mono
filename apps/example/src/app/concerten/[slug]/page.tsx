@@ -2,8 +2,6 @@ import { ConcertPage, getConcertMetadata } from "@mono/components";
 import { viewport } from "@mono/utils";
 import type { Metadata, Viewport } from "next";
 
-import { siteConfig } from "../../../../site.config";
-
 interface PageProps {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string[] | undefined }>;
@@ -11,7 +9,7 @@ interface PageProps {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  return getConcertMetadata({ slug, locale: siteConfig.languageTag });
+  return getConcertMetadata({ slug });
 }
 
 export const generateViewport = (): Viewport => viewport;

@@ -1,6 +1,7 @@
 import type { Metadata } from "@mono/next-js";
 
 import type { ConcertPageSeoFragment, PageDetailSeoFragment } from "../../generated/graphql.js";
+import { getContentLanguage } from "../../linkConfig.js";
 import { metaTitleFormatter } from "../metaTitleFormatter.js";
 import type { SiteMetadata } from "../siteMetadata/metadata.type.js";
 import { metadataSchema } from "./schema.js";
@@ -9,7 +10,7 @@ import { metadataSchema } from "./schema.js";
 export interface MetadataFallback {
   description?: string;
   image?: { url: string; width?: number; height?: number };
-  /** `og:locale` when the CMS sets none, usually `siteConfig.languageTag`. Defaults to `nl-NL`. */
+  /** `og:locale` when the CMS sets none. Defaults to the site's content language. */
   locale?: string;
 }
 
@@ -51,7 +52,7 @@ export const metadataFormatter = (
       // Every CMS page is published as an article.
       type: "article",
       images: image ? [image] : [],
-      locale: tag("property", "og:locale") ?? fallback.locale ?? "nl-NL",
+      locale: tag("property", "og:locale") ?? fallback.locale ?? getContentLanguage(),
     },
     twitter: {
       card: "summary_large_image",

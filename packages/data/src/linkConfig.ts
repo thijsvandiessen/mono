@@ -10,10 +10,11 @@ const getUrl = () => {
 };
 
 /*
- * Language tag sent with every request. Sites in another language set
- * NEXT_PUBLIC_CONTENT_LANGUAGE (for example `en-GB`).
+ * Language tag of the site's content, sent with every request. withSiteConfig
+ * from @mono/next-js sets NEXT_PUBLIC_CONTENT_LANGUAGE to the language tag in
+ * the app's site.config.ts.
  */
-const getContentLanguage = () => process.env.NEXT_PUBLIC_CONTENT_LANGUAGE || "nl-NL";
+export const getContentLanguage = () => process.env.NEXT_PUBLIC_CONTENT_LANGUAGE || "nl-NL";
 
 export const linkConfig = {
   url: getUrl(),
