@@ -32,6 +32,6 @@
     "dotenv": "18.0.10",
     "turbo": "2.11.13",
     "typescript": "7.0.2",
-    "vitest": "5.1.1"
+    "vitest": "5.1.2"
   }
 }
