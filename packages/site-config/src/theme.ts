@@ -27,6 +27,26 @@ export interface ThemeFont {
   faces: FontFace[];
 }
 
+/** Sizes and spacing of the page layout. Any CSS length. */
+export interface ThemeLayout {
+  /** Maximum width of text content, `--max-content-width`. */
+  contentWidth: string;
+  /** Maximum width of wider blocks such as documents, `--layout-max-content-width`. */
+  wideContentWidth: string;
+  /** Space between page sections on small screens, `--layout-default-mobile-spacing`. */
+  spacingMobile: string;
+  /** Space between page sections from 50rem wide, `--layout-default-desktop-spacing`. */
+  spacingDesktop: string;
+}
+
+/** Body text settings. */
+export interface ThemeText {
+  /** Font size of body text, `--text-size`. */
+  size: string;
+  /** Line height of body text, `--text-line-height`. */
+  lineHeight: string;
+}
+
 export interface SiteTheme {
   colors: ThemeColors;
   fonts: {
@@ -35,15 +55,19 @@ export interface SiteTheme {
     /** Headings, read through `--typography-serif`. */
     serif: ThemeFont;
   };
+  layout: ThemeLayout;
+  text: ThemeText;
 }
 
-/** What a site may set: any color or font it leaves out keeps the default. */
+/** What a site may set: anything it leaves out keeps the default. */
 export interface SiteThemeInput {
   colors?: Partial<ThemeColors>;
   fonts?: {
     sans?: Partial<ThemeFont>;
     serif?: Partial<ThemeFont>;
   };
+  layout?: Partial<ThemeLayout>;
+  text?: Partial<ThemeText>;
 }
 
 const systemSans =
@@ -67,6 +91,16 @@ export const defaultTheme: SiteTheme = {
     sans: { family: "system-sans", fallback: systemSans, faces: [] },
     serif: { family: "system-serif", fallback: systemSerif, faces: [] },
   },
+  layout: {
+    contentWidth: "48rem",
+    wideContentWidth: "50rem",
+    spacingMobile: "4rem",
+    spacingDesktop: "8rem",
+  },
+  text: {
+    size: "1.125em",
+    lineHeight: "1.6",
+  },
 };
 
 export const resolveTheme = (input: SiteThemeInput = {}): SiteTheme => {
@@ -76,6 +110,8 @@ export const resolveTheme = (input: SiteThemeInput = {}): SiteTheme => {
       sans: { ...defaultTheme.fonts.sans, ...input.fonts?.sans },
       serif: { ...defaultTheme.fonts.serif, ...input.fonts?.serif },
     },
+    layout: { ...defaultTheme.layout, ...input.layout },
+    text: { ...defaultTheme.text, ...input.text },
   };
   assertSafeTheme(theme);
   return theme;
@@ -90,6 +126,11 @@ const unsafe = /[<>{};\\]/;
 const assertSafeTheme = (theme: SiteTheme) => {
   const values: [string, string][] = [
     ...Object.entries(theme.colors),
+    ...Object.entries(theme.layout).map(([key, value]): [string, string] => [
+      `layout.${key}`,
+      value,
+    ]),
+    ...Object.entries(theme.text).map(([key, value]): [string, string] => [`text.${key}`, value]),
     ...Object.entries(theme.fonts).flatMap(([name, font]): [string, string][] => [
       [`fonts.${name}.family`, font.family],
       [`fonts.${name}.fallback`, font.fallback],
@@ -117,12 +158,28 @@ const fontFaces = ({ family, faces }: ThemeFont) =>
       `@font-face{font-family:"${family}";src:url("${encodeURI(src)}") format("${src.endsWith(".woff") ? "woff" : "woff2"}");font-weight:${weight};font-style:${style};font-display:swap}`,
   );
 
-/** The CSS for a theme: `--color-*` and `--typography-*` on `:root`, plus `@font-face` rules. */
+/* The custom property each layout setting is read through by the components. */
+const layoutProperties: Record<keyof ThemeLayout, string> = {
+  contentWidth: "--max-content-width",
+  wideContentWidth: "--layout-max-content-width",
+  spacingMobile: "--layout-default-mobile-spacing",
+  spacingDesktop: "--layout-default-desktop-spacing",
+};
+
+/**
+ * The CSS for a theme: the `--color-*`, `--typography-*`, layout and `--text-*`
+ * custom properties on `:root`, plus `@font-face` rules.
+ */
 export const themeToCss = (theme: SiteTheme): string => {
   const declarations = [
     ...Object.entries(theme.colors).map(([key, value]) => `--color-${kebab(key)}:${value}`),
     `--typography-sans:${fontStack(theme.fonts.sans)}`,
     `--typography-serif:${fontStack(theme.fonts.serif)}`,
+    ...Object.entries(theme.layout).map(
+      ([key, value]) => `${layoutProperties[key as keyof ThemeLayout]}:${value}`,
+    ),
+    `--text-size:${theme.text.size}`,
+    `--text-line-height:${theme.text.lineHeight}`,
   ];
   return [
     `:root{${declarations.join(";")}}`,

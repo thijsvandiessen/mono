@@ -12,6 +12,8 @@ export {
   type SiteThemeInput,
   type ThemeColors,
   type ThemeFont,
+  type ThemeLayout,
+  type ThemeText,
   defaultTheme,
   resolveTheme,
   themeToCss,

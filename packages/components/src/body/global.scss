@@ -1,41 +1,16 @@
+/*
+ * Every design token (--color-*, --typography-*, layout widths and spacing,
+ * --text-*) comes from the site's theme: Body renders them from
+ * site.config.ts via themeToCss(). This file only holds element and utility rules.
+ */
+
 body {
   margin: 0;
-}
-
-:root {
-  /*
-   * Brand colors (--color-*) and fonts (--typography-*) come from the site's
-   * theme: Body renders them from site.config.ts via themeToCss().
-   */
-
-  --breakpoint-xs: 31.25rem;
-  --breakpoint-sm: 50rem;
-  --breakpoint-md: 62.5rem;
-  --breakpoint-lg: 75rem;
-  --breakpoint-xl: 87.5rem;
-  --breakpoint-xxl: 120rem;
-
-  --layout-md-width: 50rem;
-
-  --layout-max-content-width: 50rem;
-
-  --layout-content-padding: 24px;
-
-  --layout-default-mobile-spacing: 4rem;
-  --layout-default-desktop-spacing: 8rem;
-
-  --max-content-width: 48rem;
-
-  --default-mobile-spacing: 4rem;
-  --default-desktop-spacing: 8rem;
-}
-
-body {
   font-family: var(--typography-sans);
   background-color: var(--color-background);
   color: var(--color-primary-dark);
-  line-height: 1.6;
-  font-size: 1.125em;
+  line-height: var(--text-line-height);
+  font-size: var(--text-size);
   word-break: break-word;
 }
 
