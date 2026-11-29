@@ -15,7 +15,8 @@
         "import": "./dist/index.js",
         "default": "./dist/index.js"
       }
-    }
+    },
+    "./global.scss": "./dist/body/global.scss"
   },
   "scripts": {
     "build": "pnpm run clean && pnpm run build:scss && tsc",
