@@ -15,9 +15,6 @@
       "path": "./packages/data"
     },
     {
-      "path": "./packages/datocms-config"
-    },
-    {
       "path": "./packages/hooks"
     },
     {
