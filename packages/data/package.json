@@ -42,7 +42,7 @@
     "@apollo/rover": "1.1.0",
     "@commitlint/config-conventional": "21.2.4",
     "@graphql-codegen/cli": "8.0.0",
-    "@graphql-codegen/client-preset": "7.0.0",
+    "@graphql-codegen/client-preset": "7.0.1",
     "@graphql-codegen/introspection": "7.0.0",
     "@mono/typescript-config": "workspace:*",
     "@testing-library/jest-dom": "8.0.0",
