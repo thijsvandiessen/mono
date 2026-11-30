@@ -9,6 +9,7 @@
   "include": [
     "./tests/**/*.ts",
     "./mock-tests/**/*.ts",
+    "./support/**/*.ts",
     "./mock-server/**/*.ts",
     "./playwright.config.ts",
     "./playwright.mock.config.ts"

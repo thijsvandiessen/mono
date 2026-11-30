@@ -12,6 +12,12 @@ const themes: Record<string, SiteTheme> = {
 
 const preview: Preview = {
   parameters: {
+    // Same rule set as the e2e scans in e2e/support/axe.ts: WCAG 2.2 level A and AA.
+    a11y: {
+      options: {
+        runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] },
+      },
+    },
     controls: {
       matchers: {
         color: /(background|color)$/i,

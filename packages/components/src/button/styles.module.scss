@@ -1,3 +1,5 @@
+@use "../styles/visually-hidden" as *;
+
 .button {
   font-weight: bold;
   display: inline-flex;
@@ -12,6 +14,10 @@
   &:focus {
     text-decoration: none;
   }
+}
+
+.visuallyHidden {
+  @include visually-hidden;
 }
 
 .suffix {
@@ -60,10 +66,11 @@
 
 .tertiary {
   color: var(--color-background);
-  background-color: var(--color-secondary);
+  // Plain --color-secondary gives white text only 4.2:1; this reaches 5.3:1 (WCAG AA is 4.5:1).
+  background-color: color-mix(in hsl, var(--color-secondary) 90%, black);
 
   .suffix {
-    color: var(--color-secondary-light);
+    color: var(--color-background);
   }
 
   &:hover,

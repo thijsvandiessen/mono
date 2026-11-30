@@ -4,6 +4,9 @@
  * Texts use ICU message syntax, see https://next-intl.dev/docs/usage/messages.
  */
 export const nl = {
+  Button: {
+    opensInNewTab: "(opent in een nieuw tabblad)",
+  },
   ConcertListItem: {
     concertPast: "Concert voorbij",
     buyTickets: "Koop nu kaarten",

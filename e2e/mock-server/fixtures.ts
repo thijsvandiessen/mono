@@ -30,9 +30,16 @@ export const paragraph = (text: string): Node => ({
   children: [span(text)],
 });
 
+const link = (url: string, text: string): Node => ({ type: "link", url, children: [span(text)] });
+
+const paragraphWith = (...children: Node[]): Node => ({ type: "paragraph", children });
+
+/* Places the record with this id from the field's `blocks` in the text. */
+const block = (item: string): Node => ({ type: "block", item });
+
 export const structuredText = (...children: Node[]) => ({
   value: { schema: "dast", document: { type: "root", children } },
-  blocks: [],
+  blocks: [] as Node[],
   links: [],
 });
 
@@ -65,12 +72,38 @@ export const pages = [
     seo: seo("Homepage", "Welkom bij Lundi Bleu"),
     _seoMetaTags: [],
     content: [
-      headerBlock(
-        "page-homepage-header",
-        heading(1, "Lundi Bleu - Strijkorkest"),
-        paragraph("Een strijkorkest uit Amsterdam."),
+      // A Button inside rich text, as on the live homepage: the rich-text link
+      // colour must not override the button's own colours.
+      record("HeaderRecord", "page-homepage-header", {
+        body: {
+          ...structuredText(
+            heading(1, "Lundi Bleu - Strijkorkest"),
+            paragraph("Een strijkorkest uit Amsterdam."),
+            block("page-homepage-cta"),
+          ),
+          blocks: [
+            record("CallToActionRecord", "page-homepage-cta", {
+              label: "Bekijk onze concertagenda",
+              variant: "primary",
+              externalUrl: null,
+              pageLink: record("PageRecord", "page-concerten", {
+                title: "Concerten",
+                slug: "concerten",
+              }),
+            }),
+          ],
+        },
+        cover: null,
+      }),
+      textBlock(
+        "page-homepage-text",
+        heading(2, "Over ons"),
+        paragraphWith(
+          span("Wij spelen graag. Vragen? Kijk op "),
+          link("/contact", "onze contactpagina"),
+          span("."),
+        ),
       ),
-      textBlock("page-homepage-text", heading(2, "Over ons"), paragraph("Wij spelen graag.")),
     ],
   }),
   record("PageRecord", "page-concerten", {

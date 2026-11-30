@@ -41,6 +41,9 @@
 }
 
 .link {
+  // Keeps every link at least the 24px target size of WCAG 2.5.8, whatever the line-height.
+  display: inline-block;
+  min-height: 1.5rem;
   color: var(--color-background);
 
   &:hover,

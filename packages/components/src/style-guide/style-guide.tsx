@@ -1,6 +1,8 @@
+import styles from "./styles.module.scss";
+
 export const StyleGuide = () => {
   return (
-    <div>
+    <div className={styles.root}>
       <h1>style guide</h1>
 
       <h2>headings</h2>

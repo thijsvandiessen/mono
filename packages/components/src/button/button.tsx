@@ -1,5 +1,6 @@
 import { Link } from "@mono/next-js";
 import classNames from "classnames";
+import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
 import styles from "./styles.module.scss";
@@ -26,19 +27,27 @@ export const Button = ({
   rightIcon,
   suffix,
   variant = "primary",
-}: Props) => (
-  <Link
-    className={classNames(className, styles.button, styles[variant], "text-small")}
-    href={href}
-    target={target}
-    rel={rel}
-  >
-    {leftIcon}
-    {children && (
-      <span>
-        {children} {suffix && <span className={styles.suffix}>{suffix}</span>}
-      </span>
-    )}
-    {rightIcon}
-  </Link>
-);
+}: Props) => {
+  const t = useTranslations("Button");
+
+  return (
+    <Link
+      className={classNames(className, styles.button, styles[variant], "text-small")}
+      href={href}
+      target={target}
+      rel={rel}
+    >
+      {leftIcon}
+      {children && (
+        <span>
+          {children} {suffix && <span className={styles.suffix}>{suffix}</span>}
+          {/* Screen reader users are told up front that the link leaves this tab. */}
+          {target === "_blank" && (
+            <span className={styles.visuallyHidden}>{t("opensInNewTab")}</span>
+          )}
+        </span>
+      )}
+      {rightIcon}
+    </Link>
+  );
+};
