@@ -1,6 +1,8 @@
 /*
- * Site configuration only: design tokens and font faces. Nothing here styles
- * an element; components own their styles in their CSS modules.
+ * The demo site's theme, a copy of the Lundi Bleu values: the values for the
+ * design tokens that the @mono/components styles read (see
+ * packages/components/README.md), and the fonts they name. Components ship
+ * no values of their own.
  */
 :root {
   --color-background: #ffffff;
@@ -10,32 +12,15 @@
   --color-primary-dark: hsl(215deg 100% 10% / 1);
   --color-primary-light: hsl(215deg 100% 60% / 1);
   --color-secondary: hsl(30deg, 80%, 40%);
-  --color-secondary-dark: hsl(30deg, 80%, 20%);
   --color-secondary-light: hsl(30deg, 90%, 80%);
 
   --typography-sans: "dm-sans", serif;
   --typography-serif: "dm-serif", serif;
 
-  --breakpoint-xs: 31.25rem;
-  --breakpoint-sm: 50rem;
-  --breakpoint-md: 62.5rem;
-  --breakpoint-lg: 75rem;
-  --breakpoint-xl: 87.5rem;
-  --breakpoint-xxl: 120rem;
-
-  --layout-md-width: 50rem;
-
+  --max-content-width: 48rem;
   --layout-max-content-width: 50rem;
-
-  --layout-content-padding: 24px;
-
   --layout-default-mobile-spacing: 4rem;
   --layout-default-desktop-spacing: 8rem;
-
-  --max-content-width: 48rem;
-
-  --default-mobile-spacing: 4rem;
-  --default-desktop-spacing: 8rem;
 }
 
 @font-face {

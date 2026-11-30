@@ -1,3 +1,4 @@
+import "./theme.css";
 import { Body } from "@mono/components";
 import { getGeneralInfo, getSiteMetadata } from "@mono/data";
 import { getLocale } from "next-intl/server";

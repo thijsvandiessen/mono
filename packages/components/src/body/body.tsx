@@ -1,4 +1,3 @@
-import "./global.scss";
 import type { NavigationData, SiteMetadata } from "@mono/data";
 import { NextIntlClientProvider } from "next-intl";
 import React, { type ReactNode } from "react";

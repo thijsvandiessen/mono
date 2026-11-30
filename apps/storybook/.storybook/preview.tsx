@@ -1,6 +1,6 @@
-// The design tokens and font faces the apps load through <Body>. Without them
-// the a11y panel would check stories against the wrong colours.
-import "@mono/components/global.scss";
+// Components ship no theme, so the stories use Lundi Bleu's (its fonts come from
+// staticDirs in main.ts). Without one the a11y panel checks the wrong colours.
+import "../../lundi-bleu/src/app/theme.css";
 import { type Locale, locales, messages } from "@mono/components";
 import type { Preview } from "@storybook/react-vite";
 import { NextIntlClientProvider } from "next-intl";
