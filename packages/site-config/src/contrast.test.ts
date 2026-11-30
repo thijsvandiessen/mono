@@ -25,6 +25,8 @@ describe("parseColor", () => {
     ["rgb(0, 32, 77)", [0, 32, 77]],
     ["rgb(0 32 77 / 1)", [0, 32, 77]],
     ["rgb(  0, 32, 77 )", [0, 32, 77]],
+    ["rgb(100% 0% 50%)", [255, 0, 127.5]],
+    ["rgb(0 32 77 / 100%)", [0, 32, 77]],
   ])("reads %s", (value, rgb) => {
     expect(parseColor(value)).toEqual(rgb);
   });
@@ -36,7 +38,7 @@ describe("parseColor", () => {
     },
   );
 
-  it.each(["navy", "rgb(0 0 0 / 0.5)", "color-mix(in srgb, red, blue)"])(
+  it.each(["navy", "rgb(0 0 0 / 0.5)", "rgb(0 0 0 / 50%)", "color-mix(in srgb, red, blue)"])(
     "refuses %s, which it can't check",
     (value) => {
       expect(() => parseColor(value)).toThrow(/Cannot check/);
