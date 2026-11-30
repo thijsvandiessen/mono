@@ -3,7 +3,7 @@
   font-family: var(--typography-sans);
   background-color: var(--color-background);
   color: var(--color-primary-dark);
-  line-height: 1.6;
-  font-size: 1.125em;
+  line-height: var(--text-line-height);
+  font-size: var(--text-size);
   word-break: break-word;
 }

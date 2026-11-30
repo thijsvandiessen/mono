@@ -4,32 +4,28 @@ Shared React components for the sites in this repo. The package is white label: 
 
 ## Theming
 
-Component styles only read CSS custom properties. Each app defines them on `:root` in its own theme file, imported from its root layout, along with any `@font-face` rules its fonts need:
+Component styles only read CSS custom properties. Each app sets their values in the `theme` of its root `site.config.ts` (see `SiteThemeInput` in `@mono/site-config`); `Body` renders them with `themeToCss`, together with the `@font-face` rules of the theme's fonts.
 
-- `apps/lundi-bleu/src/app/theme.css`
-- `apps/example/src/app/theme.css`
-- `apps/vandiessen/src/app/globals.css`
+| Token                              | Theme key                 | Used for                                                                                                           |
+| ---------------------------------- | ------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `--color-background`               | `colors.background`       | Page background, and text on primary surfaces (buttons, header, footer)                                            |
+| `--color-primary`                  | `colors.primary`          | Main brand colour: primary buttons, header and footer backgrounds, links                                           |
+| `--color-primary-dark`             | `colors.primaryDark`      | Body text, text on light buttons                                                                                   |
+| `--color-primary-light`            | `colors.primaryLight`     | Secondary button and image placeholder backgrounds (never text: hovered links use `primaryDark` with an underline) |
+| `--color-secondary`                | `colors.secondary`        | Accent: tertiary buttons, rules, gradients                                                                         |
+| `--color-secondary-light`          | `colors.secondaryLight`   | Headings on primary surfaces, button hover                                                                         |
+| `--color-light`                    | `colors.light`            | Subtle backgrounds (submenus, document blocks)                                                                     |
+| `--color-grey`                     | `colors.grey`             | Muted text (button suffix on hover)                                                                                |
+| `--typography-sans`                | `fonts.sans`              | Body text font stack                                                                                               |
+| `--typography-serif`               | `fonts.serif`             | Navigation and display font stack                                                                                  |
+| `--max-content-width`              | `layout.contentWidth`     | Width of the main content column                                                                                   |
+| `--layout-max-content-width`       | `layout.wideContentWidth` | Width of document blocks                                                                                           |
+| `--layout-default-mobile-spacing`  | `layout.spacingMobile`    | Vertical spacing between sections on small screens                                                                 |
+| `--layout-default-desktop-spacing` | `layout.spacingDesktop`   | Vertical spacing between sections on wide screens                                                                  |
+| `--text-size`                      | `text.size`               | Body text size                                                                                                     |
+| `--text-line-height`               | `text.lineHeight`         | Body text line height                                                                                              |
 
-A token that is not defined is empty in the browser, so the styles that read it silently fall back to inherited or transparent values. An app must define every token read by the components it renders.
-
-| Token                              | Used for                                                                 |
-| ---------------------------------- | ------------------------------------------------------------------------ |
-| `--color-background`               | Page background, and text on primary surfaces (buttons, header, footer)  |
-| `--color-primary`                  | Main brand colour: primary buttons, header and footer backgrounds, links |
-| `--color-primary-dark`             | Body text, text on light buttons                                         |
-| `--color-primary-light`            | Link hover, secondary button background                                  |
-| `--color-secondary`                | Accent: tertiary buttons, rules, gradients                               |
-| `--color-secondary-light`          | Headings on primary surfaces, button hover                               |
-| `--color-light`                    | Subtle backgrounds (submenus, document blocks)                           |
-| `--color-grey`                     | Muted text (button suffix on hover)                                      |
-| `--typography-sans`                | Body text font stack                                                     |
-| `--typography-serif`               | Navigation and display font stack                                        |
-| `--max-content-width`              | Width of the main content column                                         |
-| `--layout-max-content-width`       | Width of document blocks                                                 |
-| `--layout-default-mobile-spacing`  | Vertical spacing between sections on small screens                       |
-| `--layout-default-desktop-spacing` | Vertical spacing between sections on wide screens                        |
-
-Text colours must keep WCAG AA contrast (4.5:1, or 3:1 for large text) against the surfaces they are paired with in this table. The axe scans in `e2e/` check the rendered sites.
+Text colours must keep WCAG AA contrast (4.5:1) on the surfaces the components put them on. `contrastPairs` in `@mono/site-config` lists every such pair, and `defineSiteConfig` rejects a theme that misses one, unless the site names it in `theme.acceptedContrastIssues` as a deliberate exception. Keep `contrastPairs` in step when a component pairs tokens differently. The axe scans in `e2e/` check the rendered sites as well.
 
 ## Styles
 

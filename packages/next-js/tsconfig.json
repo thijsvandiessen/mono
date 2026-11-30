@@ -10,5 +10,7 @@
     "tsBuildInfoFile": "dist/tsconfig.tsbuildinfo",
     "rootDir": "src"
   },
-  "include": ["src/**/*", "src/*"]
+  "references": [{ "path": "../site-config" }],
+  "include": ["src/**/*", "src/*"],
+  "exclude": ["src/**/*.test.ts"]
 }

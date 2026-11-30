@@ -59,7 +59,14 @@ export const getConcertDescription = async (
  * Metadata for a concert page. SEO fields filled in the CMS win; otherwise the
  * description is generated from the concert and the poster is the social image.
  */
-export const getConcertMetadata = async ({ slug }: { slug: string }) => {
+export const getConcertMetadata = async ({
+  slug,
+  locale,
+}: {
+  slug: string;
+  /** `og:locale` when the CMS sets none. Defaults to the site's content language. */
+  locale?: string;
+}) => {
   const [{ data: concert }, { metadata }] = await Promise.all([
     getConcertPage({ slug }),
     getSiteMetadata(),
@@ -70,6 +77,6 @@ export const getConcertMetadata = async ({ slug }: { slug: string }) => {
     ? { url: concert.image.url, width: concert.image.width, height: concert.image.height }
     : undefined;
 
-  const { data } = await getConcertPageSeo({ slug, fallback: { description, image } });
+  const { data } = await getConcertPageSeo({ slug, fallback: { description, image, locale } });
   return data;
 };

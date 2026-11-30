@@ -1,9 +1,17 @@
-// Components ship no theme, so the stories use Lundi Bleu's (its fonts come from
-// staticDirs in main.ts). Without one the a11y panel checks the wrong colours.
-import "../../lundi-bleu/src/app/theme.css";
 import { type Locale, locales, messages } from "@mono/components";
+import { type SiteTheme, themeToCss } from "@mono/site-config";
 import type { Preview } from "@storybook/react-vite";
 import { NextIntlClientProvider } from "next-intl";
+
+import { siteConfig as example } from "../../example/site.config";
+import { siteConfig as lundiBleu } from "../../lundi-bleu/site.config";
+import { siteConfig as vandiessen } from "../../vandiessen/site.config";
+
+const themes: Record<string, SiteTheme> = {
+  "lundi-bleu": lundiBleu.theme,
+  example: example.theme,
+  vandiessen: vandiessen.theme,
+};
 
 const preview: Preview = {
   parameters: {
@@ -30,19 +38,31 @@ const preview: Preview = {
         dynamicTitle: true,
       },
     },
+    theme: {
+      description: "Site theme (colors and fonts)",
+      toolbar: {
+        title: "Theme",
+        icon: "paintbrush",
+        items: Object.keys(themes),
+        dynamicTitle: true,
+      },
+    },
   },
   initialGlobals: {
     locale: "nl",
+    theme: "lundi-bleu",
   },
   decorators: [
     (Story, { globals }) => {
       const locale = (globals.locale ?? "nl") as Locale;
+      const theme = themes[globals.theme as string] ?? lundiBleu.theme;
       return (
         <NextIntlClientProvider
           locale={locale}
           timeZone="Europe/Amsterdam"
           messages={messages[locale]}
         >
+          <style>{themeToCss(theme)}</style>
           <Story />
         </NextIntlClientProvider>
       );

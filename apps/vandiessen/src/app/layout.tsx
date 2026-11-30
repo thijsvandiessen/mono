@@ -1,9 +1,11 @@
 import "./globals.css";
+import { SiteThemeStyle } from "@mono/components";
 import type { Metadata } from "next";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale } from "next-intl/server";
 import { Lato } from "next/font/google";
 import { type ReactNode } from "react";
+
+import { siteConfig } from "../../site.config";
 
 const font = Lato({
   weight: ["400", "700"],
@@ -25,18 +27,17 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const locale = await getLocale();
-
   return (
-    <html lang={locale}>
+    <html lang={siteConfig.languageTag} className={font.variable}>
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <body className={font.className}>
+        <SiteThemeStyle theme={siteConfig.theme} />
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

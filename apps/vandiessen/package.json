@@ -12,6 +12,7 @@
   "dependencies": {
     "@mono/components": "workspace:*",
     "@mono/next-js": "workspace:*",
+    "@mono/site-config": "workspace:*",
     "next": "16.4.6",
     "next-intl": "4.16.2",
     "react": "19.3.1",

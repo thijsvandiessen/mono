@@ -1,4 +1,5 @@
 import type { NavigationData, SiteMetadata } from "@mono/data";
+import type { SiteLogo } from "@mono/site-config";
 import classNames from "classnames";
 import React, { type ReactNode } from "react";
 
@@ -11,11 +12,12 @@ type Props = {
   children: ReactNode;
   navigationData: NavigationData;
   metadata: SiteMetadata;
+  logo?: SiteLogo;
 };
 
-export const DefaultLayout = ({ children, metadata, navigationData }: Props) => (
+export const DefaultLayout = ({ children, metadata, navigationData, logo }: Props) => (
   <div className={classNames(styles.main)}>
-    <Navigation data={navigationData} />
+    <Navigation data={navigationData} logo={logo} />
     <main>{children}</main>
     <Footer metadata={metadata} data={navigationData} />
   </div>

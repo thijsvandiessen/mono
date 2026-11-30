@@ -1,7 +1,6 @@
 import { type PageLink, getConcertUrls, getConcertsMeta, getPages, getPagesMeta } from "@mono/data";
 
-// Same host as the canonical URLs on the pages.
-const URL = "https://www.lundibleu.nl";
+import { siteConfig } from "../../site.config";
 
 export default async function sitemap() {
   const pagesMeta = await getPagesMeta();
@@ -28,7 +27,7 @@ export default async function sitemap() {
   }
 
   return pages.map(({ url, updatedAt }) => ({
-    url: `${URL}${url}` as const,
+    url: `${siteConfig.url}${url}` as const,
     lastModified: new Date(updatedAt).toISOString(),
   }));
 }

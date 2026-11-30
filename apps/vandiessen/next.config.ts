@@ -1,8 +1,5 @@
-import { customNextConfig } from "@mono/next-js";
-import createNextIntlPlugin from "next-intl/plugin";
+import { withSiteConfig } from "@mono/next-js/config";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+import { siteConfig } from "./site.config";
 
-const nextConfig = customNextConfig();
-
-export default withNextIntl(nextConfig);
+export default withSiteConfig(siteConfig);

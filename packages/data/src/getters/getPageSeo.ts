@@ -1,4 +1,4 @@
-import { metadataFormatter } from "../formatters/index.js";
+import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
 import {
   GetPageSeoDocument,
   type GetPageSeoQuery,
@@ -7,7 +7,12 @@ import {
 import { client } from "../gqlClient.js";
 import { getSiteMetadata } from "./getSiteMetadata.js";
 
-export const getPageSeo = async ({ slug }: GetPageSeoQueryVariables) => {
+interface Props extends GetPageSeoQueryVariables {
+  /** Description, image and locale to use when the page has no SEO fields filled in. */
+  fallback?: MetadataFallback;
+}
+
+export const getPageSeo = async ({ slug, fallback }: Props) => {
   const { metadata } = await getSiteMetadata();
 
   try {
@@ -17,11 +22,11 @@ export const getPageSeo = async ({ slug }: GetPageSeoQueryVariables) => {
     );
 
     return {
-      data: metadataFormatter(data?.page ?? undefined, metadata, slug),
+      data: metadataFormatter(data?.page ?? undefined, metadata, slug, fallback),
       error,
     };
   } catch (error) {
     if (error instanceof Error) console.log(error.message);
-    return { data: metadataFormatter(undefined, metadata, slug), error };
+    return { data: metadataFormatter(undefined, metadata, slug, fallback), error };
   }
 };

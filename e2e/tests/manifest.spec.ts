@@ -6,7 +6,7 @@ test("links a web app manifest whose icons load", async ({ page, request }) => {
   expect(href).toBeTruthy();
 
   const manifest = await (await request.get(href!)).json();
-  expect(manifest).toMatchObject({ name: "Lundi Bleu - Strijkorkest", lang: "nl" });
+  expect(manifest).toMatchObject({ name: "Lundi Bleu - Strijkorkest", lang: "nl-NL" });
   for (const icon of manifest.icons) {
     expect((await request.get(icon.src)).ok(), icon.src).toBe(true);
   }

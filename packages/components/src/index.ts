@@ -1,6 +1,7 @@
 export { ErrorMessage } from "./errorMessage/index.js";
 export { LoadingSkeleton } from "./loadingSkeleton/index.js";
 export { Body } from "./body/index.js";
+export { SiteThemeStyle } from "./siteThemeStyle/index.js";
 export { StyleGuide } from "./style-guide/index.js";
 export { Button } from "./button/index.js";
 export { NotFound } from "./notFound/index.js";
@@ -22,3 +23,4 @@ export { DocumentBlock } from "./documentBlock/index.js";
 export { VideoBlock } from "./videoBlock/index.js";
 export { ArrowDown, ArrowRight, Cross, Hamburger, Logo, Pdf, Play } from "./icons/index.js";
 export { type Locale, type Messages, locales, messages } from "./messages/index.js";
+export { createRequestConfig } from "./messages/requestConfig.js";

@@ -1,14 +1,10 @@
-import { messages } from "@mono/components";
-import { getRequestConfig } from "next-intl/server";
+import { createRequestConfig } from "@mono/components";
 
-import { locale, timeZone } from "./config";
+import { siteConfig } from "../../site.config";
 
 /*
- * next-intl request config, without i18n routing: the whole site uses one
- * locale. Merge site-specific overrides into `messages` here when needed.
+ * next-intl request config: the whole site uses the locale from
+ * site.config.ts. To add site-specific texts, call getRequestConfig yourself
+ * and merge them into `messages[siteConfig.locale]`.
  */
-export default getRequestConfig(() => ({
-  locale,
-  timeZone,
-  messages: messages[locale],
-}));
+export default createRequestConfig(siteConfig);

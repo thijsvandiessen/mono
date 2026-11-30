@@ -160,8 +160,12 @@ $padding-large-left: 2.5rem;
   align-items: center;
   gap: 0.5rem;
 
+  // Darker and underlined rather than lighter: a light hover colour can't keep
+  // 4.5:1 on the background (see contrastPairs in @mono/site-config).
   &:hover {
-    color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 }
 
@@ -184,8 +188,12 @@ $padding-large-left: 2.5rem;
   margin-top: 1rem;
   padding: 1rem 0;
 
+  // Darker and underlined rather than lighter: a light hover colour can't keep
+  // 4.5:1 on the background (see contrastPairs in @mono/site-config).
   &:hover {
-    color: var(--color-primary-light);
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
   }
 
   @media screen and (min-width: 50rem) {
