@@ -1,3 +1,5 @@
+import { type ContrastPairId, findContrastIssues } from "./contrast.js";
+
 /** The colors components read through `--color-*` custom properties. */
 export interface ThemeColors {
   background: string;
@@ -74,6 +76,12 @@ export interface SiteThemeInput {
   };
   layout?: Partial<ThemeLayout>;
   text?: Partial<ThemeText>;
+  /**
+   * Colour pairs that may miss WCAG AA (4.5:1). Every other pair in
+   * `contrastPairs` must pass, or the theme is rejected. Only list a pair as a
+   * deliberate, documented exception.
+   */
+  acceptedContrastIssues?: ContrastPairId[];
 }
 
 export const defaultLayout: ThemeLayout = {
@@ -98,7 +106,31 @@ export const resolveTheme = (input: SiteThemeInput): SiteTheme => {
     text: { ...defaultText, ...input.text },
   };
   assertSafeTheme(theme);
+  assertReadableTheme(theme.colors, input.acceptedContrastIssues ?? []);
   return theme;
+};
+
+/*
+ * Rejects a theme whose colours make component text unreadable, and an
+ * accepted issue that no longer fails, so exceptions don't outlive their fix.
+ */
+const assertReadableTheme = (colors: ThemeColors, accepted: ContrastPairId[]) => {
+  const issues = findContrastIssues(colors);
+  const unaccepted = issues.filter(({ pair }) => !accepted.includes(pair));
+  if (unaccepted.length > 0) {
+    const list = unaccepted
+      .map(({ pair, usage, ratio }) => `  - ${pair} (${usage}): ${ratio.toFixed(2)}:1`)
+      .join("\n");
+    throw new Error(
+      `The theme colours miss WCAG AA contrast (4.5:1) for:\n${list}\nAdjust the colours, or list a pair in acceptedContrastIssues as a deliberate exception.`,
+    );
+  }
+  const passing = accepted.filter((pair) => !issues.some((issue) => issue.pair === pair));
+  if (passing.length > 0) {
+    throw new Error(
+      `acceptedContrastIssues lists pairs that pass now; remove them: ${passing.join(", ")}`,
+    );
+  }
 };
 
 /*

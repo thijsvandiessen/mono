@@ -1,7 +1,7 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`themeToCss > renders the tokens and the font faces 1`] = `
-":root{--color-background:#ffffff;--color-light:#eeeeee;--color-grey:#888888;--color-primary:#123456;--color-primary-dark:#0a1a2a;--color-primary-light:#89abcd;--color-secondary:#8a4a10;--color-secondary-light:#ffeedd;--typography-sans:"brand-sans", sans-serif;--typography-serif:Georgia, serif;--max-content-width:48rem;--layout-max-content-width:50rem;--layout-default-mobile-spacing:4rem;--layout-default-desktop-spacing:8rem;--text-size:1.125em;--text-line-height:1.6}
+":root{--color-background:#ffffff;--color-light:#eef1f4;--color-grey:#a0aab5;--color-primary:#123456;--color-primary-dark:#0a1a2a;--color-primary-light:#a9c4e8;--color-secondary:#1d6b5e;--color-secondary-light:#ffeedd;--typography-sans:"brand-sans", sans-serif;--typography-serif:Georgia, serif;--max-content-width:48rem;--layout-max-content-width:50rem;--layout-default-mobile-spacing:4rem;--layout-default-desktop-spacing:8rem;--text-size:1.125em;--text-line-height:1.6}
 @font-face{font-family:"brand-sans";src:url("/fonts/brand.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"brand-sans";src:url("/fonts/brand-bold.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}"
 `;

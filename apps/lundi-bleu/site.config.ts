@@ -37,6 +37,11 @@ export const siteConfig = defineSiteConfig({
       secondary: "hsl(30deg, 80%, 40%)",
       secondaryLight: "hsl(30deg, 90%, 80%)",
     },
+    // The orange hover colour of navigation links is the brand accent, but it
+    // misses WCAG AA: 4.25:1 on white and 3.56:1 on the submenu. A darker orange
+    // (secondary at about 35% lightness) would pass; until that is a brand
+    // decision, these two are deliberate exceptions.
+    acceptedContrastIssues: ["navigation-hover", "submenu-hover"],
     fonts: {
       sans: {
         family: "dm-sans",

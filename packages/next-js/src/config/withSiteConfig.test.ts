@@ -7,7 +7,27 @@ import { withSiteConfig } from "./withSiteConfig.js";
 const createNextIntlPlugin = vi.hoisted(() => vi.fn(() => (config: object) => config));
 vi.mock("next-intl/plugin", () => ({ default: createNextIntlPlugin }));
 
-const siteConfig = defineSiteConfig({ name: "Acme", url: "https://acme.test", locale: "en" });
+const siteConfig = defineSiteConfig({
+  name: "Acme",
+  url: "https://acme.test",
+  locale: "en",
+  theme: {
+    colors: {
+      background: "#ffffff",
+      light: "#eef1f4",
+      grey: "#a0aab5",
+      primary: "#123456",
+      primaryDark: "#0a1a2a",
+      primaryLight: "#a9c4e8",
+      secondary: "#1d6b5e",
+      secondaryLight: "#ffeedd",
+    },
+    fonts: {
+      sans: { family: "system-sans", fallback: "sans-serif" },
+      serif: { family: "system-serif", fallback: "serif" },
+    },
+  },
+});
 
 describe("withSiteConfig", () => {
   beforeEach(() => {

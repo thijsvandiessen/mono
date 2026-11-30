@@ -11,12 +11,12 @@ import {
 const input: SiteThemeInput = {
   colors: {
     background: "#ffffff",
-    light: "#eeeeee",
-    grey: "#888888",
+    light: "#eef1f4",
+    grey: "#a0aab5",
     primary: "#123456",
     primaryDark: "#0a1a2a",
-    primaryLight: "#89abcd",
-    secondary: "#8a4a10",
+    primaryLight: "#a9c4e8",
+    secondary: "#1d6b5e",
     secondaryLight: "#ffeedd",
   },
   fonts: {

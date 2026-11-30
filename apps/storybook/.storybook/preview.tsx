@@ -5,10 +5,12 @@ import { NextIntlClientProvider } from "next-intl";
 
 import { siteConfig as example } from "../../example/site.config";
 import { siteConfig as lundiBleu } from "../../lundi-bleu/site.config";
+import { siteConfig as vandiessen } from "../../vandiessen/site.config";
 
 const themes: Record<string, SiteTheme> = {
   "lundi-bleu": lundiBleu.theme,
   example: example.theme,
+  vandiessen: vandiessen.theme,
 };
 
 const preview: Preview = {

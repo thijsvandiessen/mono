@@ -21,3 +21,12 @@ export {
   themeToCss,
 } from "./theme.js";
 export { createManifest, createRobots } from "./metadataRoutes.js";
+export {
+  type ContrastIssue,
+  type ContrastPairId,
+  contrastPairs,
+  contrastRatio,
+  findContrastIssues,
+  minimumContrast,
+  parseColor,
+} from "./contrast.js";
