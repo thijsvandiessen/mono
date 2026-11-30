@@ -12,9 +12,11 @@ export {
   type SiteThemeInput,
   type ThemeColors,
   type ThemeFont,
+  type ThemeFontInput,
   type ThemeLayout,
   type ThemeText,
-  defaultTheme,
+  defaultLayout,
+  defaultText,
   resolveTheme,
   themeToCss,
 } from "./theme.js";

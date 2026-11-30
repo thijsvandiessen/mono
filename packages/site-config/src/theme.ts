@@ -7,7 +7,6 @@ export interface ThemeColors {
   primaryDark: string;
   primaryLight: string;
   secondary: string;
-  secondaryDark: string;
   secondaryLight: string;
 }
 
@@ -26,6 +25,9 @@ export interface ThemeFont {
   /** Self-hosted font files. Leave empty for a system font. */
   faces: FontFace[];
 }
+
+/** A font as a site sets it: without `faces` it is a system font. */
+export type ThemeFontInput = Omit<ThemeFont, "faces"> & { faces?: FontFace[] };
 
 /** Sizes and spacing of the page layout. Any CSS length. */
 export interface ThemeLayout {
@@ -59,59 +61,41 @@ export interface SiteTheme {
   text: ThemeText;
 }
 
-/** What a site may set: anything it leaves out keeps the default. */
+/**
+ * What a site sets. Colours and fonts are the brand, so every site sets all of
+ * them: the package has no brand of its own. Layout and text are structural
+ * and default to `defaultLayout` and `defaultText`.
+ */
 export interface SiteThemeInput {
-  colors?: Partial<ThemeColors>;
-  fonts?: {
-    sans?: Partial<ThemeFont>;
-    serif?: Partial<ThemeFont>;
+  colors: ThemeColors;
+  fonts: {
+    sans: ThemeFontInput;
+    serif: ThemeFontInput;
   };
   layout?: Partial<ThemeLayout>;
   text?: Partial<ThemeText>;
 }
 
-const systemSans =
-  'system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif';
-const systemSerif = 'Georgia, Cambria, "Times New Roman", Times, serif';
-
-/** A neutral, brand-free theme with system fonts. */
-export const defaultTheme: SiteTheme = {
-  colors: {
-    background: "#ffffff",
-    light: "#eef1f4",
-    grey: "#8a94a0",
-    primary: "hsl(220deg 25% 18%)",
-    primaryDark: "hsl(220deg 30% 10%)",
-    primaryLight: "hsl(220deg 60% 55%)",
-    secondary: "hsl(170deg 60% 32%)",
-    secondaryDark: "hsl(170deg 60% 18%)",
-    secondaryLight: "hsl(170deg 50% 80%)",
-  },
-  fonts: {
-    sans: { family: "system-sans", fallback: systemSans, faces: [] },
-    serif: { family: "system-serif", fallback: systemSerif, faces: [] },
-  },
-  layout: {
-    contentWidth: "48rem",
-    wideContentWidth: "50rem",
-    spacingMobile: "4rem",
-    spacingDesktop: "8rem",
-  },
-  text: {
-    size: "1.125em",
-    lineHeight: "1.6",
-  },
+export const defaultLayout: ThemeLayout = {
+  contentWidth: "48rem",
+  wideContentWidth: "50rem",
+  spacingMobile: "4rem",
+  spacingDesktop: "8rem",
 };
 
-export const resolveTheme = (input: SiteThemeInput = {}): SiteTheme => {
+export const defaultText: ThemeText = {
+  size: "1.125em",
+  lineHeight: "1.6",
+};
+
+const resolveFont = ({ faces = [], ...font }: ThemeFontInput): ThemeFont => ({ ...font, faces });
+
+export const resolveTheme = (input: SiteThemeInput): SiteTheme => {
   const theme: SiteTheme = {
-    colors: { ...defaultTheme.colors, ...input.colors },
-    fonts: {
-      sans: { ...defaultTheme.fonts.sans, ...input.fonts?.sans },
-      serif: { ...defaultTheme.fonts.serif, ...input.fonts?.serif },
-    },
-    layout: { ...defaultTheme.layout, ...input.layout },
-    text: { ...defaultTheme.text, ...input.text },
+    colors: { ...input.colors },
+    fonts: { sans: resolveFont(input.fonts.sans), serif: resolveFont(input.fonts.serif) },
+    layout: { ...defaultLayout, ...input.layout },
+    text: { ...defaultText, ...input.text },
   };
   assertSafeTheme(theme);
   return theme;

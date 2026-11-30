@@ -1,5 +1,5 @@
 import type { NavigationData, SiteMetadata } from "@mono/data";
-import { type SiteLogo, type SiteTheme, defaultTheme, themeToCss } from "@mono/site-config";
+import { type SiteLogo, type SiteTheme, themeToCss } from "@mono/site-config";
 import { NextIntlClientProvider } from "next-intl";
 import React, { type ReactNode } from "react";
 
@@ -11,13 +11,13 @@ interface Props {
   children: ReactNode;
   navigationData: NavigationData;
   metadata: SiteMetadata;
-  /** Colors and fonts, usually `siteConfig.theme`. Defaults to the neutral theme. */
-  theme?: SiteTheme;
+  /** The site's theme, `siteConfig.theme`. */
+  theme: SiteTheme;
   /** Logo in the navigation, usually `siteConfig.logo`. */
   logo?: SiteLogo;
 }
 
-export const Body = ({ children, navigationData, metadata, theme = defaultTheme, logo }: Props) => (
+export const Body = ({ children, navigationData, metadata, theme, logo }: Props) => (
   <body className={styles.root}>
     {/* React hoists this into <head>. */}
     <style href="site-theme" precedence="default">

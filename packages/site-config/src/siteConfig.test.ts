@@ -2,11 +2,28 @@ import { describe, expect, it } from "vitest";
 
 import { createManifest, createRobots } from "./metadataRoutes.js";
 import { defineSiteConfig } from "./siteConfig.js";
-import { defaultTheme } from "./theme.js";
+import { type SiteThemeInput, resolveTheme } from "./theme.js";
+
+const theme: SiteThemeInput = {
+  colors: {
+    background: "#ffffff",
+    light: "#eeeeee",
+    grey: "#888888",
+    primary: "#123456",
+    primaryDark: "#0a1a2a",
+    primaryLight: "#89abcd",
+    secondary: "#8a4a10",
+    secondaryLight: "#ffeedd",
+  },
+  fonts: {
+    sans: { family: "system-sans", fallback: "sans-serif" },
+    serif: { family: "system-serif", fallback: "serif" },
+  },
+};
 
 describe("defineSiteConfig", () => {
   it("fills in the defaults", () => {
-    expect(defineSiteConfig({ name: "Acme", url: "https://www.acme.test/" })).toEqual({
+    expect(defineSiteConfig({ name: "Acme", url: "https://www.acme.test/", theme })).toEqual({
       name: "Acme",
       description: "",
       url: "https://www.acme.test",
@@ -16,7 +33,7 @@ describe("defineSiteConfig", () => {
       timeZone: "Europe/Amsterdam",
       favicon: "/favicon.ico",
       disallow: ["/style-guide"],
-      theme: defaultTheme,
+      theme: resolveTheme(theme),
       manifest: {},
     });
   });
@@ -25,6 +42,7 @@ describe("defineSiteConfig", () => {
     const config = defineSiteConfig({
       name: "Acme",
       url: "https://acme.test",
+      theme,
       locale: "en",
       languageTag: "en-US",
       timeZone: "America/New_York",
@@ -41,25 +59,27 @@ describe("defineSiteConfig", () => {
   });
 
   it("derives the language tag from the locale", () => {
-    expect(defineSiteConfig({ name: "Acme", url: "https://acme.test", locale: "en" })).toEqual(
-      expect.objectContaining({ languageTag: "en-GB" }),
-    );
+    expect(
+      defineSiteConfig({ name: "Acme", url: "https://acme.test", theme, locale: "en" }),
+    ).toEqual(expect.objectContaining({ languageTag: "en-GB" }));
   });
 
   it("rejects a relative url", () => {
-    expect(() => defineSiteConfig({ name: "Acme", url: "acme.test" })).toThrow(/absolute URL/);
+    expect(() => defineSiteConfig({ name: "Acme", url: "acme.test", theme })).toThrow(
+      /absolute URL/,
+    );
   });
 
   it("rejects an unsupported locale", () => {
     // @ts-expect-error -- testing a value the type does not allow
     expect(() =>
-      defineSiteConfig({ name: "Acme", url: "https://acme.test", locale: "fr" }),
+      defineSiteConfig({ name: "Acme", url: "https://acme.test", theme, locale: "fr" }),
     ).toThrow(/Unsupported locale/);
   });
 });
 
 describe("metadata routes", () => {
-  const config = defineSiteConfig({ name: "Acme", url: "https://acme.test", locale: "en" });
+  const config = defineSiteConfig({ name: "Acme", url: "https://acme.test", theme, locale: "en" });
 
   it("points robots at the sitemap", () => {
     expect(createRobots(config)).toEqual({
@@ -76,8 +96,8 @@ describe("metadata routes", () => {
         lang: "en-GB",
         start_url: "/",
         display: "standalone",
-        background_color: defaultTheme.colors.background,
-        theme_color: defaultTheme.colors.primary,
+        background_color: "#ffffff",
+        theme_color: "#123456",
         icons: [{ src: "/favicon.ico", sizes: "any" }],
       }),
     );
@@ -89,6 +109,7 @@ describe("metadata routes", () => {
       defineSiteConfig({
         name: "Acme Inc.",
         url: "https://acme.test",
+        theme,
         manifest: { shortName: "Acme", themeColor: "#123456", icons },
       }),
     );

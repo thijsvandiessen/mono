@@ -35,7 +35,6 @@ export const siteConfig = defineSiteConfig({
       primaryDark: "hsl(215deg 100% 10% / 1)",
       primaryLight: "hsl(215deg 100% 60% / 1)",
       secondary: "hsl(30deg, 80%, 40%)",
-      secondaryDark: "hsl(30deg, 80%, 20%)",
       secondaryLight: "hsl(30deg, 90%, 80%)",
     },
     fonts: {

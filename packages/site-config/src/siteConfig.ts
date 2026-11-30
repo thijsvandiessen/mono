@@ -45,8 +45,8 @@ export interface SiteConfigInput {
   disallow?: string[];
   /** Logo shown in the navigation. No logo is shown when it is left out. */
   logo?: SiteLogo;
-  /** Colors and fonts. Anything left out uses the neutral default theme. */
-  theme?: SiteThemeInput;
+  /** Colours, fonts, layout and text. Colours and fonts are required. */
+  theme: SiteThemeInput;
   /** Web app manifest settings. */
   manifest?: SiteManifest;
 }

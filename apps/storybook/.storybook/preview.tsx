@@ -1,13 +1,14 @@
 import { type Locale, locales, messages } from "@mono/components";
-import { type SiteTheme, defaultTheme, themeToCss } from "@mono/site-config";
+import { type SiteTheme, themeToCss } from "@mono/site-config";
 import type { Preview } from "@storybook/react-vite";
 import { NextIntlClientProvider } from "next-intl";
 
+import { siteConfig as example } from "../../example/site.config";
 import { siteConfig as lundiBleu } from "../../lundi-bleu/site.config";
 
 const themes: Record<string, SiteTheme> = {
-  neutral: defaultTheme,
   "lundi-bleu": lundiBleu.theme,
+  example: example.theme,
 };
 
 const preview: Preview = {
@@ -52,7 +53,7 @@ const preview: Preview = {
   decorators: [
     (Story, { globals }) => {
       const locale = (globals.locale ?? "nl") as Locale;
-      const theme = themes[globals.theme as string] ?? defaultTheme;
+      const theme = themes[globals.theme as string] ?? lundiBleu.theme;
       return (
         <NextIntlClientProvider
           locale={locale}
