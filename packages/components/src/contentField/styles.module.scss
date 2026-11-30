@@ -64,7 +64,9 @@
   border: none;
 }
 
-.structuredText a {
+// :where() keeps this as weak as a bare `a` selector, so components rendered in
+// rich text (such as a Button) keep their own link colours.
+:where(.structuredText) a {
   color: var(--color-primary);
 
   &:hover {
