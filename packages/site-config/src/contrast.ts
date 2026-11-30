@@ -30,6 +30,12 @@ const rgbToHsl = ([r, g, b]: Rgb): Hsl => {
   return [(h * 60 + 360) % 360, s, l];
 };
 
+/** Reads a number, scaling a percentage to `hundredPercent`. */
+const toNumber = (value: string, hundredPercent: number) => {
+  const number = Number.parseFloat(value);
+  return value.trim().endsWith("%") ? (number / 100) * hundredPercent : number;
+};
+
 /**
  * Parses the colour formats a theme uses: `#rgb`, `#rrggbb`, `rgb()` and
  * `hsl()` (comma or space syntax). Anything else can't be checked, so it
@@ -54,12 +60,14 @@ export const parseColor = (value: string): Rgb => {
     const [channels, alpha] = args!.split("/");
     const parts = channels!.split(/[\s,]+/).filter(Boolean);
     const alphaValue = alpha?.trim() ?? (parts.length === 4 ? parts.pop() : undefined);
-    if (alphaValue !== undefined && Number.parseFloat(alphaValue) < 1) {
+    if (alphaValue !== undefined && toNumber(alphaValue, 1) < 1) {
       throw new Error(`Cannot check the contrast of a transparent colour: ${value}`);
     }
-    const numbers = parts.map((part) => Number.parseFloat(part));
+    const isRgb = kind!.toLowerCase() === "rgb";
+    // rgb() channels may be percentages of 255; hsl() keeps its percentages.
+    const numbers = parts.map((part) => (isRgb ? toNumber(part, 255) : Number.parseFloat(part)));
     if (numbers.length === 3 && numbers.every(Number.isFinite)) {
-      return kind!.toLowerCase() === "rgb"
+      return isRgb
         ? (numbers as Rgb)
         : hslToRgb([numbers[0]!, numbers[1]! / 100, numbers[2]! / 100]);
     }

@@ -40,7 +40,13 @@ export const Button = ({
       {leftIcon}
       {children && (
         <span>
-          {children} {suffix && <span className={styles.suffix}>{suffix}</span>}
+          {children}
+          {suffix && (
+            <>
+              {" "}
+              <span className={styles.suffix}>{suffix}</span>
+            </>
+          )}
           {/* Screen reader users are told up front that the link leaves this tab. */}
           {target === "_blank" && (
             <span className={styles.visuallyHidden}>{t("opensInNewTab")}</span>
