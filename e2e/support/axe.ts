@@ -27,10 +27,26 @@ const summarize = ({ id, help, nodes }: AxeResult): A11yViolation => ({
  * took the link colour of its container, for one), so it counts as a
  * violation. Other incomplete results, such as text on images, need a person.
  */
+/*
+ * The Next.js dev server the tests run against can reload a page while it
+ * compiles, which destroys the page axe is scanning. Wait for the reloaded
+ * page and scan again; any other error still fails the test.
+ */
+const analyze = async (page: Page, attemptsLeft = 2) => {
+  try {
+    return await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+  } catch (error) {
+    const reloaded = error instanceof Error && error.message.includes("context was destroyed");
+    if (!reloaded || attemptsLeft === 0) throw error;
+    await page.waitForLoadState("load");
+    return analyze(page, attemptsLeft - 1);
+  }
+};
+
 export const findA11yViolations = async (page: Page): Promise<A11yViolation[]> => {
-  const { violations, incomplete } = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-    .analyze();
+  const { violations, incomplete } = await analyze(page);
 
   const invisibleText = incomplete
     .filter(({ id }) => id === "color-contrast")
