@@ -1,6 +1,7 @@
 export { ErrorMessage } from "./errorMessage/index.js";
 export { LoadingSkeleton } from "./loadingSkeleton/index.js";
 export { Body } from "./body/index.js";
+export { SiteThemeStyle } from "./siteThemeStyle/index.js";
 export { StyleGuide } from "./style-guide/index.js";
 export { Button } from "./button/index.js";
 export { NotFound } from "./notFound/index.js";

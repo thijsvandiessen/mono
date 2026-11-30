@@ -1,9 +1,10 @@
 import type { NavigationData, SiteMetadata } from "@mono/data";
-import { type SiteLogo, type SiteTheme, themeToCss } from "@mono/site-config";
+import type { SiteLogo, SiteTheme } from "@mono/site-config";
 import { NextIntlClientProvider } from "next-intl";
 import React, { type ReactNode } from "react";
 
 import { DefaultLayout } from "../defaultLayout/index.js";
+import { SiteThemeStyle } from "../siteThemeStyle/index.js";
 
 import styles from "./styles.module.scss";
 
@@ -19,10 +20,7 @@ interface Props {
 
 export const Body = ({ children, navigationData, metadata, theme, logo }: Props) => (
   <body className={styles.root}>
-    {/* React hoists this into <head>. */}
-    <style href="site-theme" precedence="default">
-      {themeToCss(theme)}
-    </style>
+    <SiteThemeStyle theme={theme} />
     {/* In a server component the provider inherits locale and messages from the app's i18n/request.ts. */}
     <NextIntlClientProvider>
       <DefaultLayout navigationData={navigationData} metadata={metadata} logo={logo}>
