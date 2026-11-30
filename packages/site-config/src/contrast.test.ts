@@ -24,6 +24,7 @@ describe("parseColor", () => {
     ["#00204d", [0, 32, 77]],
     ["rgb(0, 32, 77)", [0, 32, 77]],
     ["rgb(0 32 77 / 1)", [0, 32, 77]],
+    ["rgb(  0, 32, 77 )", [0, 32, 77]],
   ])("reads %s", (value, rgb) => {
     expect(parseColor(value)).toEqual(rgb);
   });
@@ -41,6 +42,12 @@ describe("parseColor", () => {
       expect(() => parseColor(value)).toThrow(/Cannot check/);
     },
   );
+
+  it("refuses an unclosed function without backtracking", () => {
+    const start = performance.now();
+    expect(() => parseColor(`rgb(${" ".repeat(50_000)}`)).toThrow(/Cannot check/);
+    expect(performance.now() - start).toBeLessThan(100);
+  });
 });
 
 describe("contrastRatio", () => {

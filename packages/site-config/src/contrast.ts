@@ -7,7 +7,7 @@ type Hsl = [number, number, number];
 export const minimumContrast = 4.5;
 
 const hexColor = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
-const functionColor = /^(rgb|hsl)a?\(\s*([^)]*)\)$/i;
+const functionColor = /^(rgb|hsl)a?\(([^)]*)\)$/i;
 
 const hslToRgb = ([h, s, l]: Hsl): Rgb => {
   const a = s * Math.min(l, 1 - l);
