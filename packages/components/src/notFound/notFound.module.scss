@@ -6,3 +6,12 @@
     margin: 0 auto;
   }
 }
+
+// :where() keeps this as weak as a bare `a` selector, so component classes win.
+:where(.wrapper) a {
+  color: var(--color-primary);
+
+  &:hover {
+    color: var(--color-primary-light);
+  }
+}

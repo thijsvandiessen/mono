@@ -23,11 +23,8 @@ export const MobileMenu = ({ escapedMenuString }: { escapedMenuString: string })
   };
 
   useEffect(() => {
-    if (width < 768) {
-      globalThis.document.body.classList.toggle("noscroll", open);
-    } else {
-      globalThis.document.body.classList.remove("noscroll");
-    }
+    // Lock page scrolling behind the open menu on small screens.
+    globalThis.document.body.style.overflow = open && width < 768 ? "hidden" : "";
   }, [open, width]);
 
   return (

@@ -16,6 +16,8 @@ This Turborepo keeps deployable sites in `apps/` (`lundi-bleu` and `vandiessen` 
 
 Write modern TypeScript/React with 2-space indentation, single quotes, and module-relative imports resolved via the shared `tsconfig`. Workspace packages should remain scoped as `@mono/<name>` and Next.js pages under `apps/<site>/src/app/<route>`. Enforce formatting through oxfmt and lint through oxlint using the single root `.oxlintrc.json`; avoid manual overrides unless absolutely necessary.
 
+`@mono/components` is white label: its styles only read the design tokens listed in `packages/components/README.md`, and each app defines their values (and its fonts) in its own theme file. Never put a client's colours, fonts or sizes in the package, and never style elements globally there.
+
 User-facing texts in `@mono/components` never go inline: add them to the next-intl catalogs in `packages/components/src/messages/` (`nl.ts` is the reference, every other locale must have the same keys) and read them with `useTranslations` (or `getTranslations` in async server components). Each app picks its locale in `src/i18n/config.ts`.
 
 ## Testing Guidelines

@@ -9,6 +9,11 @@ test.describe("homepage", () => {
       page.getByRole("article").getByRole("heading", { name: "Lundi Bleu - Strijkorkest" }),
     ).toBeVisible();
     await expect(page.getByRole("heading", { name: "Over ons" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Bekijk onze concertagenda" })).toHaveAttribute(
+      "href",
+      "/concerten",
+    );
+    await expect(page.getByRole("link", { name: "onze contactpagina" })).toBeVisible();
   });
 
   test("navigates to the concerts page through the main menu", async ({ page }) => {

@@ -11,6 +11,7 @@
     "mock-server": "node mock-server/server.ts"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
     "@mono/typescript-config": "workspace:*",
     "@playwright/test": "1.65.1",
     "@types/node": "26.6.11",

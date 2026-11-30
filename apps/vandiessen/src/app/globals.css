@@ -3,6 +3,19 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  /*
+   * Theme tokens read by the @mono/components styles (Header, Button). They
+   * stay the same in dark mode: the hero always sits on a dark gradient, so
+   * its text is always light. Contrast against that gradient is checked by
+   * the axe scan in e2e/tests/vandiessen/accessibility.spec.ts.
+   */
+  --color-background: #ffffff;
+  --color-primary: #1e1a4d;
+  --color-primary-dark: #110e30;
+  --color-primary-light: #bfdbfe;
+  --color-secondary: #1e40af;
+  --color-secondary-light: #e0f2fe;
 }
 
 @theme inline {

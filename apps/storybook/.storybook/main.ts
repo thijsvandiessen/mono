@@ -15,7 +15,7 @@ const config: StorybookConfig = {
       to: "/fonts",
     },
   ],
-  addons: [getAbsolutePath("@storybook/addon-docs")],
+  addons: [getAbsolutePath("@storybook/addon-docs"), getAbsolutePath("@storybook/addon-a11y")],
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
     options: {},
