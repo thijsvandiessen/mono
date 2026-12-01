@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.5.0](https://github.com/thijsvandiessen/mono/compare/v2.4.0...v2.5.0) (2026-12-01)
+
+
+### Features
+
+* white-label site config with required, contrast-checked themes ([#1278](https://github.com/thijsvandiessen/mono/issues/1278)) ([9b5195d](https://github.com/thijsvandiessen/mono/commit/9b5195d3d68373ac529b7a96941cda420667e501))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @graphql-codegen/client-preset from 7.0.0 to 7.0.1 in the codegen group ([#1281](https://github.com/thijsvandiessen/mono/issues/1281)) ([dd7789e](https://github.com/thijsvandiessen/mono/commit/dd7789ec2c1f1b94fd44de975dda653293e310de))
+* **deps-dev:** bump the commitlint group with 2 updates ([#1284](https://github.com/thijsvandiessen/mono/issues/1284)) ([936ab5f](https://github.com/thijsvandiessen/mono/commit/936ab5fa2bf38bd2bb4448cc68321ef885c9afac))
+* **deps-dev:** bump vite from 8.3.8 to 8.4.0 ([#1283](https://github.com/thijsvandiessen/mono/issues/1283)) ([d23a093](https://github.com/thijsvandiessen/mono/commit/d23a0934536e7a6e06209e81a219d439e59d986a))
+* **deps:** bump @fastify/busboy from 3.2.0 to 3.2.6 ([#1285](https://github.com/thijsvandiessen/mono/issues/1285)) ([27f2e99](https://github.com/thijsvandiessen/mono/commit/27f2e99bd65a855625f3ca4212d353f1d95a9d24))
+* **deps:** bump js-yaml from 4.2.0 to 4.3.2 ([#1286](https://github.com/thijsvandiessen/mono/issues/1286)) ([f5f59af](https://github.com/thijsvandiessen/mono/commit/f5f59afb84bf2fcf1479eb5a8e1741fa972e066f))
+* **deps:** bump react-datocms from 8.1.2 to 8.1.3 in the datocms group across 1 directory ([#1282](https://github.com/thijsvandiessen/mono/issues/1282)) ([b60fc9e](https://github.com/thijsvandiessen/mono/commit/b60fc9ec1d639915c12eeeef0906964c1166508d))
+* make vandiessen readable and check accessibility across the repo ([#1277](https://github.com/thijsvandiessen/mono/issues/1277)) ([2eb5a0e](https://github.com/thijsvandiessen/mono/commit/2eb5a0e580aa878d17fea9d146277293803e83ea))
+* small follow-ups to the white-label and accessibility work ([#1280](https://github.com/thijsvandiessen/mono/issues/1280)) ([0a7ccb5](https://github.com/thijsvandiessen/mono/commit/0a7ccb51a2368f16d960c7f7c979023fa3c5b649))
+
 ## [2.4.0](https://github.com/thijsvandiessen/mono/compare/v2.3.0...v2.4.0) (2026-11-29)
 
 
