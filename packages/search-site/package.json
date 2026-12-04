@@ -18,7 +18,7 @@
     "test": "vitest run -c ./vitest.config.ts"
   },
   "dependencies": {
-    "algoliasearch": "5.65.0",
+    "algoliasearch": "5.65.1",
     "dotenv": "18.0.10",
     "instantsearch.js": "4.123.1",
     "react": "19.3.1",
