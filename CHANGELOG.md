@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.5.1](https://github.com/thijsvandiessen/mono/compare/v2.5.0...v2.5.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the oxc group with 2 updates ([#1287](https://github.com/thijsvandiessen/mono/issues/1287)) ([11219e7](https://github.com/thijsvandiessen/mono/commit/11219e7383a10905f418842e0798ff2c3241fa94))
+* **deps:** bump algoliasearch from 5.65.0 to 5.65.1 in the search group ([#1289](https://github.com/thijsvandiessen/mono/issues/1289)) ([2d44e44](https://github.com/thijsvandiessen/mono/commit/2d44e44ef3768008aab823c9f066d6c5e1b0ce0d))
+
 ## [2.5.0](https://github.com/thijsvandiessen/mono/compare/v2.4.0...v2.5.0) (2026-12-01)
 
 
