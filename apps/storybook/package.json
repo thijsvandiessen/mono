@@ -22,7 +22,7 @@
     "@mono/typescript-config": "workspace:*",
     "@storybook/addon-a11y": "10.6.9",
     "@storybook/addon-docs": "10.6.9",
-    "@storybook/react-vite": "10.6.9",
+    "@storybook/react-vite": "11.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.0",
