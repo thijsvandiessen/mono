@@ -31,7 +31,7 @@ type Documents = {
   "\n  fragment image on ImageRecord {\n    ...identifiable\n    image\n  }\n  \n": typeof types.ImageFragmentDoc;
   "\n  fragment document on DocumentRecord {\n    ...identifiable\n    document\n  }\n  \n": typeof types.DocumentFragmentDoc;
   "\n  fragment location on LocationRecord {\n    id\n    title\n    addressTitle\n    address {\n      ...coordinates\n    }\n  }\n  \n": typeof types.LocationFragmentDoc;
-  "\n  fragment locationItem on LocationItemRecord {\n    id\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n": typeof types.LocationItemFragmentDoc;
+  "\n  fragment locationItem on LocationItemRecord {\n    id\n    _createdAt\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n": typeof types.LocationItemFragmentDoc;
   "\n  fragment menuItem on MenuItemRecord {\n    id\n    label\n    link {\n      ... on ConcertRecord {\n        ...concertLink\n      }\n      ... on PageRecord {\n        ...pageLink\n      }\n    }\n  }\n  \n  \n": typeof types.MenuItemFragmentDoc;
   "\n  fragment page on PageRecord {\n    ...identifiable\n    title\n    slug\n    content {\n      ... on HeaderRecord {\n        ...header\n      }\n      ... on TextBlockRecord {\n        ...textBlock\n      }\n      ... on TwoColumnRecord {\n        ...twoColum\n      }\n    }\n  }\n  \n  \n  \n  \n  \n": typeof types.PageFragmentDoc;
   "\n  fragment pageDetail on PageRecord {\n    ...identifiable\n    title\n    slug\n    content {\n      ... on HeaderRecord {\n        ...header\n      }\n      ... on TextBlockRecord {\n        ...textBlock\n      }\n      ... on TwoColumnRecord {\n        ...twoColum\n      }\n    }\n  }\n  \n  \n  \n  \n": typeof types.PageDetailFragmentDoc;
@@ -100,7 +100,7 @@ const documents: Documents = {
     types.DocumentFragmentDoc,
   "\n  fragment location on LocationRecord {\n    id\n    title\n    addressTitle\n    address {\n      ...coordinates\n    }\n  }\n  \n":
     types.LocationFragmentDoc,
-  "\n  fragment locationItem on LocationItemRecord {\n    id\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n":
+  "\n  fragment locationItem on LocationItemRecord {\n    id\n    _createdAt\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n":
     types.LocationItemFragmentDoc,
   "\n  fragment menuItem on MenuItemRecord {\n    id\n    label\n    link {\n      ... on ConcertRecord {\n        ...concertLink\n      }\n      ... on PageRecord {\n        ...pageLink\n      }\n    }\n  }\n  \n  \n":
     types.MenuItemFragmentDoc,
@@ -287,8 +287,8 @@ export function gql(
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function gql(
-  source: "\n  fragment locationItem on LocationItemRecord {\n    id\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n",
-): (typeof documents)["\n  fragment locationItem on LocationItemRecord {\n    id\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n"];
+  source: "\n  fragment locationItem on LocationItemRecord {\n    id\n    _createdAt\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n",
+): (typeof documents)["\n  fragment locationItem on LocationItemRecord {\n    id\n    _createdAt\n    dateTime\n    location {\n      ...location\n    }\n    ticketLink\n  }\n  \n"];
 /**
  * The gql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

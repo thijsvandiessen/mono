@@ -10,6 +10,7 @@ export const locationSchema = z.object({
   lng: z.number().nullable(),
   startTime: z.string().nullable(),
   ticketLink: z.string().nullable(),
+  listedAt: z.string().optional(),
 });
 
 export const locationArraySchema = z.array(locationSchema);

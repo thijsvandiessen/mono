@@ -6,6 +6,7 @@ import { location } from "./location.js";
 export const locationItem: TypedDocumentNode<LocationItemFragment> = gql`
   fragment locationItem on LocationItemRecord {
     id
+    _createdAt
     dateTime
     location {
       ...location
