@@ -23,6 +23,7 @@ describe("concertsFormatter", () => {
           locations: [
             {
               id: "locations-id",
+              _createdAt: "some date time string",
               dateTime: null,
               ticketLink: null,
               location: {
@@ -108,6 +109,7 @@ describe("concertsFormatter", () => {
           locations: [
             {
               id: "location-item-id",
+              _createdAt: "some date time string",
               dateTime: "2027-01-25T20:00:00+01:00",
               ticketLink: null,
               location: null,
