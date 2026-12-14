@@ -34,6 +34,7 @@ const concert: Concert = {
       lat: 52.36,
       lng: 4.9,
       ticketLink: "https://tickets.example.com/blue-monday",
+      listedAt: "2026-11-02T10:00:00Z",
     }),
     location("no-date", null),
   ],
@@ -83,6 +84,7 @@ describe("concertEvents", () => {
         url: "https://www.lundibleu.nl/concerten/blue-monday",
         image: ["https://img.example.com/poster.jpg"],
         startDate: "2027-01-25T20:00:00+01:00",
+        endDate: "2027-01-25",
         eventStatus: "https://schema.org/EventScheduled",
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: {
@@ -95,6 +97,7 @@ describe("concertEvents", () => {
           "@type": "Offer",
           url: "https://tickets.example.com/blue-monday",
           availability: "https://schema.org/InStock",
+          validFrom: "2026-11-02T10:00:00Z",
         },
         performer: { "@type": "MusicGroup", name: "Lundi Bleu", url: "https://www.lundibleu.nl" },
         organizer: { "@type": "MusicGroup", name: "Lundi Bleu", url: "https://www.lundibleu.nl" },

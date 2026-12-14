@@ -8,6 +8,15 @@ import { formatCloudinaryImage } from "../formatCloudinaryImage.js";
 import { locationItemFormatter } from "../location/locationItem.js";
 import { concertSchema } from "../schemas.js";
 
+/** The later of two ISO date-times, skipping any that cannot be parsed. */
+const latest = (...dates: (string | null | undefined)[]): string | undefined =>
+  dates
+    .filter((date): date is string => !!date && !Number.isNaN(Date.parse(date)))
+    .reduce<string | undefined>(
+      (later, date) => (!later || Date.parse(date) > Date.parse(later) ? date : later),
+      undefined,
+    );
+
 export const concertFormatter = (concert?: ConcertDetailFragment): Concert | undefined => {
   if (!concert?.title) return;
   if (!concert?.slug) return;
@@ -21,6 +30,13 @@ export const concertFormatter = (concert?: ConcertDetailFragment): Concert | und
       const location = locationItemFormatter(currentLocation);
 
       if (!location) return prevLocations;
+
+      /*
+       * A date goes on the site when the concert is first published, or later,
+       * when the date item (and with it the ticket link) is added.
+       */
+      const listedAt = latest(concert._firstPublishedAt, currentLocation._createdAt);
+      if (listedAt) location.listedAt = listedAt;
 
       /*
        * A concert can be played on several dates at the same venue, so both the

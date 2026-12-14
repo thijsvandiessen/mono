@@ -7,6 +7,7 @@ describe("locationItemFormatter", () => {
     expect(
       locationItemFormatter({
         id: "location-item-id",
+        _createdAt: "some date time string",
         dateTime: "2027-01-25T20:00:00+01:00",
         ticketLink: "https://example.com/tickets",
         location: {
@@ -31,6 +32,7 @@ describe("locationItemFormatter", () => {
     expect(
       locationItemFormatter({
         id: "location-item-id",
+        _createdAt: "some date time string",
         dateTime: "2027-01-25T20:00:00+01:00",
         ticketLink: "",
         location: null,

@@ -25,6 +25,8 @@ export const concertEvents = ({ concert, description, siteMetadata }: Props) => 
         url: base ? new URL(concert.url, base).href : undefined,
         image: concert.image?.url ? [concert.image.url] : undefined,
         startDate: location.startTime,
+        // A concert is a one-night event: it ends on the day it starts.
+        endDate: location.startTime?.slice(0, 10),
         eventStatus: "https://schema.org/EventScheduled",
         eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
         location: venue
@@ -43,6 +45,7 @@ export const concertEvents = ({ concert, description, siteMetadata }: Props) => 
               "@type": "Offer",
               url: location.ticketLink,
               availability: "https://schema.org/InStock",
+              validFrom: location.listedAt,
             }
           : undefined,
         performer,
