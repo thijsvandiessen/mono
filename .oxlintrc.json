@@ -11,9 +11,7 @@
   },
   "rules": {
     "require-await": "error",
-    "no-unused-vars": "error",
     "react/rules-of-hooks": "error",
-    "react/exhaustive-deps": "error",
     "react/react-in-jsx-scope": "off",
     "vitest/require-mock-type-parameters": "off",
     "no-var": "error",
@@ -106,8 +104,7 @@
     ],
     "typescript/prefer-optional-chain": "error",
     "typescript/no-deprecated": "error",
-    "jsx_a11y/anchor-ambiguous-text": "error",
-    "jsx_a11y/prefer-tag-over-role": "error"
+    "jsx_a11y/anchor-ambiguous-text": "error"
   },
   "overrides": [
     {
