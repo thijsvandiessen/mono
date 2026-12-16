@@ -21,6 +21,8 @@ const concert = (id: string, startTimes: (string | null)[]): Concert => ({
 const now = new Date("2026-06-01T12:00:00Z");
 const ids = (concerts: Concert[]) => concerts.map(({ id }) => id);
 
+const byId = (a: string, b: string) => a.localeCompare(b);
+
 describe("upcomingConcerts", () => {
   it("leaves out concerts whose dates have all passed", () => {
     const result = upcomingConcerts(
@@ -91,7 +93,6 @@ describe("pastConcerts", () => {
       concert("tour", ["2026-05-01T20:00:00Z", "2026-06-10T20:00:00Z"]),
     ];
     const listed = [...ids(upcomingConcerts(all, now)), ...ids(pastConcerts(all, now))];
-    const byId = (a: string, b: string) => a.localeCompare(b);
     expect(listed.toSorted(byId)).toEqual(ids(all).toSorted(byId));
   });
 

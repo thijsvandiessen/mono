@@ -25,6 +25,13 @@ vi.mock("@mono/hooks", () => ({
   useOutsideClick: vi.fn(),
 }));
 
+const renderMenu = () => {
+  render(<NavigationSubMenu label="root label" item={JSON.stringify(mockData)} />);
+  const button = screen.getByRole("button", { name: "root label" });
+  // The <li> wrapping the button receives the pointer events.
+  return { button, menu: button.parentElement as HTMLElement };
+};
+
 describe("navigationSubMenu", () => {
   afterEach(cleanup);
 
@@ -41,13 +48,6 @@ describe("navigationSubMenu", () => {
     afterEach(() => {
       vi.useRealTimers();
     });
-
-    const renderMenu = () => {
-      render(<NavigationSubMenu label="root label" item={JSON.stringify(mockData)} />);
-      const button = screen.getByRole("button", { name: "root label" });
-      // The <li> wrapping the button receives the pointer events.
-      return { button, menu: button.parentElement as HTMLElement };
-    };
 
     it("opens when a mouse hovers it and closes shortly after it leaves", () => {
       vi.useFakeTimers();

@@ -104,11 +104,11 @@ export const NavigationSubMenu = ({ label, item }: SubMenuProps) => {
       {visible && (
         <>
           <ul id={listId} className={classNames(styles.list)}>
-            {submenu?.map((item) => (
+            {submenu?.map((subItem) => (
               <NavigationSubMenuItem
-                key={item.id}
-                slug={item.slug}
-                label={item.label}
+                key={subItem.id}
+                slug={subItem.slug}
+                label={subItem.label}
                 onClick={close}
               />
             ))}
