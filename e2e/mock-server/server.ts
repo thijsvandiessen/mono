@@ -40,17 +40,18 @@ const matches = (item: Item, filter: Filter) =>
 const findOne = (items: Item[], { filter }: { filter?: Filter }) =>
   items.find((item) => matches(item, filter)) ?? null;
 
+const sortKey = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";
+
 const order = (items: Item[], orderBy: ListArgs["orderBy"]) => {
   const [first] = [orderBy ?? []].flat();
   const match = first?.match(/^(.+)_(ASC|DESC)$/);
   if (!match) return items;
   const [, field = "", direction] = match;
-  const sortKey = (value: unknown) =>
-    typeof value === "string" || typeof value === "number" ? String(value) : "";
-  const sorted = [...items].sort((a, b) =>
+  const sorted = items.toSorted((a, b) =>
     sortKey(a[field]).localeCompare(sortKey(b[field]), undefined, { numeric: true }),
   );
-  return direction === "DESC" ? sorted.reverse() : sorted;
+  return direction === "DESC" ? sorted.toReversed() : sorted;
 };
 
 const findAll = (items: Item[], { first = 20, skip = 0, orderBy, filter }: ListArgs) =>

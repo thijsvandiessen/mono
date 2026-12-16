@@ -20,8 +20,8 @@ const config: StorybookConfig = {
     name: getAbsolutePath("@storybook/react-vite"),
     options: {},
   },
-  viteFinal: (config) =>
-    mergeConfig(config, {
+  viteFinal: (viteConfig) =>
+    mergeConfig(viteConfig, {
       resolve: {
         alias: {
           "@mono/next-js": join(configDir, "../src/mocks/monoNextJs.tsx"),

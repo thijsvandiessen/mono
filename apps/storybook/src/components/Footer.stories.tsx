@@ -58,6 +58,6 @@ export const WithoutSocials: Story = {
     metadata: {
       ...mockSiteMetadata,
       socials: [],
-    } as SiteMetadata,
+    },
   },
 };

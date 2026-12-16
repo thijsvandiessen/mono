@@ -17,7 +17,7 @@ export const featuredLocation = (
 ): Location | undefined => {
   const dated = concert.locations
     .filter((location) => location.startTime && !Number.isNaN(Date.parse(location.startTime)))
-    .sort((a, b) => Date.parse(a.startTime ?? "") - Date.parse(b.startTime ?? ""));
+    .toSorted((a, b) => Date.parse(a.startTime ?? "") - Date.parse(b.startTime ?? ""));
 
   return (
     dated.find((location) => Date.parse(location.startTime ?? "") > now.getTime()) ?? dated.at(-1)

@@ -2,7 +2,8 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "oxc", "react", "import", "vitest", "promise", "jsx-a11y"],
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error"
   },
   "env": {
     "browser": true,
@@ -14,6 +15,15 @@
     "react/rules-of-hooks": "error",
     "react/react-in-jsx-scope": "off",
     "vitest/require-mock-type-parameters": "off",
+    "eslint/no-underscore-dangle": "off",
+    "typescript/consistent-return": "off",
+    "typescript/no-unsafe-type-assertion": "off",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["**/*.css", "@testing-library/jest-dom/vitest", "dotenv/config", "./appConfig.js"]
+      }
+    ],
     "no-var": "error",
     "prefer-const": "error",
     "prefer-template": "error",

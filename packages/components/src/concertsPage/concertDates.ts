@@ -16,7 +16,7 @@ export const upcomingConcerts = (concerts: Concert[], now: Date = new Date()): C
       return { concert, next: upcoming.length > 0 ? Math.min(...upcoming) : null };
     })
     .filter((item): item is { concert: Concert; next: number } => item.next !== null)
-    .sort((a, b) => a.next - b.next)
+    .toSorted((a, b) => a.next - b.next)
     .map(({ concert }) => concert);
 
 /**
@@ -38,5 +38,5 @@ export const pastConcerts = (concerts: Concert[], now: Date = new Date()): Conce
     }
   }
 
-  return [...played.sort((a, b) => b.last - a.last).map(({ concert }) => concert), ...undated];
+  return [...played.toSorted((a, b) => b.last - a.last).map(({ concert }) => concert), ...undated];
 };

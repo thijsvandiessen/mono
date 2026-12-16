@@ -2,6 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import { concertFormatter } from "./concert.js";
 
+const locationItem = (id: string, createdAt: string) => ({
+  id,
+  _createdAt: createdAt,
+  dateTime: "2027-01-25T20:00:00+01:00",
+  ticketLink: "https://tickets.example.com",
+  location: null,
+});
+
 describe("concertFormatter", () => {
   it("should return a location object", () => {
     expect(
@@ -174,14 +182,6 @@ describe("concertFormatter", () => {
   });
 
   it("lists a date from the later of the concert's publication and the date's creation", () => {
-    const locationItem = (id: string, createdAt: string) => ({
-      id,
-      _createdAt: createdAt,
-      dateTime: "2027-01-25T20:00:00+01:00",
-      ticketLink: "https://tickets.example.com",
-      location: null,
-    });
-
     const locations = concertFormatter({
       __typename: "ConcertRecord",
       poster: null,
