@@ -120,12 +120,27 @@ describe("pastConcerts", () => {
     expect(ids(pastConcerts([played2026, tour, future], now))).toEqual(["played-2026"]);
   });
 
-  it("lists concerts without a known date after the played ones, in the CMS order", () => {
+  it("keeps concerts without a known date in their place in the CMS order", () => {
+    const oldestFirst = [
+      concert("empty", []),
+      played2019,
+      cancelled,
+      played2021,
+      played2026,
+      future,
+      planned,
+    ];
+    const expected = ["played-2026", "played-2021", "cancelled", "played-2019", "empty"];
+    expect(ids(pastConcerts(oldestFirst, now))).toEqual(expected);
+    expect(ids(pastConcerts(oldestFirst.toReversed(), now))).toEqual(expected);
+  });
+
+  it("keeps neighbouring concerts without a known date in the CMS order", () => {
     const result = pastConcerts(
-      [concert("empty", []), played2019, cancelled, played2021, future, planned],
+      [played2021, concert("cancelled-b", []), concert("cancelled-a", []), played2019],
       now,
     );
-    expect(ids(result)).toEqual(["played-2021", "played-2019", "empty", "cancelled"]);
+    expect(ids(result)).toEqual(["played-2021", "cancelled-b", "cancelled-a", "played-2019"]);
   });
 
   it("leaves out the location items without a date", () => {

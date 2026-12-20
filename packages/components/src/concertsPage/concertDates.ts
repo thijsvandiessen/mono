@@ -95,28 +95,33 @@ export const upcomingConcerts = (concerts: Concert[], now: Date = new Date()): C
 };
 
 /**
- * The concerts for the archive: every concert that isn't upcoming.
+ * The concerts for the archive: every concert that isn't upcoming, the most
+ * recently played one first.
  *
- * Concerts whose dates have all passed come first, most recently played first.
- * Concerts without any known date follow, in the DatoCMS order: those without
- * location items, and those whose date never came, such as cancelled ones. So
- * every concert in the CMS is listed on either the concerts page or the
- * archive. Location items without a date are left out. `concerts` must be in
- * the DatoCMS order.
+ * A concert without any known date, such as a cancelled one, keeps its place
+ * in the DatoCMS order: it is listed right above the played concert on its
+ * older side. So every concert in the CMS is listed on either the concerts page
+ * or the archive. Location items without a date are left out. `concerts` must
+ * be in the DatoCMS order.
  */
 export const pastConcerts = (concerts: Concert[], now: Date = new Date()): Concert[] => {
   const toFollow = concertsWithDateToFollow(concerts, now);
-  const played: { concert: Concert; last: number }[] = [];
-  const undated: Concert[] = [];
+  const oldestFirst = newestLast(concerts) ? concerts : concerts.toReversed();
+  const past: { concert: Concert; last: number }[] = [];
+  let lastPlayed = 0;
 
-  for (const concert of concerts) {
+  for (const concert of oldestFirst) {
     if (toFollow.has(concert.id)) continue;
     const times = startTimes(concert);
-    if (times.length === 0) undated.push(withoutUnknownDates(concert));
-    else if (times.every((value) => value <= now.getTime())) {
-      played.push({ concert: withoutUnknownDates(concert), last: Math.max(...times) });
-    }
+    if (times.some((value) => value > now.getTime())) continue;
+    // Without a date of its own, a concert sorts with the one played before it.
+    if (times.length > 0) lastPlayed = Math.max(...times);
+    past.push({ concert: withoutUnknownDates(concert), last: lastPlayed });
   }
 
-  return [...played.toSorted((a, b) => b.last - a.last).map(({ concert }) => concert), ...undated];
+  // Sorting is stable, so on equal dates the newest in the DatoCMS order stays on top.
+  return past
+    .toReversed()
+    .toSorted((a, b) => b.last - a.last)
+    .map(({ concert }) => concert);
 };
