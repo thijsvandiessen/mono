@@ -58,13 +58,4 @@ describe("getLocations", () => {
     expect(error).toBeInstanceOf(Error);
     expect(console.log).toHaveBeenLastCalledWith("error");
   });
-
-  it("should return an error", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => {});
-    mockedQuery.mockRejectedValue(new Error("error"));
-    const { data, error } = await getLocations({ skip: 0, first: 1 });
-    expect(data).toBeNull();
-    expect(error).toBeInstanceOf(Error);
-    expect(console.log).toHaveBeenLastCalledWith("error");
-  });
 });
