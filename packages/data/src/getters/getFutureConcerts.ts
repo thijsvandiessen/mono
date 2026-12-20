@@ -1,6 +1,5 @@
 import type { CombinedError } from "@urql/core";
 
-import { isDateToFollow } from "../concertDates.js";
 import { concertsFormatter } from "../formatters/index.js";
 import {
   ConcertModelOrderBy,
@@ -44,13 +43,12 @@ export const getFutureConcerts = async ({
 
     const allConcerts = data?.allConcerts ? concertsFormatter(data?.allConcerts) : [];
 
-    const now = new Date();
-    const concerts = allConcerts.filter((concert) =>
-      concert.locations.some((location) => {
-        if (!location.startTime) return isDateToFollow(location, now);
-        return new Date(location.startTime) > now;
-      }),
-    );
+    const concerts = allConcerts.filter((concert) => {
+      return concert.locations.some((location) => {
+        if (!location?.startTime) return true;
+        return new Date(location.startTime) > new Date();
+      });
+    }, []);
 
     return {
       data: concerts,

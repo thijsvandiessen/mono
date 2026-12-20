@@ -48,6 +48,21 @@ test.describe("concerts", () => {
     await expect(page.getByText("Werken van Mozart en Grieg.")).toBeVisible();
   });
 
+  test("shows that the date is still to follow on a planned concert", async ({ page }) => {
+    await page.goto("/concerten/najaarsconcert");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Najaarsconcert" })).toBeVisible();
+    await expect(page.getByText("Datum volgt")).toBeVisible();
+  });
+
+  test("leaves the missing date out on a cancelled concert", async ({ page }) => {
+    await page.goto("/concerten/paasconcert");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Paasconcert" })).toBeVisible();
+    await expect(page.getByText("Werken van Bach.")).toBeVisible();
+    await expect(page.getByText("Datum volgt")).toHaveCount(0);
+  });
+
   test("shows the not found page for an unknown concert", async ({ page }) => {
     await page.goto("/concerten/bestaat-niet");
 

@@ -1,9 +1,11 @@
-import { getConcertPage, getSiteMetadata, isDateToFollow } from "@mono/data";
+import { getConcertPage, getSiteMetadata } from "@mono/data";
 import { Image, notFound } from "@mono/next-js";
 import classNames from "classnames";
 import { getTranslations } from "next-intl/server";
 
 import { ConcertListItem } from "../concertListItem/index.js";
+import { concertsWithDateToFollow, withoutUnknownDates } from "../concertsPage/concertDates.js";
+import { getAllConcerts } from "../concertsPage/getAllConcerts.js";
 import { LocationDetail } from "../locationDetail/index.js";
 import { PageContent } from "../pageContent/index.js";
 import { getConcertDescription } from "./concertSeo.js";
@@ -16,9 +18,17 @@ export interface Props {
 }
 
 export const ConcertPage = async ({ slug }: Props) => {
-  const [{ data }, { metadata }] = await Promise.all([getConcertPage({ slug }), getSiteMetadata()]);
+  const [{ data: concert }, { metadata }, allConcerts] = await Promise.all([
+    getConcertPage({ slug }),
+    getSiteMetadata(),
+    getAllConcerts(),
+  ]);
   const t = await getTranslations("ConcertPage");
-  if (!data) return notFound();
+  if (!concert) return notFound();
+  /* Show a location item without a date only while its date is still to follow. */
+  const data = concertsWithDateToFollow(allConcerts).has(concert.id)
+    ? concert
+    : withoutUnknownDates(concert);
   const description = await getConcertDescription(data, metadata.title);
 
   return (
@@ -70,7 +80,6 @@ export const ConcertPage = async ({ slug }: Props) => {
         {/* The agenda above lists every date, so show each venue only once here. */}
         {data.locations.map((location, index) => {
           if (!location?.id) return null;
-          if (!location.startTime && !isDateToFollow(location)) return null;
           if (data.locations.findIndex((item) => item.id === location.id) !== index) return null;
           return (
             <LocationDetail key={location.id} id={location.id} startTime={location.startTime} />
