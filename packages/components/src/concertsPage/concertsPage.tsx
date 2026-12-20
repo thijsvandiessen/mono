@@ -1,4 +1,5 @@
 import { Link } from "@mono/next-js";
+import { now } from "@mono/utils";
 import { getTranslations } from "next-intl/server";
 
 import { ArrowRight } from "../icons/index.js";
@@ -15,7 +16,7 @@ export interface Props {
 
 export const ConcertsPage = async ({ archiveUrl }: Props) => {
   const t = await getTranslations("ConcertsPage");
-  const concerts = upcomingConcerts(await getAllConcerts());
+  const concerts = upcomingConcerts(await getAllConcerts(), now());
 
   return (
     <ConcertListPage

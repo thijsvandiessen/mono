@@ -1,4 +1,6 @@
 export { resolvedComponent } from "./testHelpers/resolvedComponent.js";
+export { now } from "./clock.js";
+export { env, setDefaultContentLanguage } from "./env.js";
 export { formatBytes } from "./formatBytes.js";
 export {
   type FormatDateOptions,

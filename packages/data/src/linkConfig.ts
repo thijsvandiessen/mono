@@ -1,3 +1,5 @@
+import { env } from "@mono/utils";
+
 const defaultUrl = "https://graphql.datocms.com";
 
 /*
@@ -6,7 +8,7 @@ const defaultUrl = "https://graphql.datocms.com";
  * variable because some queries are also executed in the browser.
  */
 const getUrl = () => {
-  return process.env.NEXT_PUBLIC_DATOCMS_GRAPHQL_URL || defaultUrl;
+  return env.datocmsGraphqlUrl() || defaultUrl;
 };
 
 /*
@@ -14,7 +16,7 @@ const getUrl = () => {
  * from @mono/next-js sets NEXT_PUBLIC_CONTENT_LANGUAGE to the language tag in
  * the app's site.config.ts.
  */
-export const getContentLanguage = () => process.env.NEXT_PUBLIC_CONTENT_LANGUAGE || "nl-NL";
+export const getContentLanguage = () => env.contentLanguage() || "nl-NL";
 
 export const linkConfig = {
   url: getUrl(),
@@ -22,7 +24,7 @@ export const linkConfig = {
     "Content-Language": getContentLanguage(),
     "Content-Type": "application/json",
     Accept: "application/json",
-    Authorization: `Bearer ${process.env.NEXT_PUBLIC_DATOCMS_READONLY_TOKEN}`,
+    Authorization: `Bearer ${env.datocmsReadonlyToken()}`,
     "X-Exclude-Invalid": "true",
     "X-Cache-Tags": "true",
   },

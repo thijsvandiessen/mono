@@ -48,10 +48,7 @@ const newestLast = (concerts: Concert[]): boolean => {
  * the archive. `concerts` must be in the DatoCMS order, as `getAllConcerts`
  * returns them.
  */
-export const concertsWithDateToFollow = (
-  concerts: Concert[],
-  now: Date = new Date(),
-): Set<string> => {
+export const concertsWithDateToFollow = (concerts: Concert[], now: Date): Set<string> => {
   const newestFirst = newestLast(concerts) ? concerts.toReversed() : concerts;
   const ids = new Set<string>();
 
@@ -76,7 +73,7 @@ export const withoutUnknownDates = (concert: Concert): Concert => ({
  * Concerts whose date is still to follow come after them, in the DatoCMS order.
  * `concerts` must be in the DatoCMS order.
  */
-export const upcomingConcerts = (concerts: Concert[], now: Date = new Date()): Concert[] => {
+export const upcomingConcerts = (concerts: Concert[], now: Date): Concert[] => {
   const toFollow = concertsWithDateToFollow(concerts, now);
   const dated: { concert: Concert; next: number }[] = [];
   const dateToFollow: Concert[] = [];
@@ -104,7 +101,7 @@ export const upcomingConcerts = (concerts: Concert[], now: Date = new Date()): C
  * or the archive. Location items without a date are left out. `concerts` must
  * be in the DatoCMS order.
  */
-export const pastConcerts = (concerts: Concert[], now: Date = new Date()): Concert[] => {
+export const pastConcerts = (concerts: Concert[], now: Date): Concert[] => {
   const toFollow = concertsWithDateToFollow(concerts, now);
   const oldestFirst = newestLast(concerts) ? concerts : concerts.toReversed();
   const past: { concert: Concert; last: number }[] = [];

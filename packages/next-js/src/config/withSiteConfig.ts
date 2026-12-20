@@ -1,4 +1,5 @@
 import type { SiteConfig } from "@mono/site-config";
+import { setDefaultContentLanguage } from "@mono/utils";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -62,7 +63,7 @@ export const withSiteConfig = (
    * the same process as `next build` and `next start`. An explicitly set
    * NEXT_PUBLIC_CONTENT_LANGUAGE still wins.
    */
-  process.env.NEXT_PUBLIC_CONTENT_LANGUAGE ??= siteConfig.languageTag;
+  const contentLanguage = setDefaultContentLanguage(siteConfig.languageTag);
 
   const withNextIntl = createNextIntlPlugin(requestConfig);
 
@@ -71,7 +72,7 @@ export const withSiteConfig = (
     ...nextConfig,
     env: {
       ...shared.env,
-      NEXT_PUBLIC_CONTENT_LANGUAGE: process.env.NEXT_PUBLIC_CONTENT_LANGUAGE,
+      NEXT_PUBLIC_CONTENT_LANGUAGE: contentLanguage,
       ...nextConfig.env,
     },
     images: {

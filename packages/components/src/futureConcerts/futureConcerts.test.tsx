@@ -30,8 +30,6 @@ const getFutureConcertsMock = vi.mocked(getFutureConcerts);
 
 describe("FutureConcerts component", () => {
   it("shows all the data", async () => {
-    vi.useFakeTimers().setSystemTime(new Date("2020-01-01"));
-
     getFutureConcertsMock.mockResolvedValue({
       data: [mockConcert],
       error: undefined,
