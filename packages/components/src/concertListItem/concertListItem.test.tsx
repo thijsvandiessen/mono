@@ -34,6 +34,7 @@ vi.mock("@mono/data", () => ({
 }));
 
 const getConcertMock = vi.mocked(getConcert);
+const now = new Date("2026-01-01");
 
 describe("Concert component", () => {
   it("shows all the data", () => {
@@ -42,7 +43,7 @@ describe("Concert component", () => {
       error: undefined,
     });
 
-    const { container } = renderWithIntl(<ConcertListItem data={mockConcert} />);
+    const { container } = renderWithIntl(<ConcertListItem data={mockConcert} now={now} />);
 
     expect(container).toMatchSnapshot();
 
@@ -59,9 +60,10 @@ describe("Concert component", () => {
           ...mockConcert,
           locations: [
             { ...location, id: "past", startTime: "2024-05-20T18:00:00Z" },
-            { ...location, id: "future", startTime: "2999-05-20T18:00:00Z" },
+            { ...location, id: "future", startTime: "2026-05-20T18:00:00Z" },
           ],
         }}
+        now={now}
       />,
     );
     const item = within(container);
@@ -80,6 +82,7 @@ describe("Concert component", () => {
           ...mockConcert,
           locations: [{ ...location, startTime: null, ticketLink: null }],
         }}
+        now={now}
       />,
     );
     const item = within(container);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDate } from "./formatDate.js";
+import { dateIsInThePast, formatDate } from "./formatDate.js";
 
 // 19:30 in Amsterdam (CET) on a Monday.
 const date = "2025-01-06T18:30:00.000Z";
@@ -25,5 +25,17 @@ describe("formatDate", () => {
     expect(formatDate(date, { locale: "en-GB", timeZone: "Europe/London" })).toBe(
       "Monday 6 January — 18:30",
     );
+  });
+});
+
+describe("dateIsInThePast", () => {
+  const now = new Date("2026-06-01T12:00:00Z");
+
+  it("is true for a date before now", () => {
+    expect(dateIsInThePast("2026-05-31T12:00:00Z", now)).toBe(true);
+  });
+
+  it("is false for a date after now", () => {
+    expect(dateIsInThePast("2026-06-02T12:00:00Z", now)).toBe(false);
   });
 });

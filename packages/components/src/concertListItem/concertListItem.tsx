@@ -1,6 +1,6 @@
 import type { Concert } from "@mono/data";
 import { Image, Link } from "@mono/next-js";
-import { dateIsInThePast, formatDate } from "@mono/utils";
+import { dateIsInThePast, formatDate, now as currentTime } from "@mono/utils";
 import classNames from "classnames";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 
@@ -16,6 +16,8 @@ export interface Props {
   showImage?: boolean;
   showProgram?: boolean;
   title?: string;
+  /** The current time, to tell played dates apart. Defaults to the clock. */
+  now?: Date;
 }
 
 export const ConcertListItem = ({
@@ -25,6 +27,7 @@ export const ConcertListItem = ({
   showLink = true,
   showImage = true,
   title,
+  now = currentTime(),
 }: Props) => {
   const t = useTranslations("ConcertListItem");
   const locale = useLocale();
@@ -57,7 +60,7 @@ export const ConcertListItem = ({
             {data.locations.map((item) => {
               if (item.id === "") return null;
 
-              const concertPast = item.startTime ? dateIsInThePast(item.startTime) : false;
+              const concertPast = item.startTime ? dateIsInThePast(item.startTime, now) : false;
               /*
                * The concert is planned, but this date is not known yet. The concert
                * lists leave out location items whose date never came.

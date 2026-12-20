@@ -1,3 +1,4 @@
+import { now } from "@mono/utils";
 import { getTranslations } from "next-intl/server";
 
 import { pastConcerts } from "../concertsPage/concertDates.js";
@@ -11,7 +12,7 @@ export interface Props {
 
 export const ConcertArchivePage = async ({ slug }: Props) => {
   const t = await getTranslations("ConcertArchivePage");
-  const concerts = pastConcerts(await getAllConcerts());
+  const concerts = pastConcerts(await getAllConcerts(), now());
 
   return (
     <ConcertListPage slug={slug} title={t("past")} concerts={concerts} emptyMessage={t("noPast")} />

@@ -114,9 +114,51 @@
     ],
     "typescript/prefer-optional-chain": "error",
     "typescript/no-deprecated": "error",
-    "jsx_a11y/anchor-ambiguous-text": "error"
+    "jsx_a11y/anchor-ambiguous-text": "error",
+    "no-restricted-properties": [
+      "error",
+      {
+        "object": "process",
+        "property": "env",
+        "message": "Read environment variables through `env` from @mono/utils, or take the value as an argument."
+      },
+      {
+        "object": "Date",
+        "property": "now",
+        "message": "Take the time as an argument, and get it from `now` in @mono/utils at the edge."
+      }
+    ],
+    "vitest/no-restricted-vi-methods": [
+      "error",
+      {
+        "setSystemTime": "Pass the time in as an argument instead of faking the clock.",
+        "stubEnv": "Pass the value in, or mock `env` from @mono/utils, instead of stubbing process.env."
+      }
+    ]
   },
   "overrides": [
+    {
+      "files": [
+        "packages/utils/src/clock.test.ts",
+        "packages/utils/src/env.ts",
+        "packages/utils/src/env.test.ts"
+      ],
+      "rules": {
+        "no-restricted-properties": "off",
+        "vitest/no-restricted-vi-methods": "off"
+      }
+    },
+    {
+      "files": [
+        "e2e/**",
+        "**/*.config.ts",
+        "packages/data/codegen.ts",
+        "packages/data/src/download-schema.ts"
+      ],
+      "rules": {
+        "no-restricted-properties": "off"
+      }
+    },
     {
       "files": [
         "apps/example/**",

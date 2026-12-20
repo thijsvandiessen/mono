@@ -1,3 +1,4 @@
+import { now as clockNow } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import { concertsFormatter } from "../formatters/index.js";
@@ -9,6 +10,13 @@ import {
 } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import type { Concert } from "../types/concert.js";
+
+/** Whether the concert has a date still to come, or a date not known yet. */
+export const isFutureConcert = (concert: Concert, now: Date): boolean =>
+  concert.locations.some((location) => {
+    if (!location?.startTime) return true;
+    return new Date(location.startTime) > now;
+  });
 
 interface Props extends GetFutureConcertsQueryVariables {
   skip: number;
@@ -43,12 +51,8 @@ export const getFutureConcerts = async ({
 
     const allConcerts = data?.allConcerts ? concertsFormatter(data?.allConcerts) : [];
 
-    const concerts = allConcerts.filter((concert) => {
-      return concert.locations.some((location) => {
-        if (!location?.startTime) return true;
-        return new Date(location.startTime) > new Date();
-      });
-    }, []);
+    const currentTime = clockNow();
+    const concerts = allConcerts.filter((concert) => isFutureConcert(concert, currentTime));
 
     return {
       data: concerts,

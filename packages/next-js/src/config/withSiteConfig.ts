@@ -1,4 +1,5 @@
 import type { SiteConfig } from "@mono/site-config";
+import { setDefaultContentLanguage, validateEnv } from "@mono/utils";
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -34,8 +35,9 @@ const joinHeaders = async (
 /**
  * The whole Next.js config of a white-label site, built from its
  * `site.config.ts`. It applies the shared defaults (security headers, CSP,
- * images, the GraphQL rewrite), sets up next-intl and makes the site's
- * language tag the content language of CMS requests.
+ * images, the GraphQL rewrite), sets up next-intl, makes the site's
+ * language tag the content language of CMS requests and checks the
+ * environment variables, throwing when one is missing or invalid.
  *
  * `nextConfig` is for what one site needs on top: its fields override the
  * shared ones, except `headers`, `rewrites`, `env` and `images.remotePatterns`,
@@ -62,7 +64,11 @@ export const withSiteConfig = (
    * the same process as `next build` and `next start`. An explicitly set
    * NEXT_PUBLIC_CONTENT_LANGUAGE still wins.
    */
-  process.env.NEXT_PUBLIC_CONTENT_LANGUAGE ??= siteConfig.languageTag;
+  const contentLanguage = setDefaultContentLanguage(siteConfig.languageTag);
+
+  // next.config runs first in `next dev`, `next build` and `next start`, so a
+  // wrongly configured app stops here with every problem listed.
+  validateEnv();
 
   const withNextIntl = createNextIntlPlugin(requestConfig);
 
@@ -71,7 +77,7 @@ export const withSiteConfig = (
     ...nextConfig,
     env: {
       ...shared.env,
-      NEXT_PUBLIC_CONTENT_LANGUAGE: process.env.NEXT_PUBLIC_CONTENT_LANGUAGE,
+      NEXT_PUBLIC_CONTENT_LANGUAGE: contentLanguage,
       ...nextConfig.env,
     },
     images: {

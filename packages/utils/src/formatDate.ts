@@ -1,8 +1,5 @@
-export const dateIsInThePast = (date: string): boolean => {
-  const dateObj = new Date(date);
-  const now = new Date();
-  return dateObj < now;
-};
+/** Whether `date` is before `now`. */
+export const dateIsInThePast = (date: string, now: Date): boolean => new Date(date) < now;
 
 export interface FormatDateOptions {
   /** BCP 47 language tag, for example `nl-NL` or `en`. */

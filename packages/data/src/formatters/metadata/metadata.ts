@@ -19,6 +19,8 @@ export const metadataFormatter = (
   siteMetadata: SiteMetadata,
   slug: string,
   fallback: MetadataFallback = {},
+  /** The site's content language, the last fallback for `og:locale`. */
+  contentLanguage: string = getContentLanguage(),
 ): Metadata => {
   const title = metaTitleFormatter(data, siteMetadata);
   const base = siteMetadata?.base_url || "https://example.com";
@@ -52,7 +54,7 @@ export const metadataFormatter = (
       // Every CMS page is published as an article.
       type: "article",
       images: image ? [image] : [],
-      locale: tag("property", "og:locale") ?? fallback.locale ?? getContentLanguage(),
+      locale: tag("property", "og:locale") ?? fallback.locale ?? contentLanguage,
     },
     twitter: {
       card: "summary_large_image",

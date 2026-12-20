@@ -1,4 +1,5 @@
 import { getLocation } from "@mono/data";
+import { env } from "@mono/utils";
 import React from "react";
 
 import { LocationDetailView } from "./locationDetailView.jsx";
@@ -11,8 +12,8 @@ export interface Props {
 
 export const LocationDetail = async ({ id, startTime }: Props) => {
   const { data } = await getLocation({ id });
-  const googleMapsApiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
-  const mapId = process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID;
+  const googleMapsApiKey = env.googleMapsApiKey();
+  const mapId = env.googleMapsMapId();
   if (!data || !googleMapsApiKey) return null;
 
   return (

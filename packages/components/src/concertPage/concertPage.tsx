@@ -1,5 +1,6 @@
 import { getConcertPage, getSiteMetadata } from "@mono/data";
 import { Image, notFound } from "@mono/next-js";
+import { now } from "@mono/utils";
 import classNames from "classnames";
 import { getTranslations } from "next-intl/server";
 
@@ -25,11 +26,12 @@ export const ConcertPage = async ({ slug }: Props) => {
   ]);
   const t = await getTranslations("ConcertPage");
   if (!concert) return notFound();
+  const currentTime = now();
   /* Show a location item without a date only while its date is still to follow. */
-  const data = concertsWithDateToFollow(allConcerts).has(concert.id)
+  const data = concertsWithDateToFollow(allConcerts, currentTime).has(concert.id)
     ? concert
     : withoutUnknownDates(concert);
-  const description = await getConcertDescription(data, metadata.title);
+  const description = await getConcertDescription(data, metadata.title, currentTime);
 
   return (
     <article className={styles.root}>
@@ -69,6 +71,7 @@ export const ConcertPage = async ({ slug }: Props) => {
                 showLink={false}
                 showImage={false}
                 showProgram={false}
+                now={currentTime}
               />
             </div>
           )}

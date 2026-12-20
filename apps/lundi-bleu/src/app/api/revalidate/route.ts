@@ -1,5 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
+import { env } from "@mono/utils";
 import { revalidateTag } from "next/cache.js";
 import { type NextRequest, NextResponse, after } from "next/server.js";
 
@@ -9,7 +10,7 @@ const pagesToWarm = ["/", "/concerten", "/concert-archief"];
 const sha256 = (value: string) => createHash("sha256").update(value).digest();
 
 const isAuthorized = (request: NextRequest) => {
-  const secret = process.env.REVALIDATE_SECRET;
+  const secret = env.revalidateSecret();
   if (!secret) {
     console.error("REVALIDATE_SECRET is not set, so every revalidate request is refused");
     return false;

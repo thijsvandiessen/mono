@@ -5,16 +5,14 @@ import {
   getConcertPageSeo,
   getSiteMetadata,
 } from "@mono/data";
+import { now as currentTime } from "@mono/utils";
 import { getFormatter, getTranslations } from "next-intl/server";
 
 /**
  * The date a concert is best described by: the next one still to come, or the
  * last one played when every date has passed.
  */
-export const featuredLocation = (
-  concert: Concert,
-  now: Date = new Date(),
-): Location | undefined => {
+export const featuredLocation = (concert: Concert, now: Date): Location | undefined => {
   const dated = concert.locations
     .filter((location) => location.startTime && !Number.isNaN(Date.parse(location.startTime)))
     .toSorted((a, b) => Date.parse(a.startTime ?? "") - Date.parse(b.startTime ?? ""));
@@ -28,14 +26,15 @@ export const featuredLocation = (
 export const getConcertDescription = async (
   concert: Concert,
   performer: string,
+  now: Date,
 ): Promise<string | undefined> => {
-  const location = featuredLocation(concert);
+  const location = featuredLocation(concert, now);
   if (!location?.startTime) return;
 
   const t = await getTranslations("ConcertSeo");
   const format = await getFormatter();
   const startTime = new Date(location.startTime);
-  const isUpcoming = startTime.getTime() > Date.now();
+  const isUpcoming = startTime > now;
 
   const values = {
     title: concert.title,
@@ -72,7 +71,9 @@ export const getConcertMetadata = async ({
     getSiteMetadata(),
   ]);
 
-  const description = concert ? await getConcertDescription(concert, metadata.title) : undefined;
+  const description = concert
+    ? await getConcertDescription(concert, metadata.title, currentTime())
+    : undefined;
   const image = concert?.image?.url
     ? { url: concert.image.url, width: concert.image.width, height: concert.image.height }
     : undefined;

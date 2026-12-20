@@ -1,11 +1,20 @@
 import { defineSiteConfig } from "@mono/site-config";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { customNextConfig } from "./nextConfig.js";
 import { withSiteConfig } from "./withSiteConfig.js";
 
 const createNextIntlPlugin = vi.hoisted(() => vi.fn(() => (config: object) => config));
 vi.mock("next-intl/plugin", () => ({ default: createNextIntlPlugin }));
+
+/* Stands in for process.env: no language is set unless a test sets one. */
+const validateEnv = vi.hoisted(() => vi.fn());
+const setDefaultContentLanguage = vi.hoisted(() => vi.fn((languageTag: string) => languageTag));
+vi.mock("@mono/utils", () => ({
+  env: { datocmsGraphqlUrl: () => undefined },
+  setDefaultContentLanguage,
+  validateEnv,
+}));
 
 const siteConfig = defineSiteConfig({
   name: "Acme",
@@ -30,12 +39,9 @@ const siteConfig = defineSiteConfig({
 });
 
 describe("withSiteConfig", () => {
-  beforeEach(() => {
-    vi.stubEnv("NEXT_PUBLIC_CONTENT_LANGUAGE", undefined);
-  });
-
   afterEach(() => {
-    vi.unstubAllEnvs();
+    setDefaultContentLanguage.mockClear();
+    validateEnv.mockReset();
     createNextIntlPlugin.mockClear();
   });
 
@@ -54,11 +60,23 @@ describe("withSiteConfig", () => {
 
   it("uses the site's language tag as content language", () => {
     expect(withSiteConfig(siteConfig).env).toEqual({ NEXT_PUBLIC_CONTENT_LANGUAGE: "en-GB" });
-    expect(process.env.NEXT_PUBLIC_CONTENT_LANGUAGE).toBe("en-GB");
+    expect(setDefaultContentLanguage).toHaveBeenCalledWith("en-GB");
+  });
+
+  it("checks the environment variables", () => {
+    withSiteConfig(siteConfig);
+    expect(validateEnv).toHaveBeenCalledOnce();
+  });
+
+  it("refuses a wrongly configured app", () => {
+    validateEnv.mockImplementationOnce(() => {
+      throw new Error("Invalid environment variables");
+    });
+    expect(() => withSiteConfig(siteConfig)).toThrow("Invalid environment variables");
   });
 
   it("keeps an explicitly set content language", () => {
-    vi.stubEnv("NEXT_PUBLIC_CONTENT_LANGUAGE", "en-US");
+    setDefaultContentLanguage.mockReturnValueOnce("en-US");
     expect(withSiteConfig(siteConfig).env).toEqual({ NEXT_PUBLIC_CONTENT_LANGUAGE: "en-US" });
   });
 

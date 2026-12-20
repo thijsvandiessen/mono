@@ -1,7 +1,10 @@
-// Allow the browser to reach a local mock GraphQL backend when one is configured.
-const graphqlUrl = process.env.NEXT_PUBLIC_DATOCMS_GRAPHQL_URL ?? "";
+import { env } from "@mono/utils";
 
-export const csp = () => [
+/*
+ * `graphqlUrl` lets the browser reach a local mock GraphQL backend when one is
+ * configured.
+ */
+export const csp = (graphqlUrl = env.datocmsGraphqlUrl() ?? "") => [
   `default-src 'self' 'unsafe-inline'`,
   `script-src 'self' 'unsafe-inline' 'unsafe-eval' https://maps.googleapis.com`,
   `manifest-src 'self'`,

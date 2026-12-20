@@ -9,7 +9,8 @@ import { defineConfig } from "@playwright/test";
 const appPort = 4002;
 const mockPort = 4011;
 const mockUrl = `http://127.0.0.1:${mockPort}/`;
-const revalidateSecret = "mock-revalidate-secret";
+// At least 32 characters, as the environment check in withSiteConfig requires.
+const revalidateSecret = "mock-revalidate-secret-for-e2e-tests";
 const blockExternalFetch = fileURLToPath(
   new URL("./support/blockExternalFetch.ts", import.meta.url),
 );
