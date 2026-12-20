@@ -25,7 +25,7 @@
     "dev": "tsc --watch",
     "download-schema": "node ./src/download-schema.ts && oxfmt --write src/generated",
     "test": "vitest run -c ./vitest.config.ts",
-    "typecheck": "tsc -p tsconfig.tools.json"
+    "typecheck": "tsc -p tsconfig.tools.json && tsc -p tsconfig.test.json"
   },
   "dependencies": {
     "@graphql-typed-document-node/core": "3.2.0",

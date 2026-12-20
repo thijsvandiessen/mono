@@ -18,7 +18,8 @@
   },
   "scripts": {
     "build": "tsc",
-    "test": "vitest run -c ./vitest.config.ts"
+    "test": "vitest run -c ./vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.test.json"
   },
   "dependencies": {
     "@mono/site-config": "workspace:*",

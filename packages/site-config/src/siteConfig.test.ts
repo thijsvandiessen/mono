@@ -71,8 +71,8 @@ describe("defineSiteConfig", () => {
   });
 
   it("rejects an unsupported locale", () => {
-    // @ts-expect-error -- testing a value the type does not allow
     expect(() =>
+      // @ts-expect-error -- testing a value the type does not allow
       defineSiteConfig({ name: "Acme", url: "https://acme.test", theme, locale: "fr" }),
     ).toThrow(/Unsupported locale/);
   });
