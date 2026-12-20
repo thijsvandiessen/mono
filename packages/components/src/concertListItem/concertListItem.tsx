@@ -56,10 +56,12 @@ export const ConcertListItem = ({
           <ul className={styles.locations}>
             {data.locations.map((item) => {
               if (item.id === "") return null;
-              if (item.startTime === null) return null;
 
               const concertPast = item.startTime && dateIsInThePast(item.startTime);
-              const startTime = item.startTime && formatDate(item.startTime, { locale, timeZone });
+              /* A location item without a date is planned, but its date is not known yet. */
+              const startTime = item.startTime
+                ? formatDate(item.startTime, { locale, timeZone })
+                : t("dateToFollow");
               const itemTitle = item.title || startTime;
 
               const hash = JSON.stringify(item);

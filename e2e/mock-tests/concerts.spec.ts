@@ -9,6 +9,14 @@ test.describe("concerts", () => {
     await expect(page.getByRole("link", { name: "Winterconcert" })).toHaveCount(0);
   });
 
+  test("lists a concert whose date is still to follow after the dated ones", async ({ page }) => {
+    await page.goto("/concerten");
+
+    const titles = page.getByRole("heading", { level: 2 }).getByRole("link");
+    await expect(titles).toHaveText(["Voorjaarsconcert", "Najaarsconcert"]);
+    await expect(page.getByText("Datum volgt")).toBeVisible();
+  });
+
   test("lists past concerts in the archive", async ({ page }) => {
     await page.goto("/concerten");
 
@@ -18,6 +26,7 @@ test.describe("concerts", () => {
     await expect(page).toHaveTitle("Concertarchief | Lundi Bleu - Strijkorkest");
     await expect(page.getByRole("link", { name: "Winterconcert" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Voorjaarsconcert" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Najaarsconcert" })).toHaveCount(0);
     await expect(page.getByText("Concert voorbij")).toBeVisible();
   });
 

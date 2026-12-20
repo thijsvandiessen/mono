@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { getConcert } from "@mono/data";
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";
@@ -47,5 +47,22 @@ describe("Concert component", () => {
     expect(container).toMatchSnapshot();
 
     expect(screen.getByText("name")).toBeInTheDocument();
+  });
+
+  it("shows that the date is still to follow for a location item without a date", () => {
+    const location = mockConcert.locations[0];
+    if (!location) throw new Error("The mock concert needs a location");
+
+    const { container } = renderWithIntl(
+      <ConcertListItem
+        data={{ ...mockConcert, locations: [{ ...location, startTime: null, ticketLink: null }] }}
+      />,
+    );
+    const item = within(container);
+
+    expect(item.getByText("test")).toBeInTheDocument();
+    expect(item.getByText("Datum volgt")).toBeInTheDocument();
+    expect(item.getByText("Link voor de kaartverkoop volgt spoedig")).toBeInTheDocument();
+    expect(item.queryByText("Concert voorbij")).not.toBeInTheDocument();
   });
 });
