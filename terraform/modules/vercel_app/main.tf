@@ -25,6 +25,9 @@ resource "vercel_deployment" "app" {
   files       = data.vercel_project_directory.repo.files
   path_prefix = data.vercel_project_directory.repo.path
   production  = var.production
+
+  # A deployment only sees the variables that exist when it is created.
+  depends_on = [vercel_project_environment_variables.app]
 }
 
 resource "vercel_project_deployment_retention" "app" {

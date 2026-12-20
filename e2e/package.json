@@ -8,6 +8,7 @@
     "install:browsers": "playwright install --with-deps chromium",
     "e2e": "playwright test",
     "e2e:mock": "playwright test -c playwright.mock.config.ts",
+    "e2e:mock:production": "playwright test -c playwright.mock-production.config.ts",
     "mock-server": "node mock-server/server.ts"
   },
   "devDependencies": {

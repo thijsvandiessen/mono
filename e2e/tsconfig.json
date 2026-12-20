@@ -9,9 +9,11 @@
   "include": [
     "./tests/**/*.ts",
     "./mock-tests/**/*.ts",
+    "./mock-production-tests/**/*.ts",
     "./support/**/*.ts",
     "./mock-server/**/*.ts",
     "./playwright.config.ts",
-    "./playwright.mock.config.ts"
+    "./playwright.mock.config.ts",
+    "./playwright.mock-production.config.ts"
   ]
 }

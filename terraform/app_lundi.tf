@@ -16,5 +16,11 @@ module "lundi" {
       target    = local.env_targets
       sensitive = false
     },
+    {
+      key       = "REVALIDATE_SECRET"
+      value     = var.REVALIDATE_SECRET
+      target    = local.env_targets
+      sensitive = true
+    },
   ])
 }
