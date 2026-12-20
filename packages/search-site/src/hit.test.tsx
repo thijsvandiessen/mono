@@ -19,7 +19,6 @@ describe("Hit component", () => {
 
   it("renders the price", () => {
     render(<Hit hit={hit} />);
-    const prices = screen.getAllByText(/\$\s*100/i);
-    expect(prices).toHaveLength(2);
+    expect(screen.getByText("$100")).toBeInTheDocument();
   });
 });

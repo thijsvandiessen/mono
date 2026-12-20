@@ -71,7 +71,7 @@ describe("getConcertPage", () => {
   });
 
   it("should return an error", async () => {
-    console.log = vi.fn();
+    vi.spyOn(console, "log").mockImplementation(() => {});
     mockedQuery.mockRejectedValue(new Error("error"));
     const { data, error } = await getConcertPage({ slug: "another-concert" });
     expect(data).toBeNull();

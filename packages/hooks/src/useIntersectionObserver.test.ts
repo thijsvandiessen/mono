@@ -7,7 +7,6 @@ import { useIntersectionObserver } from "./useIntersectionObserver.js";
 
 describe("useIntersectionObserver", () => {
   afterEach(() => {
-    vi.unstubAllGlobals();
     vi.clearAllMocks();
   });
 

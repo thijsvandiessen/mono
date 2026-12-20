@@ -76,7 +76,7 @@ describe("getConcerts", () => {
   });
 
   it("should return an error", async () => {
-    console.log = vi.fn();
+    vi.spyOn(console, "log").mockImplementation(() => {});
     mockedQuery.mockRejectedValue(new Error("error"));
     const { data, error } = await getConcerts({ skip: 0, first: 1 });
     expect(data).toEqual([]);

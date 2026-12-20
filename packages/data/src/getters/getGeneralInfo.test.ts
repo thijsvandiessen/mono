@@ -38,7 +38,7 @@ describe("getGeneralInfo", () => {
     expect(data).toEqual({ id: "1", title: "main", menu: [] });
   });
   it("should return an error", async () => {
-    console.log = vi.fn();
+    vi.spyOn(console, "log").mockImplementation(() => {});
     mockedQuery.mockRejectedValue(new Error("error"));
     const { data } = await getGeneralInfo();
 

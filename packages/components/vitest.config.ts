@@ -9,6 +9,9 @@ export default defineConfig({
     exclude: [...configDefaults.exclude, "dist/**"],
     pool: "threads",
     isolate: true,
+    restoreMocks: true,
+    unstubEnvs: true,
+    unstubGlobals: true,
   },
   resolve: {
     tsconfigPaths: true,
