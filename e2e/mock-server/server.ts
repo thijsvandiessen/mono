@@ -11,7 +11,7 @@ import { type IncomingMessage, type ServerResponse, createServer } from "node:ht
 
 import { buildSchema, graphql } from "graphql";
 
-import { concerts, general, locations, pages, site } from "./fixtures.ts";
+import { concerts, general, locations, pages, site, upcomingConcert } from "./fixtures.ts";
 
 const port = Number(process.env.MOCK_GRAPHQL_PORT ?? 4010);
 
@@ -104,6 +104,14 @@ const server = createServer(async (request, response) => {
   }
 
   try {
+    // Lets a test publish a concert, as an editor does in the CMS.
+    if (request.method === "POST" && request.url === "/publish-concert") {
+      const { title, slug } = JSON.parse(await readBody(request));
+      concerts.push(upcomingConcert(title, slug));
+      send(response, 200, { published: slug });
+      return;
+    }
+
     let query: string | undefined;
     let variables: Record<string, unknown> | undefined;
     let operationName: string | undefined;

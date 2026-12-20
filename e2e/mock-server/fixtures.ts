@@ -206,6 +206,19 @@ export const concerts = [
   }),
 ];
 
+/** An upcoming concert, to publish while the server runs. */
+export const upcomingConcert = (title: string, slug: string) =>
+  record("ConcertRecord", `concert-${slug}`, {
+    title,
+    slug,
+    position: 5,
+    poster: null,
+    seo: seo(title, title),
+    _seoMetaTags: [],
+    locations: [locationItem(`location-item-${slug}`, `${nextYear}-05-12T20:00:00+02:00`)],
+    content: [textBlock(`concert-${slug}-text`, paragraph(title))],
+  });
+
 const pageLink = (slug: string) => pages.find((page) => page.slug === slug);
 
 export const general = {

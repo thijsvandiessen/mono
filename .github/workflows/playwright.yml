@@ -93,6 +93,9 @@ jobs:
       - name: Run mock e2e tests
         run: pnpm e2e:mock
 
+      - name: Run mock e2e tests against a production build
+        run: pnpm e2e:mock:production
+
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:

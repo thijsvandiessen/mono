@@ -1,21 +1,57 @@
-import { revalidateTag } from "next/cache.js";
-import { NextResponse } from "next/server.js";
+import { createHash, timingSafeEqual } from "node:crypto";
 
-async function revalidate() {
+import { revalidateTag } from "next/cache.js";
+import { type NextRequest, NextResponse, after } from "next/server.js";
+
+/* The prerendered pages that show CMS content. */
+const pagesToWarm = ["/", "/concerten", "/concert-archief"];
+
+const sha256 = (value: string) => createHash("sha256").update(value).digest();
+
+const isAuthorized = (request: NextRequest) => {
+  const secret = process.env.REVALIDATE_SECRET;
+  if (!secret) {
+    console.error("REVALIDATE_SECRET is not set, so every revalidate request is refused");
+    return false;
+  }
+  // Hashed, as timingSafeEqual only compares values of the same length.
+  return timingSafeEqual(
+    sha256(request.headers.get("authorization") ?? ""),
+    sha256(`Bearer ${secret}`),
+  );
+};
+
+/*
+ * A stale page is rebuilt when someone visits it, and that visitor still gets
+ * the old one. Visit the main pages here, so no real visitor has to.
+ */
+const warmPages = (origin: string) =>
+  Promise.all(
+    pagesToWarm.map(async (path) => {
+      try {
+        const response = await fetch(new URL(path, origin), { cache: "no-store" });
+        // Read to the end, so the connection is released.
+        await response.arrayBuffer();
+        if (!response.ok) console.error(`Warming ${path} failed with status ${response.status}`);
+      } catch (error) {
+        console.error(`Warming ${path} failed`, error);
+      }
+    }),
+  );
+
+/**
+ * Called by a DatoCMS webhook when content changes, with the header
+ * `Authorization: Bearer <REVALIDATE_SECRET>`.
+ */
+export function POST(request: NextRequest) {
+  if (!isAuthorized(request)) {
+    return NextResponse.json({ revalidated: false }, { status: 401 });
+  }
+
   revalidateTag("site-content", "max");
 
-  await fetch("https://webhooks.datocms.com/lIkDB28WrL/deploy-results", {
-    method: "POST",
-    body: JSON.stringify({ status: "success" }),
-  });
+  // Runs after the response, when the tag above has been marked as stale.
+  after(() => warmPages(request.nextUrl.origin));
 
   return NextResponse.json({ revalidated: true });
-}
-
-export function POST() {
-  return revalidate();
-}
-
-export function GET() {
-  return revalidate();
 }
