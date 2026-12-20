@@ -11,6 +11,7 @@ export const nl = {
     concertPast: "Concert voorbij",
     buyTickets: "Koop nu kaarten",
     ticketsSoon: "Link voor de kaartverkoop volgt spoedig",
+    dateToFollow: "Datum volgt",
     viewConcert: "Bekijk concert",
   },
   ConcertPage: {

@@ -1,11 +1,11 @@
 /* eslint-disable */
+import type { TypedDocumentNode as DocumentNode } from "@graphql-typed-document-node/core";
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> =
   | T
   | { [P in keyof T]?: P extends " $fragmentName" | "__typename" ? T[P] : never };
-import type { TypedDocumentNode as DocumentNode } from "@graphql-typed-document-node/core";
 /** Specifies how to filter Boolean fields */
 export type BooleanFilter = {
   /** Search for records with an exact match */
@@ -377,6 +377,7 @@ export type ConcertDetailFragment = {
   id: string;
   locations: Array<{
     id: string;
+    _createdAt: string;
     dateTime: string | null;
     ticketLink: string | null;
     location: {
@@ -1193,6 +1194,7 @@ export type LocationFragment = {
 
 export type LocationItemFragment = {
   id: string;
+  _createdAt: string;
   dateTime: string | null;
   ticketLink: string | null;
   location: {
@@ -2755,6 +2757,7 @@ export type GetConcertQuery = {
     id: string;
     locations: Array<{
       id: string;
+      _createdAt: string;
       dateTime: string | null;
       ticketLink: string | null;
       location: {
@@ -3160,6 +3163,7 @@ export type GetConcertPageQuery = {
     id: string;
     locations: Array<{
       id: string;
+      _createdAt: string;
       dateTime: string | null;
       ticketLink: string | null;
       location: {
@@ -3608,6 +3612,7 @@ export type GetConcertsQuery = {
     id: string;
     locations: Array<{
       id: string;
+      _createdAt: string;
       dateTime: string | null;
       ticketLink: string | null;
       location: {
@@ -4020,6 +4025,7 @@ export type GetFutureConcertsQuery = {
     id: string;
     locations: Array<{
       id: string;
+      _createdAt: string;
       dateTime: string | null;
       ticketLink: string | null;
       location: {
@@ -5125,6 +5131,7 @@ export const LocationItemFragmentDoc = {
         kind: "SelectionSet",
         selections: [
           { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "_createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "dateTime" } },
           {
             kind: "Field",
@@ -7942,6 +7949,7 @@ export const ConcertDetailFragmentDoc = {
         kind: "SelectionSet",
         selections: [
           { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "_createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "dateTime" } },
           {
             kind: "Field",
@@ -10104,7 +10112,7 @@ export const SiteMetadataFragmentDoc = {
   ],
 } as unknown as DocumentNode<SiteMetadataFragment, unknown>;
 export const GetConcertDocument = {
-  __meta__: { hash: "sha256:b578aa28d763943a553898ee1b363b4f327c014e5fb17933d36460228dbce84a" },
+  __meta__: { hash: "sha256:6359dbad1933b59ee486433511e04feffae43aa550b117801ad2abb1c783c0a0" },
   kind: "Document",
   definitions: [
     {
@@ -10221,6 +10229,7 @@ export const GetConcertDocument = {
         kind: "SelectionSet",
         selections: [
           { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "_createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "dateTime" } },
           {
             kind: "Field",
@@ -10901,7 +10910,7 @@ export const GetConcertDocument = {
   ],
 } as unknown as DocumentNode<GetConcertQuery, GetConcertQueryVariables>;
 export const GetConcertPageDocument = {
-  __meta__: { hash: "sha256:69f8a5273ddd39803ef0a421bb556e987d5b577f408b42d1fd49149b135c5372" },
+  __meta__: { hash: "sha256:a6d160a9eca92d315abd5350bc019d0ecaef328f2680a47a81a9bb63aaf54629" },
   kind: "Document",
   definitions: [
     {
@@ -11018,6 +11027,7 @@ export const GetConcertPageDocument = {
         kind: "SelectionSet",
         selections: [
           { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "_createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "dateTime" } },
           {
             kind: "Field",
@@ -11927,7 +11937,7 @@ export const GetConcertsUrlsDocument = {
   ],
 } as unknown as DocumentNode<GetConcertsUrlsQuery, GetConcertsUrlsQueryVariables>;
 export const GetConcertsDocument = {
-  __meta__: { hash: "sha256:26fc56d985de4ce18f9e461f5308dbc22ede34312a1cf02392aa4e20fb20b712" },
+  __meta__: { hash: "sha256:736e0e2949339b73c4dce28e691b5f5d09be4632906e0fd20cc7c1532e799a9e" },
   kind: "Document",
   definitions: [
     {
@@ -12052,6 +12062,7 @@ export const GetConcertsDocument = {
         kind: "SelectionSet",
         selections: [
           { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "_createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "dateTime" } },
           {
             kind: "Field",
@@ -12756,7 +12767,7 @@ export const GetConcertsMetaDocument = {
   ],
 } as unknown as DocumentNode<GetConcertsMetaQuery, GetConcertsMetaQueryVariables>;
 export const GetFutureConcertsDocument = {
-  __meta__: { hash: "sha256:8bed87c768124c2d8397c2cfff6a88b876c87c6142e13de1fb0e212459128d76" },
+  __meta__: { hash: "sha256:f66645292f748c6b4afe024b05aeab3228637cb59c461b77669fd97a326780c2" },
   kind: "Document",
   definitions: [
     {
@@ -12891,6 +12902,7 @@ export const GetFutureConcertsDocument = {
         kind: "SelectionSet",
         selections: [
           { kind: "Field", name: { kind: "Name", value: "id" } },
+          { kind: "Field", name: { kind: "Name", value: "_createdAt" } },
           { kind: "Field", name: { kind: "Name", value: "dateTime" } },
           {
             kind: "Field",

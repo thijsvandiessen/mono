@@ -77,6 +77,9 @@ export const VideoBlock = ({ record, autoplay, aspectRatio }: Props) => {
         )}
 
         {hasPlayed && (
+          // The YouTube and Vimeo players need both allow-scripts and
+          // allow-same-origin, which defeats a sandbox.
+          // oxlint-disable-next-line react/iframe-missing-sandbox
           <iframe
             className={styles.iframe}
             title={video.title ?? undefined}

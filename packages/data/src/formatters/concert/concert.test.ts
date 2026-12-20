@@ -2,6 +2,14 @@ import { describe, expect, it } from "vitest";
 
 import { concertFormatter } from "./concert.js";
 
+const locationItem = (id: string, createdAt: string) => ({
+  id,
+  _createdAt: createdAt,
+  dateTime: "2027-01-25T20:00:00+01:00",
+  ticketLink: "https://tickets.example.com",
+  location: null,
+});
+
 describe("concertFormatter", () => {
   it("should return a location object", () => {
     expect(
@@ -17,6 +25,7 @@ describe("concertFormatter", () => {
         locations: [
           {
             id: "ignore-this-id",
+            _createdAt: "some date time string",
             dateTime: null,
             ticketLink: null,
             location: {
@@ -64,6 +73,7 @@ describe("concertFormatter", () => {
         locations: [
           {
             id: "ignore-this-id",
+            _createdAt: "some date time string",
             dateTime: null,
             ticketLink: null,
             location: {
@@ -75,6 +85,7 @@ describe("concertFormatter", () => {
           },
           {
             id: "ignore-this-id",
+            _createdAt: "some date time string",
             dateTime: null,
             ticketLink: null,
             location: {
@@ -122,6 +133,7 @@ describe("concertFormatter", () => {
         locations: [
           {
             id: "first-location-item-id",
+            _createdAt: "some date time string",
             dateTime: "2024-04-07T15:00:00+02:00",
             ticketLink: null,
             location: {
@@ -133,6 +145,7 @@ describe("concertFormatter", () => {
           },
           {
             id: "second-location-item-id",
+            _createdAt: "some date time string",
             dateTime: "2024-04-14T15:00:00+02:00",
             ticketLink: null,
             location: {
@@ -165,6 +178,30 @@ describe("concertFormatter", () => {
         ticketLink: null,
         title: "Location Title",
       },
+    ]);
+  });
+
+  it("lists a date from the later of the concert's publication and the date's creation", () => {
+    const locations = concertFormatter({
+      __typename: "ConcertRecord",
+      poster: null,
+      _createdAt: "2026-09-01T09:00:00Z",
+      _updatedAt: "2026-11-02T10:00:00Z",
+      _firstPublishedAt: "2026-10-01T12:00:00+02:00",
+      _publishedAt: "2026-11-02T10:00:00Z",
+      id: "some-id",
+      title: "required title",
+      locations: [
+        locationItem("added-before-publishing", "2026-09-01T09:00:00Z"),
+        locationItem("added-later", "2026-11-02T10:00:00Z"),
+      ],
+      content: [],
+      slug: "some-slug",
+    })?.locations;
+
+    expect(locations?.map((location) => location.listedAt)).toEqual([
+      "2026-10-01T12:00:00+02:00",
+      "2026-11-02T10:00:00Z",
     ]);
   });
 });

@@ -75,16 +75,17 @@ export const parseColor = (value: string): Rgb => {
   throw new Error(`Cannot check the contrast of "${value}": use #hex, rgb() or hsl()`);
 };
 
+const linear = (c: number) => {
+  const v = c / 255;
+  return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+};
+
 const luminance = ([r, g, b]: Rgb) => {
-  const linear = (c: number) => {
-    const v = c / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
   return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
 };
 
 export const contrastRatio = (a: Rgb, b: Rgb) => {
-  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  const [light, dark] = [luminance(a), luminance(b)].toSorted((x, y) => y - x);
   return (light! + 0.05) / (dark! + 0.05);
 };
 

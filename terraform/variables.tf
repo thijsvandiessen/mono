@@ -55,6 +55,18 @@ variable "DATOCMS_READONLY_TOKEN" {
   default   = "value"
 }
 
+# Shared with the DatoCMS webhook, which sends it as "Authorization: Bearer <secret>".
+# Generate one with: openssl rand -hex 32
+variable "REVALIDATE_SECRET" {
+  sensitive = true
+  type      = string
+
+  validation {
+    condition     = length(var.REVALIDATE_SECRET) >= 32
+    error_message = "REVALIDATE_SECRET must be at least 32 characters long."
+  }
+}
+
 variable "TFC_CONFIGURATION_VERSION_GIT_COMMIT_SHA" {
   type    = string
   default = ""

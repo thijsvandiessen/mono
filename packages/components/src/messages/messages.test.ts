@@ -8,10 +8,10 @@ const keysOf = (value: object, prefix = ""): string[] =>
   );
 
 describe("messages", () => {
-  const reference = keysOf(messages.nl).sort();
+  const reference = keysOf(messages.nl).toSorted();
 
   it.each(locales)("%s has the same keys as nl", (locale) => {
-    expect(keysOf(messages[locale]).sort()).toEqual(reference);
+    expect(keysOf(messages[locale]).toSorted()).toEqual(reference);
   });
 
   it.each(locales)("%s has no empty texts", (locale) => {

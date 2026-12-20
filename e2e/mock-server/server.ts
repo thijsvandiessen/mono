@@ -11,7 +11,7 @@ import { type IncomingMessage, type ServerResponse, createServer } from "node:ht
 
 import { buildSchema, graphql } from "graphql";
 
-import { concerts, general, locations, pages, site } from "./fixtures.ts";
+import { concerts, general, locations, pages, site, upcomingConcert } from "./fixtures.ts";
 
 const port = Number(process.env.MOCK_GRAPHQL_PORT ?? 4010);
 
@@ -40,17 +40,18 @@ const matches = (item: Item, filter: Filter) =>
 const findOne = (items: Item[], { filter }: { filter?: Filter }) =>
   items.find((item) => matches(item, filter)) ?? null;
 
+const sortKey = (value: unknown) =>
+  typeof value === "string" || typeof value === "number" ? String(value) : "";
+
 const order = (items: Item[], orderBy: ListArgs["orderBy"]) => {
   const [first] = [orderBy ?? []].flat();
   const match = first?.match(/^(.+)_(ASC|DESC)$/);
   if (!match) return items;
   const [, field = "", direction] = match;
-  const sortKey = (value: unknown) =>
-    typeof value === "string" || typeof value === "number" ? String(value) : "";
-  const sorted = [...items].sort((a, b) =>
+  const sorted = items.toSorted((a, b) =>
     sortKey(a[field]).localeCompare(sortKey(b[field]), undefined, { numeric: true }),
   );
-  return direction === "DESC" ? sorted.reverse() : sorted;
+  return direction === "DESC" ? sorted.toReversed() : sorted;
 };
 
 const findAll = (items: Item[], { first = 20, skip = 0, orderBy, filter }: ListArgs) =>
@@ -103,6 +104,14 @@ const server = createServer(async (request, response) => {
   }
 
   try {
+    // Lets a test publish a concert, as an editor does in the CMS.
+    if (request.method === "POST" && request.url === "/publish-concert") {
+      const { title, slug } = JSON.parse(await readBody(request));
+      concerts.push(upcomingConcert(title, slug));
+      send(response, 200, { published: slug });
+      return;
+    }
+
     let query: string | undefined;
     let variables: Record<string, unknown> | undefined;
     let operationName: string | undefined;
