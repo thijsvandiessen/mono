@@ -9,6 +9,7 @@ export const en: Messages = {
     concertPast: "Concert has ended",
     buyTickets: "Buy tickets",
     ticketsSoon: "Ticket link coming soon",
+    dateToFollow: "Date to be announced",
     viewConcert: "View concert",
   },
   ConcertPage: {

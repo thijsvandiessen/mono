@@ -9,6 +9,8 @@ export interface FormatDateOptions {
   locale?: string;
   /** IANA time zone the date is shown in. */
   timeZone?: string;
+  /** Adds the year, for dates that are not in the coming season. */
+  showYear?: boolean;
 }
 
 export const defaultLocale = "nl-NL";
@@ -16,7 +18,7 @@ export const defaultTimeZone = "Europe/Amsterdam";
 
 export const formatDate = (
   date: string,
-  { locale = defaultLocale, timeZone = defaultTimeZone }: FormatDateOptions = {},
+  { locale = defaultLocale, timeZone = defaultTimeZone, showYear = false }: FormatDateOptions = {},
 ) => {
   const dateObj = new Date(date);
   const defaultOptions = { timeZone };
@@ -25,6 +27,7 @@ export const formatDate = (
     weekday: "long",
     day: "numeric",
     month: "long",
+    ...(showYear && { year: "numeric" }),
   }).format(dateObj);
   const timeString = new Intl.DateTimeFormat(locale, {
     ...defaultOptions,

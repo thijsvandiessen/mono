@@ -9,6 +9,14 @@ test.describe("concerts", () => {
     await expect(page.getByRole("link", { name: "Winterconcert" })).toHaveCount(0);
   });
 
+  test("lists a concert whose date is still to follow after the dated ones", async ({ page }) => {
+    await page.goto("/concerten");
+
+    const titles = page.getByRole("heading", { level: 2 }).getByRole("link");
+    await expect(titles).toHaveText(["Voorjaarsconcert", "Najaarsconcert"]);
+    await expect(page.getByText("Datum volgt")).toBeVisible();
+  });
+
   test("lists past concerts in the archive", async ({ page }) => {
     await page.goto("/concerten");
 
@@ -18,7 +26,15 @@ test.describe("concerts", () => {
     await expect(page).toHaveTitle("Concertarchief | Lundi Bleu - Strijkorkest");
     await expect(page.getByRole("link", { name: "Winterconcert" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Voorjaarsconcert" })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: "Najaarsconcert" })).toHaveCount(0);
     await expect(page.getByText("Concert voorbij")).toBeVisible();
+  });
+
+  test("keeps a concert whose date never came in the archive", async ({ page }) => {
+    await page.goto("/concert-archief");
+
+    await expect(page.getByRole("link", { name: "Paasconcert" })).toBeVisible();
+    await expect(page.getByText("Datum volgt")).toHaveCount(0);
   });
 
   test("opens a concert detail page", async ({ page }) => {
@@ -30,6 +46,21 @@ test.describe("concerts", () => {
     await expect(page).toHaveTitle("Voorjaarsconcert | Lundi Bleu - Strijkorkest");
     await expect(page.getByRole("heading", { level: 1, name: "Voorjaarsconcert" })).toBeVisible();
     await expect(page.getByText("Werken van Mozart en Grieg.")).toBeVisible();
+  });
+
+  test("shows that the date is still to follow on a planned concert", async ({ page }) => {
+    await page.goto("/concerten/najaarsconcert");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Najaarsconcert" })).toBeVisible();
+    await expect(page.getByText("Datum volgt")).toBeVisible();
+  });
+
+  test("leaves the missing date out on a cancelled concert", async ({ page }) => {
+    await page.goto("/concerten/paasconcert");
+
+    await expect(page.getByRole("heading", { level: 1, name: "Paasconcert" })).toBeVisible();
+    await expect(page.getByText("Werken van Bach.")).toBeVisible();
+    await expect(page.getByText("Datum volgt")).toHaveCount(0);
   });
 
   test("shows the not found page for an unknown concert", async ({ page }) => {

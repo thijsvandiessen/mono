@@ -5,7 +5,8 @@ import { LocationDetailView } from "./locationDetailView.jsx";
 
 export interface Props {
   id: string;
-  startTime: string;
+  /** Leave out while the date of the concert is not known yet. */
+  startTime?: string | null;
 }
 
 export const LocationDetail = async ({ id, startTime }: Props) => {
@@ -16,7 +17,7 @@ export const LocationDetail = async ({ id, startTime }: Props) => {
 
   return (
     <LocationDetailView
-      data={{ ...data, startTime }}
+      data={{ ...data, startTime: startTime ?? null }}
       googleMapsApiKey={googleMapsApiKey}
       mapId={mapId}
     />
