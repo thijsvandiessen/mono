@@ -151,10 +151,16 @@ export const locations = [
 
 const nextYear = new Date().getFullYear() + 1;
 
-const locationItem = (id: string, dateTime: string | null, ticketLink: string | null = null) => ({
+const locationItem = (
+  id: string,
+  dateTime: string | null,
+  ticketLink: string | null = null,
+  createdAt: string = timestamps._createdAt,
+) => ({
   __typename: "LocationItemRecord",
   id,
   ...timestamps,
+  _createdAt: createdAt,
   dateTime,
   ticketLink,
   location: locations[0],
@@ -181,7 +187,7 @@ export const concerts = [
     locations: [locationItem("location-item-winter", "2020-12-12T20:00:00+01:00")],
     content: [textBlock("concert-winter-text", paragraph("Werken van Tsjaikovski."))],
   }),
-  // The date of this concert is not known yet, so its location item has none.
+  // The date of this concert is not known yet: its location item, added today, has none.
   record("ConcertRecord", "concert-najaar", {
     title: "Najaarsconcert",
     slug: "najaarsconcert",
@@ -189,8 +195,19 @@ export const concerts = [
     poster: null,
     seo: seo("Najaarsconcert", "Het najaarsconcert van Lundi Bleu"),
     _seoMetaTags: [],
-    locations: [locationItem("location-item-najaar", null)],
+    locations: [locationItem("location-item-najaar", null, null, new Date().toISOString())],
     content: [textBlock("concert-najaar-text", paragraph("Werken van Dvořák."))],
+  }),
+  // Cancelled during the pandemic: its location item never got a date.
+  record("ConcertRecord", "concert-corona", {
+    title: "Paasconcert",
+    slug: "paasconcert",
+    position: 4,
+    poster: null,
+    seo: seo("Paasconcert", "Het paasconcert van Lundi Bleu"),
+    _seoMetaTags: [],
+    locations: [locationItem("location-item-corona", null)],
+    content: [textBlock("concert-corona-text", paragraph("Werken van Bach."))],
   }),
 ];
 

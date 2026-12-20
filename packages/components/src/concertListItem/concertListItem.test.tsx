@@ -29,7 +29,8 @@ vi.mock("../location/index.js", async () => {
   };
 });
 
-vi.mock("@mono/data", () => ({
+vi.mock("@mono/data", async (importOriginal) => ({
+  isDateToFollow: (await importOriginal<typeof import("@mono/data")>()).isDateToFollow,
   getConcert: vi.fn(),
 }));
 
@@ -49,13 +50,17 @@ describe("Concert component", () => {
     expect(screen.getByText("name")).toBeInTheDocument();
   });
 
-  it("shows that the date is still to follow for a location item without a date", () => {
+  it("shows that the date is still to follow for a recent location item without a date", () => {
     const location = mockConcert.locations[0];
     if (!location) throw new Error("The mock concert needs a location");
+    const listedAt = new Date().toISOString();
 
     const { container } = renderWithIntl(
       <ConcertListItem
-        data={{ ...mockConcert, locations: [{ ...location, startTime: null, ticketLink: null }] }}
+        data={{
+          ...mockConcert,
+          locations: [{ ...location, startTime: null, ticketLink: null, listedAt }],
+        }}
       />,
     );
     const item = within(container);
@@ -64,5 +69,23 @@ describe("Concert component", () => {
     expect(item.getByText("Datum volgt")).toBeInTheDocument();
     expect(item.getByText("Link voor de kaartverkoop volgt spoedig")).toBeInTheDocument();
     expect(item.queryByText("Concert voorbij")).not.toBeInTheDocument();
+  });
+
+  it("hides a location item whose date never came, such as for a cancelled concert", () => {
+    const location = mockConcert.locations[0];
+    if (!location) throw new Error("The mock concert needs a location");
+
+    const { container } = renderWithIntl(
+      <ConcertListItem
+        data={{
+          ...mockConcert,
+          locations: [{ ...location, startTime: null, listedAt: "2020-02-01T10:00:00Z" }],
+        }}
+      />,
+    );
+    const item = within(container);
+
+    expect(item.queryByText("test")).not.toBeInTheDocument();
+    expect(item.queryByText("Datum volgt")).not.toBeInTheDocument();
   });
 });

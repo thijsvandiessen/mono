@@ -8,7 +8,8 @@ import type { Props as ConcertListItemProps } from "../concertListItem/index.js"
 import { FutureConcerts, type Props } from "./futureConcerts.js";
 import { mockConcert } from "./mocks/mockConcerts.js";
 
-vi.mock("@mono/data", () => ({
+vi.mock("@mono/data", async (importOriginal) => ({
+  isDateToFollow: (await importOriginal<typeof import("@mono/data")>()).isDateToFollow,
   getFutureConcerts: vi.fn(),
 }));
 

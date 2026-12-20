@@ -1,4 +1,5 @@
 export { client } from "./gqlClient.js";
+export { dateToFollowMaxAgeInDays, isDateToFollow } from "./concertDates.js";
 export {
   getConcert,
   getConcertPage,

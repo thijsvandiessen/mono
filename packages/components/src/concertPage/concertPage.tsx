@@ -1,4 +1,4 @@
-import { getConcertPage, getSiteMetadata } from "@mono/data";
+import { getConcertPage, getSiteMetadata, isDateToFollow } from "@mono/data";
 import { Image, notFound } from "@mono/next-js";
 import classNames from "classnames";
 import { getTranslations } from "next-intl/server";
@@ -70,6 +70,7 @@ export const ConcertPage = async ({ slug }: Props) => {
         {/* The agenda above lists every date, so show each venue only once here. */}
         {data.locations.map((location, index) => {
           if (!location?.id) return null;
+          if (!location.startTime && !isDateToFollow(location)) return null;
           if (data.locations.findIndex((item) => item.id === location.id) !== index) return null;
           return (
             <LocationDetail key={location.id} id={location.id} startTime={location.startTime} />

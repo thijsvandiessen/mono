@@ -30,6 +30,13 @@ test.describe("concerts", () => {
     await expect(page.getByText("Concert voorbij")).toBeVisible();
   });
 
+  test("keeps a concert whose date never came in the archive", async ({ page }) => {
+    await page.goto("/concert-archief");
+
+    await expect(page.getByRole("link", { name: "Paasconcert" })).toBeVisible();
+    await expect(page.getByText("Datum volgt")).toHaveCount(0);
+  });
+
   test("opens a concert detail page", async ({ page }) => {
     await page.goto("/concerten");
 

@@ -1,4 +1,4 @@
-import type { Concert } from "@mono/data";
+import { type Concert, isDateToFollow } from "@mono/data";
 import { Image, Link } from "@mono/next-js";
 import { dateIsInThePast, formatDate } from "@mono/utils";
 import classNames from "classnames";
@@ -56,9 +56,11 @@ export const ConcertListItem = ({
           <ul className={styles.locations}>
             {data.locations.map((item) => {
               if (item.id === "") return null;
+              /* A date that never came, such as for a cancelled concert, is not shown. */
+              if (!item.startTime && !isDateToFollow(item)) return null;
 
               const concertPast = item.startTime && dateIsInThePast(item.startTime);
-              /* A location item without a date is planned, but its date is not known yet. */
+              /* The concert is planned, but this date is not known yet. */
               const startTime = item.startTime
                 ? formatDate(item.startTime, { locale, timeZone })
                 : t("dateToFollow");
