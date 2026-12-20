@@ -15,6 +15,9 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.REPO_SCOPED_TOKEN }}
       TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       TURBO_TEAM: ${{ secrets.VERCEL_TEAM }}
+      # withSiteConfig refuses to build an app without a DatoCMS token. The CI
+      # build only checks that the apps compile, so a placeholder will do.
+      NEXT_PUBLIC_DATOCMS_READONLY_TOKEN: ci-placeholder
     strategy:
       matrix:
         node-version: [24.x, 26.x]

@@ -1,3 +1,5 @@
+import { type Env, parseEnv } from "./envSchema.js";
+
 /*
  * The only place that reads process.env. Code elsewhere calls these getters, or
  * better, takes the value as an argument, so tests pass values in instead of
@@ -31,3 +33,23 @@ export const setDefaultContentLanguage = (languageTag: string): string => {
   process.env.NEXT_PUBLIC_CONTENT_LANGUAGE ??= languageTag;
   return process.env.NEXT_PUBLIC_CONTENT_LANGUAGE;
 };
+
+/** Every variable `envSchema` knows, as the environment has them now. */
+const readEnv = (): Record<keyof Env, string | undefined> => ({
+  NEXT_PUBLIC_DATOCMS_READONLY_TOKEN: env.datocmsReadonlyToken(),
+  NEXT_PUBLIC_DATOCMS_GRAPHQL_URL: env.datocmsGraphqlUrl(),
+  NEXT_PUBLIC_CONTENT_LANGUAGE: env.contentLanguage(),
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: env.googleMapsApiKey(),
+  NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: env.googleMapsMapId(),
+  ALGOLIA_APPLICATION_ID: env.algoliaApplicationId(),
+  ALGOLIA_API_KEY: env.algoliaApiKey(),
+  ALGOLIA_INDEX_NAME: env.algoliaIndexName(),
+  REVALIDATE_SECRET: env.revalidateSecret(),
+});
+
+/**
+ * Checks the environment against `envSchema` and throws with every problem
+ * listed. withSiteConfig calls it, so `next dev`, `next build` and `next start`
+ * refuse to run a wrongly configured app.
+ */
+export const validateEnv = (): Env => parseEnv(readEnv());
