@@ -1,5 +1,28 @@
 # Changelog
 
+## [2.6.0](https://github.com/thijsvandiessen/mono/compare/v2.5.0...v2.6.0) (2026-12-20)
+
+
+### Features
+
+* list concerts whose date is still to follow as upcoming ([#1311](https://github.com/thijsvandiessen/mono/issues/1311)) ([cd828d9](https://github.com/thijsvandiessen/mono/commit/cd828d932089619725a1ab29052cc0f711319fa6))
+* **seo:** add endDate and offer validFrom to concert structured data ([#1299](https://github.com/thijsvandiessen/mono/issues/1299)) ([aefb38e](https://github.com/thijsvandiessen/mono/commit/aefb38e7d6c85825bb074989c89b4804b2c26741))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @playwright/test from 1.65.1 to 1.65.2 in the test group across 1 directory ([#1290](https://github.com/thijsvandiessen/mono/issues/1290)) ([d3c60c0](https://github.com/thijsvandiessen/mono/commit/d3c60c0a6d9be80749de5c298f49d75cacd69a06))
+* **deps-dev:** bump cpx2 from 9.1.0 to 9.1.1 ([#1301](https://github.com/thijsvandiessen/mono/issues/1301)) ([060c59a](https://github.com/thijsvandiessen/mono/commit/060c59a8bab3f75c3b33a88770119c98222e6d66))
+* **deps-dev:** bump the oxc group with 2 updates ([#1287](https://github.com/thijsvandiessen/mono/issues/1287)) ([11219e7](https://github.com/thijsvandiessen/mono/commit/11219e7383a10905f418842e0798ff2c3241fa94))
+* **deps-dev:** bump turbo from 2.11.13 to 2.11.14 ([#1306](https://github.com/thijsvandiessen/mono/issues/1306)) ([742e7e9](https://github.com/thijsvandiessen/mono/commit/742e7e9383744b74e3a985459b4396c740ff84c8))
+* **deps-dev:** bump vite from 8.4.0 to 8.4.1 ([#1295](https://github.com/thijsvandiessen/mono/issues/1295)) ([bbbfbfb](https://github.com/thijsvandiessen/mono/commit/bbbfbfb6963c39d750f6f507c22ac4ff0d361b76))
+* **deps:** bump algoliasearch from 5.65.0 to 5.65.1 in the search group ([#1289](https://github.com/thijsvandiessen/mono/issues/1289)) ([2d44e44](https://github.com/thijsvandiessen/mono/commit/2d44e44ef3768008aab823c9f066d6c5e1b0ce0d))
+* **deps:** bump next from 16.4.6 to 16.5.0 in the next group ([#1294](https://github.com/thijsvandiessen/mono/issues/1294)) ([7ea2909](https://github.com/thijsvandiessen/mono/commit/7ea2909fd65c0981088760da952cc80bae74f579))
+* **deps:** bump next from 16.5.0 to 16.5.1 in the next group ([#1304](https://github.com/thijsvandiessen/mono/issues/1304)) ([5a56963](https://github.com/thijsvandiessen/mono/commit/5a5696367818524af016a1df9e2d34aeaec28c4a))
+* **deps:** bump next-intl from 4.16.2 to 4.16.3 ([#1303](https://github.com/thijsvandiessen/mono/issues/1303)) ([1f77c34](https://github.com/thijsvandiessen/mono/commit/1f77c34a0eaae70ea5e08b5a5593c77f76464f34))
+* **deps:** bump the urql group with 3 updates ([#1300](https://github.com/thijsvandiessen/mono/issues/1300)) ([86ecb32](https://github.com/thijsvandiessen/mono/commit/86ecb32dfd41b8c918d6b812a9fa968aa4eec8aa))
+* refresh concert pages again and secure the revalidate webhook ([#1312](https://github.com/thijsvandiessen/mono/issues/1312)) ([7d51b75](https://github.com/thijsvandiessen/mono/commit/7d51b75dcdf969b318e3e3c4cbf78cd184b62ff3))
+
 ## [2.5.0](https://github.com/thijsvandiessen/mono/compare/v2.4.0...v2.5.0) (2026-12-01)
 
 
