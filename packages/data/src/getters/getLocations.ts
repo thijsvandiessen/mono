@@ -1,3 +1,4 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import { locationsFormatter } from "../formatters/index.js";
@@ -9,10 +10,10 @@ import {
 import { client } from "../gqlClient.js";
 import type { Location } from "../types/location.js";
 
-export const getLocations = async ({
-  first,
-  skip,
-}: GetLocationsQueryVariables): Promise<
+export const getLocations = async (
+  { first, skip }: GetLocationsQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<
   | {
       data: Location[] | null;
       error?: CombinedError;
@@ -36,7 +37,7 @@ export const getLocations = async ({
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: null, error };
   }
 };

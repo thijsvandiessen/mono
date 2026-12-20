@@ -1,3 +1,5 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
+
 import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
 import {
   GetPageSeoDocument,
@@ -12,8 +14,11 @@ interface Props extends GetPageSeoQueryVariables {
   fallback?: MetadataFallback;
 }
 
-export const getPageSeo = async ({ slug, fallback }: Props) => {
-  const { metadata } = await getSiteMetadata();
+export const getPageSeo = async (
+  { slug, fallback }: Props,
+  { logger = defaultLogger }: LoggerOptions = {},
+) => {
+  const { metadata } = await getSiteMetadata({ logger });
 
   try {
     const { data, error } = await client.query<GetPageSeoQuery, GetPageSeoQueryVariables>(
@@ -26,7 +31,7 @@ export const getPageSeo = async ({ slug, fallback }: Props) => {
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: metadataFormatter(undefined, metadata, slug, fallback), error };
   }
 };

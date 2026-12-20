@@ -1,3 +1,5 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
+
 import {
   GetPagesMetaDocument,
   type GetPagesMetaQuery,
@@ -5,7 +7,7 @@ import {
 } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 
-export const getPagesMeta = async (): Promise<{
+export const getPagesMeta = async ({ logger = defaultLogger }: LoggerOptions = {}): Promise<{
   data: GetPagesMetaQuery["_allPagesMeta"] | null | undefined;
   error?: unknown;
 }> => {
@@ -20,7 +22,7 @@ export const getPagesMeta = async (): Promise<{
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: null, error };
   }
 };

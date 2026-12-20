@@ -1,14 +1,22 @@
 "use client";
 
+import { type Logger, logger as defaultLogger } from "@mono/utils";
 import { useTranslations } from "next-intl";
 import { useEffect } from "react";
 
-export const ErrorMessage = ({ error, reset }: { error: Error; reset: () => void }) => {
+type Props = {
+  error: Error;
+  reset: () => void;
+  /** Where to report the error. Defaults to the console. */
+  logger?: Logger;
+};
+
+export const ErrorMessage = ({ error, reset, logger = defaultLogger }: Props) => {
   const t = useTranslations("ErrorMessage");
   useEffect(() => {
     // Log the error to an error reporting service
-    console.error(error);
-  }, [error]);
+    logger.error(error);
+  }, [error, logger]);
 
   return (
     <div>

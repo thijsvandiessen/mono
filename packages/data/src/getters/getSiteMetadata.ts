@@ -1,3 +1,5 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
+
 import { formatSiteMetadata } from "../formatters/index.js";
 import {
   GetSiteMetadataDocument,
@@ -6,7 +8,7 @@ import {
 } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 
-export const getSiteMetadata = async (): Promise<{
+export const getSiteMetadata = async ({ logger = defaultLogger }: LoggerOptions = {}): Promise<{
   metadata: ReturnType<typeof formatSiteMetadata>;
   error?: unknown;
 }> => {
@@ -21,7 +23,7 @@ export const getSiteMetadata = async (): Promise<{
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { metadata: formatSiteMetadata(), error };
   }
 };

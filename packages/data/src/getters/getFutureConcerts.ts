@@ -1,4 +1,4 @@
-import { now as clockNow } from "@mono/utils";
+import { now as clockNow, type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import { concertsFormatter } from "../formatters/index.js";
@@ -23,12 +23,10 @@ interface Props extends GetFutureConcertsQueryVariables {
   first: number;
 }
 
-export const getFutureConcerts = async ({
-  skip,
-  first,
-  order = ConcertModelOrderBy.PositionDesc,
-  filter,
-}: Props): Promise<
+export const getFutureConcerts = async (
+  { skip, first, order = ConcertModelOrderBy.PositionDesc, filter }: Props,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<
   | {
       data: Concert[];
       error?: CombinedError;
@@ -49,7 +47,7 @@ export const getFutureConcerts = async ({
       filter,
     });
 
-    const allConcerts = data?.allConcerts ? concertsFormatter(data?.allConcerts) : [];
+    const allConcerts = data?.allConcerts ? concertsFormatter(data?.allConcerts, { logger }) : [];
 
     const currentTime = clockNow();
     const concerts = allConcerts.filter((concert) => isFutureConcert(concert, currentTime));
@@ -59,7 +57,7 @@ export const getFutureConcerts = async ({
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: [], error };
   }
 };

@@ -3,6 +3,7 @@
 import type { VideoFragment } from "@mono/data";
 import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils";
 import { Image } from "@mono/next-js";
+import { type Logger, logger as defaultLogger } from "@mono/utils";
 import { useCallback, useState } from "react";
 
 import { VideoPlaceholder } from "../videoPlaceholder/index.js";
@@ -13,9 +14,11 @@ type Props = {
   record: VideoFragment;
   autoplay?: boolean;
   aspectRatio?: string;
+  /** Where to report an unsupported video provider. Defaults to the console. */
+  logger?: Logger;
 };
 
-export const VideoBlock = ({ record, autoplay, aspectRatio }: Props) => {
+export const VideoBlock = ({ record, autoplay, aspectRatio, logger = defaultLogger }: Props) => {
   const [hasPlayed, setHasPlayed] = useState(autoplay);
   const binaryAutoplay = autoplay ? 1 : 0;
   const { media: video, thumbnail } = record;
@@ -47,7 +50,7 @@ export const VideoBlock = ({ record, autoplay, aspectRatio }: Props) => {
           autoplay ? 0 : 1
         }&playlist=${video.providerUid}`;
       default:
-        console.error(`unsupported video provider: ${video.provider}`);
+        logger.error(`unsupported video provider: ${video.provider}`);
         return "";
     }
   };

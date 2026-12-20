@@ -1,3 +1,4 @@
+import type { Logger } from "@mono/utils";
 import { describe, expect, it, vi } from "vitest";
 
 import { GetPageSeoDocument } from "../generated/graphql.js";
@@ -62,9 +63,9 @@ describe("getPageSeo", () => {
   });
 
   it("should return an error", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => {});
+    const logger: Logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() };
     mockedQuery.mockRejectedValue(new Error("error"));
-    const { data, error } = await getPageSeo({ slug: "" });
+    const { data, error } = await getPageSeo({ slug: "" }, { logger });
     expect(data).toEqual({
       alternates: { canonical: undefined },
       description: "",
@@ -92,6 +93,6 @@ describe("getPageSeo", () => {
       },
     });
     expect(error).toBeInstanceOf(Error);
-    expect(console.log).toHaveBeenLastCalledWith("error");
+    expect(logger.error).toHaveBeenLastCalledWith("error");
   });
 });

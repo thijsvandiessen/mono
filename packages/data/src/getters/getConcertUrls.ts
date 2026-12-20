@@ -1,3 +1,4 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import { concertUrlFormatter } from "../formatters/index.js";
@@ -15,11 +16,10 @@ interface Props extends GetConcertsUrlsQueryVariables {
   first: number;
 }
 
-export const getConcertUrls = async ({
-  skip,
-  first,
-  order = ConcertModelOrderBy.PositionAsc,
-}: Props): Promise<
+export const getConcertUrls = async (
+  { skip, first, order = ConcertModelOrderBy.PositionAsc }: Props,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<
   | {
       data: PageLink[];
       error?: CombinedError;
@@ -44,7 +44,7 @@ export const getConcertUrls = async ({
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: null, error };
   }
 };

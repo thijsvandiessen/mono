@@ -1,3 +1,4 @@
+import { logger } from "@mono/utils";
 import { Client, fetchExchange, mapExchange } from "@urql/core";
 import { retryExchange } from "@urql/exchange-retry";
 import { cache } from "react";
@@ -21,7 +22,7 @@ const getClient = cache(
         retryExchange(retryExchangeOptions),
         mapExchange({
           onError(error) {
-            console.log(error);
+            logger.error(error);
           },
         }),
         fetchExchange,

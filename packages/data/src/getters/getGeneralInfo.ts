@@ -1,3 +1,4 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { DocumentInput } from "@urql/core";
 
 import { navigationFormatter } from "../formatters/index.js";
@@ -18,7 +19,7 @@ const emptyNavigation: NavigationData = {
 const getGeneralInfoDocument: DocumentInput<GetGeneralInfoQuery, GetGeneralInfoQueryVariables> =
   GetGeneralInfoDocument;
 
-export const getGeneralInfo = async (): Promise<{
+export const getGeneralInfo = async ({ logger = defaultLogger }: LoggerOptions = {}): Promise<{
   data: NavigationData;
 }> => {
   try {
@@ -35,7 +36,7 @@ export const getGeneralInfo = async (): Promise<{
       data: navigationFormatter(data.general),
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: emptyNavigation };
   }
 };

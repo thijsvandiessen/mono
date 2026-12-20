@@ -1,3 +1,4 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import {
@@ -7,9 +8,10 @@ import {
 } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 
-export const getPage = async ({
-  slug,
-}: GetPageQueryVariables): Promise<
+export const getPage = async (
+  { slug }: GetPageQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<
   | {
       data: GetPageQuery["page"];
       error?: CombinedError;
@@ -29,7 +31,7 @@ export const getPage = async ({
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: null, error };
   }
 };

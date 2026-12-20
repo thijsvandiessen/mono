@@ -1,3 +1,5 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
+
 import { concertsFormatter } from "../formatters/index.js";
 import {
   ConcertModelOrderBy,
@@ -8,11 +10,10 @@ import {
 import { client } from "../gqlClient.js";
 import type { Concert } from "../types/concert.js";
 
-export const getConcerts = async ({
-  skip,
-  first,
-  order = ConcertModelOrderBy.PositionAsc,
-}: GetConcertsQueryVariables): Promise<{
+export const getConcerts = async (
+  { skip, first, order = ConcertModelOrderBy.PositionAsc }: GetConcertsQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<{
   data: Concert[];
   /** True when the request failed, so callers can tell a failure from an empty page. */
   error: boolean;
@@ -28,11 +29,11 @@ export const getConcerts = async ({
     );
 
     return {
-      data: data?.allConcerts ? concertsFormatter(data.allConcerts) : [],
+      data: data?.allConcerts ? concertsFormatter(data.allConcerts, { logger }) : [],
       error: Boolean(error),
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: [], error: true };
   }
 };

@@ -1,4 +1,4 @@
-import { slugFormatter } from "@mono/utils";
+import { slugFormatter, type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
 import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
 import {
@@ -14,8 +14,11 @@ interface Props extends GetConcertSeoQueryVariables {
   fallback?: MetadataFallback;
 }
 
-export const getConcertPageSeo = async ({ slug, fallback }: Props) => {
-  const { metadata } = await getSiteMetadata();
+export const getConcertPageSeo = async (
+  { slug, fallback }: Props,
+  { logger = defaultLogger }: LoggerOptions = {},
+) => {
+  const { metadata } = await getSiteMetadata({ logger });
 
   try {
     const { data, error } = await client.query<GetConcertSeoQuery, GetConcertSeoQueryVariables>(
@@ -33,7 +36,7 @@ export const getConcertPageSeo = async ({ slug, fallback }: Props) => {
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: metadataFormatter(undefined, metadata, slug, fallback), error };
   }
 };

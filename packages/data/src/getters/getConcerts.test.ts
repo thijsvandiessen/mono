@@ -1,3 +1,4 @@
+import type { Logger } from "@mono/utils";
 import { describe, expect, it, vi } from "vitest";
 
 import { GetConcertDocument } from "../generated/graphql.js";
@@ -76,11 +77,11 @@ describe("getConcerts", () => {
   });
 
   it("should return an error", async () => {
-    vi.spyOn(console, "log").mockImplementation(() => {});
+    const logger: Logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() };
     mockedQuery.mockRejectedValue(new Error("error"));
-    const { data, error } = await getConcerts({ skip: 0, first: 1 });
+    const { data, error } = await getConcerts({ skip: 0, first: 1 }, { logger });
     expect(data).toEqual([]);
     expect(error).toBe(true);
-    expect(console.log).toHaveBeenLastCalledWith("error");
+    expect(logger.error).toHaveBeenLastCalledWith("error");
   });
 });

@@ -1,3 +1,4 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import { pageUrlFormatter } from "../formatters/index.js";
@@ -9,10 +10,10 @@ import {
 import { client } from "../gqlClient.js";
 import type { PageLink } from "../types/pageLink.js";
 
-export const getPages = async ({
-  skip,
-  first,
-}: GetPagesQueryVariables): Promise<
+export const getPages = async (
+  { skip, first }: GetPagesQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<
   | {
       data: PageLink[];
       error?: CombinedError;
@@ -36,7 +37,7 @@ export const getPages = async ({
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: [], error };
   }
 };

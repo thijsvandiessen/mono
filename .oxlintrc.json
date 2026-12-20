@@ -115,6 +115,7 @@
     "typescript/prefer-optional-chain": "error",
     "typescript/no-deprecated": "error",
     "jsx_a11y/anchor-ambiguous-text": "error",
+    "no-console": "error",
     "no-restricted-properties": [
       "error",
       {
@@ -146,6 +147,17 @@
       "rules": {
         "no-restricted-properties": "off",
         "vitest/no-restricted-vi-methods": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/utils/src/logger.ts",
+        "packages/data/src/download-schema.ts",
+        "e2e/**",
+        "apps/storybook/**"
+      ],
+      "rules": {
+        "no-console": "off"
       }
     },
     {

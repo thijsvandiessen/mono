@@ -1,3 +1,4 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import type { CombinedError } from "@urql/core";
 
 import { concertFormatter } from "../formatters/index.js";
@@ -9,9 +10,10 @@ import {
 import { client } from "../gqlClient.js";
 import type { Concert } from "../types/concert.js";
 
-export const getConcert = async ({
-  id,
-}: GetConcertQueryVariables): Promise<
+export const getConcert = async (
+  { id }: GetConcertQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<
   | {
       data?: Concert | null;
       error?: CombinedError;
@@ -34,7 +36,7 @@ export const getConcert = async ({
       error,
     };
   } catch (error) {
-    if (error instanceof Error) console.log(error.message);
+    if (error instanceof Error) logger.error(error.message);
     return { data: null, error };
   }
 };
