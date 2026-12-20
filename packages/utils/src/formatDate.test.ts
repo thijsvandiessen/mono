@@ -14,6 +14,13 @@ describe("formatDate", () => {
     expect(formatDate(date, { locale: "en-GB" })).toBe("Monday 6 January — 19:30");
   });
 
+  it("adds the year when asked to", () => {
+    expect(formatDate(date, { showYear: true })).toBe("Maandag 6 januari 2025 — 19:30");
+    expect(formatDate(date, { locale: "en-GB", showYear: true })).toBe(
+      "Monday, 6 January 2025 — 19:30",
+    );
+  });
+
   it("formats in the given time zone", () => {
     expect(formatDate(date, { locale: "en-GB", timeZone: "Europe/London" })).toBe(
       "Monday 6 January — 18:30",

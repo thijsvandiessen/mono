@@ -57,13 +57,13 @@ export const ConcertListItem = ({
             {data.locations.map((item) => {
               if (item.id === "") return null;
 
-              const concertPast = item.startTime && dateIsInThePast(item.startTime);
+              const concertPast = item.startTime ? dateIsInThePast(item.startTime) : false;
               /*
                * The concert is planned, but this date is not known yet. The concert
                * lists leave out location items whose date never came.
                */
               const startTime = item.startTime
-                ? formatDate(item.startTime, { locale, timeZone })
+                ? formatDate(item.startTime, { locale, timeZone, showYear: concertPast })
                 : t("dateToFollow");
               const itemTitle = item.title || startTime;
 

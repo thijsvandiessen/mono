@@ -49,6 +49,27 @@ describe("Concert component", () => {
     expect(screen.getByText("name")).toBeInTheDocument();
   });
 
+  it("shows the year of a date that has passed, but not of one to come", () => {
+    const location = mockConcert.locations[0];
+    if (!location) throw new Error("The mock concert needs a location");
+
+    const { container } = renderWithIntl(
+      <ConcertListItem
+        data={{
+          ...mockConcert,
+          locations: [
+            { ...location, id: "past", startTime: "2024-05-20T18:00:00Z" },
+            { ...location, id: "future", startTime: "2999-05-20T18:00:00Z" },
+          ],
+        }}
+      />,
+    );
+    const item = within(container);
+
+    expect(item.getByText("Maandag 20 mei 2024 — 20:00")).toBeInTheDocument();
+    expect(item.getByText(/20 mei — 20:00$/)).toBeInTheDocument();
+  });
+
   it("shows that the date is still to follow for a location item without a date", () => {
     const location = mockConcert.locations[0];
     if (!location) throw new Error("The mock concert needs a location");
