@@ -91,12 +91,12 @@ $shadow: 5px 5px 20px rgba(0, 0, 0, 0.1);
 }
 
 .imageContainer {
-  border-radius: var(--surface-radius);
+  border-radius: var(--radius);
   flex-shrink: 0;
   max-width: fit-content;
 
   @media screen and (min-width: 50rem) {
-    box-shadow: var(--surface-shadow);
+    box-shadow: var(--shadow);
   }
 }
 
@@ -113,10 +113,10 @@ $shadow: 5px 5px 20px rgba(0, 0, 0, 0.1);
   padding: 0;
   margin: 0;
   background-color: var(--color-background);
-  border-radius: var(--surface-radius);
+  border-radius: var(--radius);
 
   @media screen and (min-width: 50rem) {
-    box-shadow: var(--surface-shadow);
+    box-shadow: var(--shadow);
     padding: 2rem 2rem;
   }
 }

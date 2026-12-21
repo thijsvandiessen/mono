@@ -3,8 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   type SiteThemeInput,
   defaultLayout,
-  defaultMotion,
-  defaultSurface,
+  defaultEffects,
   defaultText,
   resolveTheme,
   themeToCss,
@@ -43,14 +42,12 @@ describe("resolveTheme", () => {
     expect(theme.fonts.serif).toEqual({ ...input.fonts.serif, faces: [] });
     expect(theme.layout).toEqual(defaultLayout);
     expect(theme.text).toEqual(defaultText);
-    expect(theme.surface).toEqual(defaultSurface);
-    expect(theme.motion).toEqual(defaultMotion);
+    expect(theme).toMatchObject(defaultEffects);
   });
 
-  it("only overrides the surface and motion a site sets", () => {
-    const theme = resolveTheme({ ...input, surface: { radius: "0" }, motion: { duration: "0s" } });
-    expect(theme.surface).toEqual({ ...defaultSurface, radius: "0" });
-    expect(theme.motion).toEqual({ duration: "0s" });
+  it("only overrides the effects a site sets", () => {
+    const theme = resolveTheme({ ...input, radius: "0", duration: "0s" });
+    expect(theme).toMatchObject({ radius: "0", shadow: defaultEffects.shadow, duration: "0s" });
   });
 
   it("only overrides the layout and text a site sets", () => {
@@ -75,8 +72,8 @@ describe("resolveTheme", () => {
     ],
     ["a layout value that closes the rule", { layout: { contentWidth: "1rem}" } }],
     ["a text value with a semicolon", { text: { lineHeight: "1;color:red" } }],
-    ["a surface value that closes the rule", { surface: { shadow: "none}" } }],
-    ["a motion value with a semicolon", { motion: { duration: "1s;color:red" } }],
+    ["a shadow that closes the rule", { shadow: "none}" }],
+    ["a duration with a semicolon", { duration: "1s;color:red" }],
   ])("rejects %s", (_name, override) => {
     expect(() => resolveTheme({ ...input, ...override })).toThrow(/not allowed/);
   });
@@ -122,9 +119,7 @@ describe("themeToCss", () => {
     expect(css).toContain(
       '@property --color-primary{syntax:"<color>";inherits:true;initial-value:#123456}',
     );
-    expect(css).toContain(
-      '@property --motion-duration{syntax:"<time>";inherits:true;initial-value:0.2s}',
-    );
+    expect(css).toContain('@property --duration{syntax:"<time>";inherits:true;initial-value:0.2s}');
   });
 
   it.each([
@@ -134,9 +129,9 @@ describe("themeToCss", () => {
     ["1em", "*"],
     ["2vw", "*"],
   ])("registers a %s radius as %s", (radius, syntax) => {
-    const css = themeToCss(resolveTheme({ ...input, surface: { radius } }));
+    const css = themeToCss(resolveTheme({ ...input, radius }));
     expect(css).toContain(
-      `@property --surface-radius{syntax:"${syntax}";inherits:true;initial-value:${radius}}`,
+      `@property --radius{syntax:"${syntax}";inherits:true;initial-value:${radius}}`,
     );
   });
 });

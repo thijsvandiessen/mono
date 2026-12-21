@@ -5,7 +5,7 @@
   gap: 1rem;
   padding: 1.5rem;
   background-color: var(--color-light);
-  border-radius: var(--surface-radius-large);
+  border-radius: calc(var(--radius) * 2);
   max-width: var(--layout-max-content-width);
 
   @media screen and (min-width: 50rem) {

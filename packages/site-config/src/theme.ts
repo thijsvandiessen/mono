@@ -52,25 +52,20 @@ export interface ThemeText {
 }
 
 /**
- * Corners, shadows and motion of raised surfaces such as cards, images and
- * menus. Components fall back to these unless a site or a scope overrides them.
+ * Details of raised surfaces and motion. Each is one token, read by every
+ * component that needs it; a component that wants a variation derives it,
+ * e.g. `calc(var(--radius) * 2)`.
  */
-export interface ThemeSurface {
-  /** Corner radius of cards, images and videos, `--surface-radius`. */
+export interface ThemeEffects {
+  /** Corner radius of cards, images, videos and blocks, `--radius`. */
   radius: string;
-  /** Corner radius of large blocks such as documents, `--surface-radius-large`. */
-  radiusLarge: string;
-  /** Shadow under raised cards, `--surface-shadow`. */
+  /** Shadow under raised cards, `--shadow`. */
   shadow: string;
-}
-
-/** Timing of interface transitions. */
-export interface ThemeMotion {
-  /** Duration of short transitions such as hover colours, `--motion-duration`. */
+  /** Duration of short transitions such as hover colours, `--duration`. */
   duration: string;
 }
 
-export interface SiteTheme {
+export interface SiteTheme extends ThemeEffects {
   colors: ThemeColors;
   fonts: {
     /** Body text, read through `--typography-sans`. */
@@ -80,17 +75,15 @@ export interface SiteTheme {
   };
   layout: ThemeLayout;
   text: ThemeText;
-  surface: ThemeSurface;
-  motion: ThemeMotion;
 }
 
 /**
  * What a site sets. Colours and fonts are the brand, so every site sets all of
- * them: the package has no brand of its own. Layout, text, surface and motion
- * are structural and default to `defaultLayout`, `defaultText`,
- * `defaultSurface` and `defaultMotion`.
+ * them: the package has no brand of its own. Layout, text and effects are
+ * structural and default to `defaultLayout`, `defaultText` and
+ * `defaultEffects`.
  */
-export interface SiteThemeInput {
+export interface SiteThemeInput extends Partial<ThemeEffects> {
   colors: ThemeColors;
   fonts: {
     sans: ThemeFontInput;
@@ -98,8 +91,6 @@ export interface SiteThemeInput {
   };
   layout?: Partial<ThemeLayout>;
   text?: Partial<ThemeText>;
-  surface?: Partial<ThemeSurface>;
-  motion?: Partial<ThemeMotion>;
   /**
    * Colour pairs that may miss WCAG AA (4.5:1). Every other pair in
    * `contrastPairs` must pass, or the theme is rejected. Only list a pair as a
@@ -120,13 +111,9 @@ export const defaultText: ThemeText = {
   lineHeight: "1.6",
 };
 
-export const defaultSurface: ThemeSurface = {
+export const defaultEffects: ThemeEffects = {
   radius: "8px",
-  radiusLarge: "16px",
   shadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
-};
-
-export const defaultMotion: ThemeMotion = {
   duration: "0.2s",
 };
 
@@ -138,8 +125,9 @@ export const resolveTheme = (input: SiteThemeInput): SiteTheme => {
     fonts: { sans: resolveFont(input.fonts.sans), serif: resolveFont(input.fonts.serif) },
     layout: { ...defaultLayout, ...input.layout },
     text: { ...defaultText, ...input.text },
-    surface: { ...defaultSurface, ...input.surface },
-    motion: { ...defaultMotion, ...input.motion },
+    radius: input.radius ?? defaultEffects.radius,
+    shadow: input.shadow ?? defaultEffects.shadow,
+    duration: input.duration ?? defaultEffects.duration,
   };
   assertSafeTheme(theme);
   assertReadableTheme(theme.colors, input.acceptedContrastIssues ?? []);
@@ -182,12 +170,10 @@ const assertSafeTheme = (theme: SiteTheme) => {
       `layout.${key}`,
       value,
     ]),
-    ...(["text", "surface", "motion"] as const).flatMap((group) =>
-      Object.entries(theme[group]).map(([key, value]): [string, string] => [
-        `${group}.${key}`,
-        value,
-      ]),
-    ),
+    ...Object.entries(theme.text).map(([key, value]): [string, string] => [`text.${key}`, value]),
+    ["radius", theme.radius],
+    ["shadow", theme.shadow],
+    ["duration", theme.duration],
     ...Object.entries(theme.fonts).flatMap(([name, font]): [string, string][] => [
       [`fonts.${name}.family`, font.family],
       [`fonts.${name}.fallback`, font.fallback],
@@ -237,8 +223,8 @@ export interface ThemeToken {
 }
 
 /**
- * Every design token of a theme, in the order they are rendered. Colours are
- * typed: a scope that overrides one with an invalid value gets the site's
+ * Every design token of a theme, in the order they are rendered. Colours, the
+ * radius and the duration are typed: a scope that overrides one with an invalid value gets the site's
  * colour instead of none. Layout and text values are usually in `rem` or `em`,
  * which an `@property` initial value may not use, so they are untyped.
  */
@@ -257,10 +243,9 @@ export const themeTokens = (theme: SiteTheme): ThemeToken[] => [
   })),
   { property: "--text-size", syntax: "*", value: theme.text.size },
   { property: "--text-line-height", syntax: "*", value: theme.text.lineHeight },
-  { property: "--surface-radius", syntax: "<length>", value: theme.surface.radius },
-  { property: "--surface-radius-large", syntax: "<length>", value: theme.surface.radiusLarge },
-  { property: "--surface-shadow", syntax: "*", value: theme.surface.shadow },
-  { property: "--motion-duration", syntax: "<time>", value: theme.motion.duration },
+  { property: "--radius", syntax: "<length>", value: theme.radius },
+  { property: "--shadow", syntax: "*", value: theme.shadow },
+  { property: "--duration", syntax: "<time>", value: theme.duration },
 ];
 
 /*
