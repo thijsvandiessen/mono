@@ -269,7 +269,7 @@ export const themeTokens = (theme: SiteTheme): ThemeToken[] => [
  * and the token is left without a default. Those lengths are registered
  * untyped instead, which keeps the default but not the type check.
  */
-const absoluteLength = /^(0|-?(\d+\.?\d*|\.\d+)(px|cm|mm|q|in|pt|pc))$/i;
+const absoluteLength = /^(0|-?(\d+(\.\d+)?|\.\d+)(px|cm|mm|q|in|pt|pc))$/i;
 const registeredSyntax = ({ syntax, value }: ThemeToken): TokenSyntax =>
   syntax === "<length>" && !absoluteLength.test(value.trim()) ? "*" : syntax;
 
