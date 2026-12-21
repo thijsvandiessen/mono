@@ -38,6 +38,7 @@ export const nl = {
   ErrorMessage: {
     title: "Iets ging verkeerd!",
     retry: "Probeer opnieuw",
+    reference: "Foutcode: {digest}",
   },
   Footer: {
     navigation: "Navigatie",

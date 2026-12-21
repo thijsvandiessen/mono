@@ -36,6 +36,7 @@ export const en: Messages = {
   ErrorMessage: {
     title: "Something went wrong!",
     retry: "Try again",
+    reference: "Error reference: {digest}",
   },
   Footer: {
     navigation: "Navigation",
