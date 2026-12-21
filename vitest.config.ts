@@ -4,7 +4,7 @@ export default defineConfig({
   test: {
     projects: ["packages/*/vitest.config.ts"],
     pool: "threads",
-    isolate: false,
+    isolate: true,
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "lcov"],
