@@ -19,6 +19,7 @@ export const getConcertPageSeo = async (
   { logger = defaultLogger }: LoggerOptions = {},
 ) => {
   const { metadata } = await getSiteMetadata({ logger });
+  const path = slugFormatter({ slug, prefix: "/concerten" });
 
   try {
     const { data, error } = await client.query<GetConcertSeoQuery, GetConcertSeoQueryVariables>(
@@ -27,16 +28,11 @@ export const getConcertPageSeo = async (
     );
 
     return {
-      data: metadataFormatter(
-        data?.concert ?? undefined,
-        metadata,
-        slugFormatter({ slug, prefix: "/concerten" }),
-        fallback,
-      ),
+      data: metadataFormatter(data?.concert ?? undefined, metadata, path, fallback),
       error,
     };
   } catch (error) {
     if (error instanceof Error) logger.error(error.message);
-    return { data: metadataFormatter(undefined, metadata, slug, fallback), error };
+    return { data: metadataFormatter(undefined, metadata, path, fallback), error };
   }
 };
