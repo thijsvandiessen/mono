@@ -19,7 +19,7 @@ export interface Props {
 }
 
 export const ConcertPage = async ({ slug }: Props) => {
-  const [{ data: concert }, { metadata }, allConcerts] = await Promise.all([
+  const [{ data: concert }, { data: metadata }, allConcerts] = await Promise.all([
     getConcertPage({ slug }),
     getSiteMetadata(),
     getAllConcerts(),

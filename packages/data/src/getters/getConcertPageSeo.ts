@@ -1,13 +1,9 @@
-import { slugFormatter, type LoggerOptions, logger as defaultLogger } from "@mono/utils";
+import { type LoggerOptions, logger as defaultLogger, slugFormatter } from "@mono/utils";
 
 import { type MetadataFallback, metadataFormatter } from "../formatters/index.js";
-import {
-  GetConcertSeoDocument,
-  type GetConcertSeoQuery,
-  type GetConcertSeoQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { GetConcertSeoDocument, type GetConcertSeoQueryVariables } from "../generated/graphql.js";
 import { getSiteMetadata } from "./getSiteMetadata.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
 interface Props extends GetConcertSeoQueryVariables {
   /** Description and image to use when the concert has no SEO fields filled in. */
@@ -17,22 +13,17 @@ interface Props extends GetConcertSeoQueryVariables {
 export const getConcertPageSeo = async (
   { slug, fallback }: Props,
   { logger = defaultLogger }: LoggerOptions = {},
-) => {
-  const { metadata } = await getSiteMetadata({ logger });
+): Promise<QueryResult<ReturnType<typeof metadataFormatter>>> => {
+  const { data: metadata } = await getSiteMetadata({ logger });
   const path = slugFormatter({ slug, prefix: "/concerten" });
 
-  try {
-    const { data, error } = await client.query<GetConcertSeoQuery, GetConcertSeoQueryVariables>(
-      GetConcertSeoDocument,
-      { slug },
-    );
-
-    return {
-      data: metadataFormatter(data?.concert ?? undefined, metadata, path, fallback),
-      error,
-    };
-  } catch (error) {
-    if (error instanceof Error) logger.error(error.message);
-    return { data: metadataFormatter(undefined, metadata, path, fallback), error };
-  }
+  return runQuery(
+    GetConcertSeoDocument,
+    { slug },
+    {
+      format: (data) => metadataFormatter(data?.concert ?? undefined, metadata, path, fallback),
+      fallback: metadataFormatter(undefined, metadata, path, fallback),
+      logger,
+    },
+  );
 };

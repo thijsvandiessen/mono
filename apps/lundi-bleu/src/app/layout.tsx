@@ -10,7 +10,7 @@ interface Props {
 
 const RootLayout = async ({ children }: Props) => {
   const { data } = await getGeneralInfo();
-  const { metadata } = await getSiteMetadata();
+  const { data: metadata } = await getSiteMetadata();
 
   return (
     <html lang={siteConfig.languageTag}>
