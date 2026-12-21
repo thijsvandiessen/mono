@@ -23,7 +23,7 @@
 .suffix {
   font-weight: 400;
   color: var(--color-secondary);
-  transition: color 0.2s ease-in-out;
+  transition: color var(--motion-duration) ease-in-out;
 }
 
 .primary {

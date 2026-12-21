@@ -97,7 +97,7 @@ $padding-large-left: 2.5rem;
 }
 
 .imageContainer {
-  border-radius: 8px;
+  border-radius: var(--surface-radius);
   background-color: var(--color-primary-light);
   flex-shrink: 0;
   max-width: fit-content;

@@ -1,7 +1,27 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
 exports[`themeToCss > renders the tokens and the font faces 1`] = `
-":root{--color-background:#ffffff;--color-light:#eef1f4;--color-grey:#a0aab5;--color-primary:#123456;--color-primary-dark:#0a1a2a;--color-primary-light:#a9c4e8;--color-secondary:#1d6b5e;--color-secondary-light:#ffeedd;--typography-sans:"brand-sans", sans-serif;--typography-serif:Georgia, serif;--max-content-width:48rem;--layout-max-content-width:50rem;--layout-default-mobile-spacing:4rem;--layout-default-desktop-spacing:8rem;--text-size:1.125em;--text-line-height:1.6}
+"@property --color-background{syntax:"<color>";inherits:true;initial-value:#ffffff}
+@property --color-light{syntax:"<color>";inherits:true;initial-value:#eef1f4}
+@property --color-grey{syntax:"<color>";inherits:true;initial-value:#a0aab5}
+@property --color-primary{syntax:"<color>";inherits:true;initial-value:#123456}
+@property --color-primary-dark{syntax:"<color>";inherits:true;initial-value:#0a1a2a}
+@property --color-primary-light{syntax:"<color>";inherits:true;initial-value:#a9c4e8}
+@property --color-secondary{syntax:"<color>";inherits:true;initial-value:#1d6b5e}
+@property --color-secondary-light{syntax:"<color>";inherits:true;initial-value:#ffeedd}
+@property --typography-sans{syntax:"*";inherits:true;initial-value:"brand-sans", sans-serif}
+@property --typography-serif{syntax:"*";inherits:true;initial-value:Georgia, serif}
+@property --max-content-width{syntax:"*";inherits:true;initial-value:48rem}
+@property --layout-max-content-width{syntax:"*";inherits:true;initial-value:50rem}
+@property --layout-default-mobile-spacing{syntax:"*";inherits:true;initial-value:4rem}
+@property --layout-default-desktop-spacing{syntax:"*";inherits:true;initial-value:8rem}
+@property --text-size{syntax:"*";inherits:true;initial-value:1.125em}
+@property --text-line-height{syntax:"*";inherits:true;initial-value:1.6}
+@property --surface-radius{syntax:"<length>";inherits:true;initial-value:8px}
+@property --surface-radius-large{syntax:"<length>";inherits:true;initial-value:16px}
+@property --surface-shadow{syntax:"*";inherits:true;initial-value:rgba(100, 100, 111, 0.2) 0px 7px 29px 0px}
+@property --motion-duration{syntax:"<time>";inherits:true;initial-value:0.2s}
+:root{--color-background:#ffffff;--color-light:#eef1f4;--color-grey:#a0aab5;--color-primary:#123456;--color-primary-dark:#0a1a2a;--color-primary-light:#a9c4e8;--color-secondary:#1d6b5e;--color-secondary-light:#ffeedd;--typography-sans:"brand-sans", sans-serif;--typography-serif:Georgia, serif;--max-content-width:48rem;--layout-max-content-width:50rem;--layout-default-mobile-spacing:4rem;--layout-default-desktop-spacing:8rem;--text-size:1.125em;--text-line-height:1.6;--surface-radius:8px;--surface-radius-large:16px;--surface-shadow:rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;--motion-duration:0.2s}
 @font-face{font-family:"brand-sans";src:url("/fonts/brand.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"brand-sans";src:url("/fonts/brand-bold.woff") format("woff");font-weight:700;font-style:italic;font-display:swap}"
 `;
