@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { getConcert } from "@mono/data";
+import { Link } from "@mono/next-js";
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
@@ -20,34 +20,17 @@ vi.mock("@mono/next-js", () => {
   };
 });
 
-vi.mock("../location/index.js", async () => {
-  const originalModule =
-    await vi.importActual<typeof import("../location/index.js")>("../location/index.js");
-  return {
-    ...originalModule,
-    Location: vi.fn(() => <p>Location Component</p>),
-  };
-});
-
-vi.mock("@mono/data", () => ({
-  getConcert: vi.fn(),
-}));
-
-const getConcertMock = vi.mocked(getConcert);
 const now = new Date("2026-01-01");
 
 describe("Concert component", () => {
   it("shows all the data", () => {
-    getConcertMock.mockResolvedValue({
-      data: mockConcert,
-      error: undefined,
-    });
-
     const { container } = renderWithIntl(<ConcertListItem data={mockConcert} now={now} />);
 
     expect(container).toMatchSnapshot();
 
     expect(screen.getByText("name")).toBeInTheDocument();
+    // Fails if the component was loaded with another test file's @mono/next-js.
+    expect(vi.mocked(Link)).toHaveBeenCalled();
   });
 
   it("shows the year of a date that has passed, but not of one to come", () => {
