@@ -154,7 +154,8 @@
         "packages/utils/src/logger.ts",
         "packages/data/src/download-schema.ts",
         "e2e/**",
-        "apps/storybook/**"
+        "apps/storybook/**",
+        "apps/world-timeline/**"
       ],
       "rules": {
         "no-console": "off"
