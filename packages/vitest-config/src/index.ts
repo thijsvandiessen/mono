@@ -6,12 +6,11 @@ import { configDefaults, defineConfig, mergeConfig, type ViteUserConfig } from "
 /*
  * Test files share workers (`isolate: false`), which makes the run about twice
  * as fast. A test must then leave no state behind: the configs restore spies,
- * stubbed globals and env after every test, the setup files of the packages
- * that render unmount React Testing Library renders, and `resetModules.ts`
- * makes every test file load the source modules again under its own mocks.
+ * stubbed globals and env before every test, `setup.ts` does so again when a
+ * test file ends and reloads the workspace's modules for every test file, and
+ * the setup files of the packages that render unmount React Testing Library
+ * renders.
  */
-const resetModules = fileURLToPath(new URL("./resetModules.ts", import.meta.url));
-
 const base = (): ViteUserConfig =>
   defineConfig({
     test: {
@@ -19,8 +18,8 @@ const base = (): ViteUserConfig =>
       exclude: [...configDefaults.exclude, "dist/**"],
       pool: "threads",
       isolate: false,
-      setupFiles: [resetModules],
       restoreMocks: true,
+      setupFiles: [fileURLToPath(new URL("./setup.ts", import.meta.url))],
       unstubEnvs: true,
       unstubGlobals: true,
     },
@@ -35,7 +34,7 @@ export const defineBaseConfig = (overrides: ViteUserConfig = {}): ViteUserConfig
 /**
  * The Vitest config of a package with React code: compiles JSX, resolves the
  * package's tsconfig paths and runs its `src/vitest.setup.ts` before every test
- * file. `overrides` is merged in.
+ * file, after the shared `setup.ts`. `overrides` is merged in.
  */
 export const defineReactConfig = (overrides: ViteUserConfig = {}): ViteUserConfig =>
   mergeConfig(
