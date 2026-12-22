@@ -1,0 +1,32 @@
+html {
+  background-color: rgb(248 247 243);
+}
+
+body {
+  margin: 1rem;
+  line-height: 1.5;
+
+  @media only screen and (min-width: 600px) {
+    line-height: 2;
+  }
+}
+
+hr {
+  margin: 3rem 0;
+
+  border: 1px solid black;
+}
+
+h1 {
+  font-size: 3em;
+  margin: 2rem 0 0 0;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin: 2rem 0 0 0;
+}
+
+.footerFooter {
+  height: 10rem;
+}

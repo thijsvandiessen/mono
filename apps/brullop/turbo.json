@@ -1,0 +1,17 @@
+{
+  "extends": ["//"],
+  "tasks": {
+    "build": {
+      "env": [
+        "NEXT_PUBLIC_FIREBASE_*",
+        "NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN",
+        "client_email",
+        "private_key",
+        "SENDGRID_API_KEY",
+        "ADMIN_EMAIL",
+        "MAIL_FROM",
+        "INVITE_CODES"
+      ]
+    }
+  }
+}

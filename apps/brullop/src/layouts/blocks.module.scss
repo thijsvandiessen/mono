@@ -1,0 +1,27 @@
+.content {
+  margin: 1rem auto;
+  display: block;
+  max-width: 60rem;
+
+  display: grid;
+
+  grid-template-columns: 1fr;
+  gap: 1rem;
+
+  @media only screen and (min-width: 600px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  &__two {
+    @media only screen and (min-width: 1400px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  &__three {
+    @media only screen and (min-width: 1400px) {
+      grid-template-columns: 1fr 1fr 1fr;
+      max-width: 100%;
+    }
+  }
+}

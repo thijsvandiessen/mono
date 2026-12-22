@@ -5,9 +5,11 @@ packages:
 
 allowBuilds:
   "@apollo/rover": true
+  "@firebase/util": false
   "@parcel/watcher": true
   "@swc/core": false
   esbuild: true
+  protobufjs: false
   sharp: true
   unrs-resolver: true
 

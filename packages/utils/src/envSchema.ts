@@ -29,6 +29,19 @@ export const envSchema = z.object({
   ALGOLIA_API_KEY: optional(z.string()),
   ALGOLIA_INDEX_NAME: optional(z.string()),
   REVALIDATE_SECRET: optional(z.string().min(32, "Use at least 32 characters")),
+  NEXT_PUBLIC_FIREBASE_API_KEY: optional(z.string()),
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: optional(z.string()),
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID: optional(z.string()),
+  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: optional(z.string()),
+  NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: optional(z.string()),
+  NEXT_PUBLIC_FIREBASE_APP_ID: optional(z.string()),
+  NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN: optional(z.string()),
+  client_email: optional(z.string()),
+  private_key: optional(z.string()),
+  SENDGRID_API_KEY: optional(z.string()),
+  MAIL_FROM: optional(z.email()),
+  ADMIN_EMAIL: optional(z.email()),
+  INVITE_CODES: optional(z.string()),
 });
 
 export type Env = z.infer<typeof envSchema>;

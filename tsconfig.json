@@ -3,6 +3,9 @@
   "include": [],
   "references": [
     {
+      "path": "./apps/brullop"
+    },
+    {
       "path": "./apps/example"
     },
     {

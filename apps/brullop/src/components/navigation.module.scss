@@ -1,0 +1,16 @@
+.navigation {
+  display: flex;
+  background: #050d22;
+
+  p {
+    color: white;
+    margin: 1rem;
+  }
+
+  a {
+    color: white;
+  }
+  .logout {
+    margin: auto 1rem auto auto;
+  }
+}
