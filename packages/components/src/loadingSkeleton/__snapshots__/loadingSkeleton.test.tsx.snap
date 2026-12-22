@@ -3,7 +3,7 @@
 exports[`Loading skeleton component > should render 1`] = `
 <div>
   <div
-    class="_loadingWrapper_b3dcfe"
+    class="_loadingWrapper_b38b0b"
   />
 </div>
 `;

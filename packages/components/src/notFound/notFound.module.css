@@ -7,12 +7,14 @@
   }
 }
 
-// :where() keeps this as weak as a bare `a` selector, so component classes win.
+/* :where() keeps this as weak as a bare `a` selector, so component classes win. */
 :where(.wrapper) a {
   color: var(--color-primary);
 
-  // Darker and underlined rather than lighter: a light hover colour can't keep
-  // 4.5:1 on the background (see contrastPairs in @mono/site-config).
+  /*
+   * Darker and underlined rather than lighter: a light hover colour can't keep
+   * 4.5:1 on the background (see contrastPairs in @mono/site-config).
+   */
   &:hover {
     color: var(--color-primary-dark);
     text-decoration: underline;

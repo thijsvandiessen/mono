@@ -12,7 +12,7 @@ import { PageContent } from "../pageContent/index.js";
 import { getConcertDescription } from "./concertSeo.js";
 import { ConcertStructuredData } from "./concertStructuredData.jsx";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export interface Props {
   slug: string;
