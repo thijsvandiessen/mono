@@ -1,0 +1,22 @@
+{
+  "name": "@mono/world-timeline",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Timeline of world history from Wikidata",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite --port 4010",
+    "start": "vite preview --port 4010",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "lit-html": "3.3.3"
+  },
+  "devDependencies": {
+    "@mono/typescript-config": "workspace:*",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
