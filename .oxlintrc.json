@@ -161,6 +161,7 @@
     },
     {
       "files": [
+        "apps/brullop/**",
         "apps/example/**",
         "apps/lundi-bleu/**",
         "apps/vandiessen/**",

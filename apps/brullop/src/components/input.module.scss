@@ -1,0 +1,85 @@
+.field {
+  border: none;
+
+  padding: 0;
+  margin: 1rem 0;
+
+  display: grid;
+  gap: 1rem;
+
+  grid-template-columns: 2rem 1fr;
+
+  @media only screen and (min-width: 600px) {
+    grid-template-columns: 2rem 8rem 1fr;
+  }
+
+  &:has([type="checkbox"]) {
+    .label {
+      grid-column: 2 / span 2;
+    }
+  }
+
+  textarea {
+    vertical-align: top;
+    height: 10rem;
+    font-size: 1.5em;
+    line-height: 1.5;
+  }
+}
+
+.label {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  align-items: center;
+  grid-column: 1 / span 2;
+  grid-row: 1 / span 1;
+
+  @media only screen and (min-width: 600px) {
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 1;
+  }
+}
+
+.input {
+  border: 1px solid black;
+  border-radius: 3px;
+  padding: 0.5rem;
+
+  grid-column: 1 / span 2;
+  grid-row: 2 / span 1;
+
+  @media only screen and (min-width: 600px) {
+    grid-column: 3 / span 1;
+    grid-row: 1 / span 1;
+  }
+
+  &[type="checkbox"] {
+    grid-row: 1 / span 1;
+    grid-column: 1 / span 2;
+    align-self: start;
+
+    width: 1.5rem;
+    height: 1.5rem;
+
+    background-color: white;
+  }
+
+  &[type="hidden"] {
+    display: none;
+  }
+}
+
+.select {
+  border: 1px solid black;
+  border-radius: 3px;
+  padding: 0.5rem;
+
+  grid-column: 1 / span 2;
+  grid-row: 2 / span 1;
+
+  @media only screen and (min-width: 600px) {
+    grid-column: 3 / span 1;
+    grid-row: 1 / span 1;
+  }
+}
