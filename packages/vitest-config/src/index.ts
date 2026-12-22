@@ -1,19 +1,25 @@
+import { fileURLToPath } from "node:url";
+
 import react from "@vitejs/plugin-react";
 import { configDefaults, defineConfig, mergeConfig, type ViteUserConfig } from "vitest/config";
 
 /*
- * Every test file runs isolated, with its own module graph and environment.
- * Within a file, a test must still leave no state behind for the next test:
- * the configs restore spies, stubbed globals and env after every test, and the
- * setup files of the packages that render unmount React Testing Library renders.
+ * Test files share workers (`isolate: false`), which makes the run about twice
+ * as fast. A test must then leave no state behind: the configs restore spies,
+ * stubbed globals and env after every test, the setup files of the packages
+ * that render unmount React Testing Library renders, and `resetModules.ts`
+ * makes every test file load the source modules again under its own mocks.
  */
+const resetModules = fileURLToPath(new URL("./resetModules.ts", import.meta.url));
+
 const base = (): ViteUserConfig =>
   defineConfig({
     test: {
       environment: "node",
       exclude: [...configDefaults.exclude, "dist/**"],
       pool: "threads",
-      isolate: true,
+      isolate: false,
+      setupFiles: [resetModules],
       restoreMocks: true,
       unstubEnvs: true,
       unstubGlobals: true,
