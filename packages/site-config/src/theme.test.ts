@@ -3,9 +3,11 @@ import { describe, expect, it } from "vitest";
 import {
   type SiteThemeInput,
   defaultLayout,
+  defaultEffects,
   defaultText,
   resolveTheme,
   themeToCss,
+  themeTokens,
 } from "./theme.js";
 
 const input: SiteThemeInput = {
@@ -40,6 +42,12 @@ describe("resolveTheme", () => {
     expect(theme.fonts.serif).toEqual({ ...input.fonts.serif, faces: [] });
     expect(theme.layout).toEqual(defaultLayout);
     expect(theme.text).toEqual(defaultText);
+    expect(theme).toMatchObject(defaultEffects);
+  });
+
+  it("only overrides the effects a site sets", () => {
+    const theme = resolveTheme({ ...input, radius: "0", duration: "0s" });
+    expect(theme).toMatchObject({ radius: "0", shadow: defaultEffects.shadow, duration: "0s" });
   });
 
   it("only overrides the layout and text a site sets", () => {
@@ -64,6 +72,8 @@ describe("resolveTheme", () => {
     ],
     ["a layout value that closes the rule", { layout: { contentWidth: "1rem}" } }],
     ["a text value with a semicolon", { text: { lineHeight: "1;color:red" } }],
+    ["a shadow that closes the rule", { shadow: "none}" }],
+    ["a duration with a semicolon", { duration: "1s;color:red" }],
   ])("rejects %s", (_name, override) => {
     expect(() => resolveTheme({ ...input, ...override })).toThrow(/not allowed/);
   });
@@ -94,4 +104,53 @@ describe("themeToCss", () => {
     expect(css).toContain("--text-size:1rem");
     expect(css).toContain("--text-line-height:1.6");
   });
+
+  it("registers every token with the site's value as its default", () => {
+    const theme = resolveTheme(input);
+    const css = themeToCss(theme);
+    // The fixture has no token that reads another property, so all are registered.
+    for (const { property, value } of themeTokens(theme)) {
+      expect(css).toMatch(
+        new RegExp(
+          `@property ${property}\\{syntax:"[^"]+";inherits:true;initial-value:${escape(value)}\\}`,
+        ),
+      );
+    }
+    expect(css).toContain(
+      '@property --color-primary{syntax:"<color>";inherits:true;initial-value:#123456}',
+    );
+    expect(css).toContain('@property --duration{syntax:"<time>";inherits:true;initial-value:0.2s}');
+  });
+
+  it.each([
+    ["8px", "<length>"],
+    ["0", "<length>"],
+    ["0.5rem", "*"],
+    ["1em", "*"],
+    ["2vw", "*"],
+  ])("registers a %s radius as %s", (radius, syntax) => {
+    const css = themeToCss(resolveTheme({ ...input, radius }));
+    expect(css).toContain(
+      `@property --radius{syntax:"${syntax}";inherits:true;initial-value:${radius}}`,
+    );
+  });
 });
+
+describe("themeToCss with a token that reads another property", () => {
+  it("only sets it on :root, because an @property initial value can't use var()", () => {
+    const css = themeToCss(
+      resolveTheme({
+        ...input,
+        fonts: {
+          ...input.fonts,
+          sans: { family: "lato", fallback: "var(--font-sans), sans-serif" },
+        },
+      }),
+    );
+    expect(css).not.toContain("@property --typography-sans");
+    expect(css).toContain("--typography-sans:var(--font-sans), sans-serif");
+    expect(css).toContain("@property --typography-serif");
+  });
+});
+
+const escape = (value: string) => value.replaceAll(/[.*+?^${}()|[\]\\]/g, "\\$&");

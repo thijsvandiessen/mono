@@ -51,7 +51,21 @@ export interface ThemeText {
   lineHeight: string;
 }
 
-export interface SiteTheme {
+/**
+ * Details of raised surfaces and motion. Each is one token, read by every
+ * component that needs it; a component that wants a variation derives it,
+ * e.g. `calc(var(--radius) * 2)`.
+ */
+export interface ThemeEffects {
+  /** Corner radius of cards, images, videos and blocks, `--radius`. */
+  radius: string;
+  /** Shadow under raised cards, `--shadow`. */
+  shadow: string;
+  /** Duration of short transitions such as hover colours, `--duration`. */
+  duration: string;
+}
+
+export interface SiteTheme extends ThemeEffects {
   colors: ThemeColors;
   fonts: {
     /** Body text, read through `--typography-sans`. */
@@ -65,10 +79,11 @@ export interface SiteTheme {
 
 /**
  * What a site sets. Colours and fonts are the brand, so every site sets all of
- * them: the package has no brand of its own. Layout and text are structural
- * and default to `defaultLayout` and `defaultText`.
+ * them: the package has no brand of its own. Layout, text and effects are
+ * structural and default to `defaultLayout`, `defaultText` and
+ * `defaultEffects`.
  */
-export interface SiteThemeInput {
+export interface SiteThemeInput extends Partial<ThemeEffects> {
   colors: ThemeColors;
   fonts: {
     sans: ThemeFontInput;
@@ -96,6 +111,12 @@ export const defaultText: ThemeText = {
   lineHeight: "1.6",
 };
 
+export const defaultEffects: ThemeEffects = {
+  radius: "8px",
+  shadow: "rgba(100, 100, 111, 0.2) 0px 7px 29px 0px",
+  duration: "0.2s",
+};
+
 const resolveFont = ({ faces = [], ...font }: ThemeFontInput): ThemeFont => ({ ...font, faces });
 
 export const resolveTheme = (input: SiteThemeInput): SiteTheme => {
@@ -104,6 +125,9 @@ export const resolveTheme = (input: SiteThemeInput): SiteTheme => {
     fonts: { sans: resolveFont(input.fonts.sans), serif: resolveFont(input.fonts.serif) },
     layout: { ...defaultLayout, ...input.layout },
     text: { ...defaultText, ...input.text },
+    radius: input.radius ?? defaultEffects.radius,
+    shadow: input.shadow ?? defaultEffects.shadow,
+    duration: input.duration ?? defaultEffects.duration,
   };
   assertSafeTheme(theme);
   assertReadableTheme(theme.colors, input.acceptedContrastIssues ?? []);
@@ -147,6 +171,9 @@ const assertSafeTheme = (theme: SiteTheme) => {
       value,
     ]),
     ...Object.entries(theme.text).map(([key, value]): [string, string] => [`text.${key}`, value]),
+    ["radius", theme.radius],
+    ["shadow", theme.shadow],
+    ["duration", theme.duration],
     ...Object.entries(theme.fonts).flatMap(([name, font]): [string, string][] => [
       [`fonts.${name}.family`, font.family],
       [`fonts.${name}.fallback`, font.fallback],
@@ -175,7 +202,7 @@ const fontFaces = ({ family, faces }: ThemeFont) =>
   );
 
 /* The custom property each layout setting is read through by the components. */
-const layoutProperties: Record<keyof ThemeLayout, string> = {
+const layoutProperties: Record<keyof ThemeLayout, `--${string}`> = {
   contentWidth: "--max-content-width",
   wideContentWidth: "--layout-max-content-width",
   spacingMobile: "--layout-default-mobile-spacing",
@@ -183,22 +210,77 @@ const layoutProperties: Record<keyof ThemeLayout, string> = {
 };
 
 /**
- * The CSS for a theme: the `--color-*`, `--typography-*`, layout and `--text-*`
- * custom properties on `:root`, plus `@font-face` rules.
+ * The value types a token is registered with. `*` accepts any value but is
+ * not checked by the browser and can't be animated.
+ */
+export type TokenSyntax = "<color>" | "<length>" | "<time>" | "*";
+
+/** A design token: one custom property the components read. */
+export interface ThemeToken {
+  property: `--${string}`;
+  syntax: TokenSyntax;
+  value: string;
+}
+
+/**
+ * Every design token of a theme, in the order they are rendered. Colours, the
+ * radius and the duration are typed: a scope that overrides one with an invalid value gets the site's
+ * colour instead of none. Layout and text values are usually in `rem` or `em`,
+ * which an `@property` initial value may not use, so they are untyped.
+ */
+export const themeTokens = (theme: SiteTheme): ThemeToken[] => [
+  ...Object.entries(theme.colors).map(([key, value]): ThemeToken => ({
+    property: `--color-${kebab(key)}`,
+    syntax: "<color>",
+    value,
+  })),
+  { property: "--typography-sans", syntax: "*", value: fontStack(theme.fonts.sans) },
+  { property: "--typography-serif", syntax: "*", value: fontStack(theme.fonts.serif) },
+  ...Object.entries(theme.layout).map(([key, value]): ThemeToken => ({
+    property: layoutProperties[key as keyof ThemeLayout],
+    syntax: "*",
+    value,
+  })),
+  { property: "--text-size", syntax: "*", value: theme.text.size },
+  { property: "--text-line-height", syntax: "*", value: theme.text.lineHeight },
+  { property: "--radius", syntax: "<length>", value: theme.radius },
+  { property: "--shadow", syntax: "*", value: theme.shadow },
+  { property: "--duration", syntax: "<time>", value: theme.duration },
+];
+
+/*
+ * An `@property` initial value must not depend on the element, so a length
+ * in `rem`, `em`, `%` or viewport units makes the browser drop the whole rule
+ * and the token is left without a default. Those lengths are registered
+ * untyped instead, which keeps the default but not the type check.
+ */
+const absoluteLength = /^(0|-?(\d+(\.\d+)?|\.\d+)(px|cm|mm|q|in|pt|pc))$/i;
+const registeredSyntax = ({ syntax, value }: ThemeToken): TokenSyntax =>
+  syntax === "<length>" && !absoluteLength.test(value.trim()) ? "*" : syntax;
+
+/*
+ * An initial value can't refer to other properties either, as in
+ * `var(--font-sans), sans-serif` for a font from next/font. Such a token is
+ * not registered at all: it only gets its value on `:root`.
+ */
+const referencesProperties = /\b(var|env|attr)\(/i;
+const registration = (token: ThemeToken) =>
+  `@property ${token.property}{syntax:"${registeredSyntax(token)}";inherits:true;initial-value:${token.value}}`;
+
+/**
+ * The CSS for a theme: an `@property` rule per design token, with the site's
+ * value as its initial value (unless that value reads other properties), the same values on `:root` for browsers without
+ * `@property`, and the `@font-face` rules.
+ *
+ * Any scope can override a token, e.g. `.dark { --color-background: #000 }`.
+ * Where nothing overrides it, or a typed token gets a value of the wrong type,
+ * it is the site's value.
  */
 export const themeToCss = (theme: SiteTheme): string => {
-  const declarations = [
-    ...Object.entries(theme.colors).map(([key, value]) => `--color-${kebab(key)}:${value}`),
-    `--typography-sans:${fontStack(theme.fonts.sans)}`,
-    `--typography-serif:${fontStack(theme.fonts.serif)}`,
-    ...Object.entries(theme.layout).map(
-      ([key, value]) => `${layoutProperties[key as keyof ThemeLayout]}:${value}`,
-    ),
-    `--text-size:${theme.text.size}`,
-    `--text-line-height:${theme.text.lineHeight}`,
-  ];
+  const tokens = themeTokens(theme);
   return [
-    `:root{${declarations.join(";")}}`,
+    ...tokens.filter(({ value }) => !referencesProperties.test(value)).map(registration),
+    `:root{${tokens.map(({ property, value }) => `${property}:${value}`).join(";")}}`,
     ...fontFaces(theme.fonts.sans),
     ...fontFaces(theme.fonts.serif),
   ].join("\n");
