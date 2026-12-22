@@ -14,11 +14,16 @@ export {
   type ThemeFont,
   type ThemeFontInput,
   type ThemeLayout,
+  type ThemeEffects,
   type ThemeText,
+  type ThemeToken,
+  type TokenSyntax,
   defaultLayout,
+  defaultEffects,
   defaultText,
   resolveTheme,
   themeToCss,
+  themeTokens,
 } from "./theme.js";
 export { createManifest, createRobots } from "./metadataRoutes.js";
 export {
