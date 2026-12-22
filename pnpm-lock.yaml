@@ -880,8 +880,8 @@ importers:
         specifier: 26.6.11
         version: 26.6.11
       typescript:
-        specifier: 7.0.2
-        version: 7.0.2
+        specifier: 7.1.2
+        version: 7.1.2
 
 packages:
 

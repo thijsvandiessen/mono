@@ -19,7 +19,7 @@
   "devDependencies": {
     "@mono/typescript-config": "workspace:*",
     "@types/node": "26.6.11",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "peerDependencies": {
     "vitest": "5.1.2"
