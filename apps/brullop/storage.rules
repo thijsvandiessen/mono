@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // The browser only adds photos. The server lists them for the album.
+    match /{photo} {
+      allow create: if resource == null
+        && request.auth != null
+        && request.resource.size < 25 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

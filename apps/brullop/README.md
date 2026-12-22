@@ -16,3 +16,7 @@ This repository is public, so personal details stay out of the code. Never commi
 | `ADMIN_EMAIL`                                                                                                       | The account that may open `/admin`. Its address must be verified.                                       |
 | `SENDGRID_API_KEY`, `MAIL_FROM`                                                                                     | Sending the RSVP confirmation.                                                                          |
 | `NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN`                                                                            | Optional: Cloudflare Web Analytics.                                                                     |
+
+## Firebase rules
+
+The browser talks to Firestore and Storage directly, so their rules decide who can read and change the data. `firestore.rules` and `storage.rules` allow only what this app needs. Merging a change to them does nothing by itself: publish them in the Firebase console, or with `firebase deploy --only firestore:rules,storage`.

@@ -11,7 +11,9 @@ export async function loginCheck() {
   const auth = getAuth(adminApp());
   try {
     return await auth.verifyIdToken(idToken, true);
-  } catch {
+  } catch (error) {
+    // Without this, wrong server settings look like a login that does nothing.
+    console.error("The login was refused:", error);
     redirect("/login");
   }
 }

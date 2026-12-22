@@ -6,17 +6,16 @@ import { Gallery } from "../../components/gallery";
 import { Content } from "../../layouts/content";
 import { getDocRef } from "../../utils/getDocRef";
 import { loginCheck } from "../../utils/loginCheck";
+import { isInvited } from "../../utils/validateCode";
 
 export default async function Page() {
   const decodedToken = await loginCheck();
 
-  const userDocref = getDocRef(`users/${decodedToken.uid}`);
+  const userData = (await getDocRef(`userData/${decodedToken.uid}`).get()).data();
 
-  // Read the document.
-  const userDoc = (await userDocref.get()).data();
-
-  if (!userDoc?.default_email) {
-    redirect("/login");
+  // The album is for invited guests, not for everyone with an account.
+  if (!isInvited(userData?.["code"])) {
+    redirect("/");
   }
 
   return (

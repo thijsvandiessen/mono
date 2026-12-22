@@ -1,4 +1,5 @@
 "use client";
+import { FirebaseError } from "firebase/app";
 import {
   type AuthProvider,
   browserSessionPersistence,
@@ -32,7 +33,7 @@ const browserAuth = async () => {
 };
 
 const isEmailInUse = (error: unknown) =>
-  error instanceof Error && "code" in error && error.code === "auth/email-already-in-use";
+  error instanceof FirebaseError && error.code === "auth/email-already-in-use";
 
 const signUpOrIn = async (email: string, password: string) => {
   const auth = await browserAuth();
@@ -54,7 +55,8 @@ export default function Page() {
       await startSession(await getUser());
     } catch (error) {
       console.error(error);
-      setMessage("Inloggen is niet gelukt, probeer het opnieuw");
+      const code = error instanceof FirebaseError ? ` (${error.code})` : "";
+      setMessage(`Inloggen is niet gelukt, probeer het opnieuw${code}`);
     }
   };
 
@@ -88,12 +90,12 @@ export default function Page() {
           type="button"
           onClick={() => void loginWith(new OAuthProvider("microsoft.com"))}
         >
-          <object
-            aria-label="Microsoft"
-            type="image/svg+xml"
-            data="https://s3-eu-west-1.amazonaws.com/cdn-testing.web.bas.ac.uk/scratch/bas-style-kit/ms-pictogram/ms-pictogram.svg"
-            className={styles.microsoft_button__icon}
-          />
+          <svg aria-hidden="true" viewBox="0 0 21 21" className={styles.microsoft_button__icon}>
+            <path fill="#f25022" d="M0 0h10v10H0z" />
+            <path fill="#7fba00" d="M11 0h10v10H11z" />
+            <path fill="#00a4ef" d="M0 11h10v10H0z" />
+            <path fill="#ffb900" d="M11 11h10v10H11z" />
+          </svg>
           Sign in with Microsoft
         </button>
 

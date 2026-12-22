@@ -1,23 +1,22 @@
-import { getStorage, ref, listAll, getDownloadURL } from "firebase/storage";
+import { env } from "@mono/utils";
+import { getDownloadURL, getStorage } from "firebase-admin/storage";
 import Image from "next/image";
 import React from "react";
 
 import { Blocks } from "../layouts/blocks";
-import { firebaseApp } from "../utils/firebase";
+import { adminApp } from "../utils/firebaseAdmin";
 
 import styles from "./gallery.module.scss";
 
 export const Gallery = async () => {
-  const storage = getStorage(firebaseApp);
-
-  // Create a reference under which you want to list
-  const listRef = ref(storage);
-
-  // Find all the prefixes and items.
-  const list = await listAll(listRef);
+  // Listed with the service account, so the storage rules don't have to let browsers read the album.
+  // The delimiter leaves out subfolders, which aren't part of the album.
+  const [files] = await getStorage(adminApp())
+    .bucket(env.firebaseStorageBucket())
+    .getFiles({ delimiter: "/" });
 
   const images = await Promise.all(
-    list.items.map(async (item) => ({ path: item.fullPath, url: await getDownloadURL(item) })),
+    files.map(async (file) => ({ path: file.name, url: await getDownloadURL(file) })),
   );
 
   return (
