@@ -64,13 +64,17 @@
   border: none;
 }
 
-// :where() keeps this as weak as a bare `a` selector, so components rendered in
-// rich text (such as a Button) keep their own link colours.
+/*
+ * :where() keeps this as weak as a bare `a` selector, so components rendered in
+ * rich text (such as a Button) keep their own link colours.
+ */
 :where(.structuredText) a {
   color: var(--color-primary);
 
-  // Darker and underlined rather than lighter: a light hover colour can't keep
-  // 4.5:1 on the background (see contrastPairs in @mono/site-config).
+  /*
+   * Darker and underlined rather than lighter: a light hover colour can't keep
+   * 4.5:1 on the background (see contrastPairs in @mono/site-config).
+   */
   &:hover {
     color: var(--color-primary-dark);
     text-decoration: underline;

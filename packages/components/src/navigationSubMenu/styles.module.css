@@ -38,8 +38,10 @@
   border-radius: 0.25rem;
   animation: appear 150ms ease-out;
 
-  // Invisible bridge over the gap above the list, so the pointer stays inside
-  // the menu while it moves from the button to the items.
+  /*
+   * Invisible bridge over the gap above the list, so the pointer stays inside
+   * the menu while it moves from the button to the items.
+   */
   &::before {
     content: "";
     position: absolute;

@@ -3,7 +3,7 @@ import classNames from "classnames";
 import { NavigationItem } from "../navigationItem/index.js";
 import type { MobileMenuItemsProps } from "./mobileMenuItems.type.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export const MobileMenuItems = ({ general }: MobileMenuItemsProps) => (
   <ul className={styles.root}>

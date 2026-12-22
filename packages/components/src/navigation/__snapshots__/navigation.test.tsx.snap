@@ -3,16 +3,16 @@
 exports[`Concert component > shows all the data 1`] = `
 <div>
   <nav
-    class="_root_2ae623"
+    class="_root_0ce74c"
   >
     <div
-      class="_content_2ae623"
+      class="_content_0ce74c"
     >
       <nav>
         [MobileMenu]
       </nav>
       <ul
-        class="_list_2ae623"
+        class="_list_0ce74c"
       >
         <li>
           [NavigationItem]

@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 
 import { ConcertListItem } from "../concertListItem/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export interface ConcertsProps {
   title: string;

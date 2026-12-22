@@ -4,7 +4,7 @@ import React from "react";
 
 import { Map } from "../map/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export interface Props {
   data: Location;

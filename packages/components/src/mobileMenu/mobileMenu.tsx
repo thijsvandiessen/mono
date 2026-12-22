@@ -9,7 +9,7 @@ import { useEffect, useState } from "react";
 import { Cross, Hamburger } from "../icons/index.js";
 import { MobileMenuItems } from "../mobileMenuItems/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export const MobileMenu = ({ escapedMenuString }: { escapedMenuString: string }) => {
   const t = useTranslations("MobileMenu");

@@ -1,8 +1,8 @@
 /*
  * Hides content visually while keeping it available to screen readers.
- * A mixin rather than a global class, so it only exists where a module uses it.
+ * A module rather than a global class, so it only exists where a component imports it.
  */
-@mixin visually-hidden {
+.visuallyHidden {
   position: absolute;
   width: 1px;
   height: 1px;
