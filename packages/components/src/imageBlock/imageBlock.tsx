@@ -3,7 +3,7 @@ import { formatCloudinaryImage, isOfTypeCloudinaryAsset } from "@mono/data/utils
 import { Image } from "@mono/next-js";
 import React from "react";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   record: ImageFragment;

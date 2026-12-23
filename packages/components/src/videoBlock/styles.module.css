@@ -1,5 +1,3 @@
-@use "../styles/visually-hidden" as *;
-
 .iframeContainer {
   width: 100%;
   height: 100%;
@@ -20,8 +18,4 @@
   width: 100%;
   object-fit: cover;
   border-radius: inherit;
-}
-
-.visuallyHidden {
-  @include visually-hidden;
 }

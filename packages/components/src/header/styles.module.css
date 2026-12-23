@@ -1,5 +1,3 @@
-@use "../styles/visually-hidden" as *;
-
 .header {
   position: relative;
   display: flex;
@@ -110,8 +108,4 @@ header.header.withImage {
 
 .withBody .background {
   opacity: 0.5;
-}
-
-.visuallyHidden {
-  @include visually-hidden;
 }

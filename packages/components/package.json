@@ -5,7 +5,6 @@
   "description": "components",
   "type": "module",
   "sideEffects": [
-    "**/*.scss",
     "**/*.css"
   ],
   "exports": {
@@ -18,11 +17,11 @@
     }
   },
   "scripts": {
-    "build": "pnpm run clean && pnpm run build:scss && tsc",
-    "build:scss": "cpx \"src/**/*.scss\" dist",
+    "build": "pnpm run clean && pnpm run build:css && tsc",
+    "build:css": "cpx \"src/**/*.css\" dist",
     "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
     "dev": "pnpm run \"/^dev:/\"",
-    "dev:scss": "cpx \"src/**/*.scss\" dist --watch",
+    "dev:css": "cpx \"src/**/*.css\" dist --watch",
     "dev:ts": "tsc --watch --preserveWatchOutput",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run -c ./vitest.config.ts"
@@ -54,7 +53,6 @@
     "cpx2": "9.1.1",
     "dotenv": "18.0.10",
     "happy-dom": "21.0.4",
-    "sass": "1.108.2",
     "turbo": "2.11.14",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

@@ -6,7 +6,7 @@ import React, { type ReactNode } from "react";
 import { Footer } from "../footer/index.js";
 import { Navigation } from "../navigation/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 type Props = {
   children: ReactNode;

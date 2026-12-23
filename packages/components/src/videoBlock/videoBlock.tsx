@@ -8,7 +8,8 @@ import { useCallback, useState } from "react";
 
 import { VideoPlaceholder } from "../videoPlaceholder/index.js";
 
-import styles from "./styles.module.scss";
+import visuallyHidden from "../styles/visuallyHidden.module.css";
+import styles from "./styles.module.css";
 
 type Props = {
   record: VideoFragment;
@@ -91,7 +92,7 @@ export const VideoBlock = ({ record, autoplay, aspectRatio, logger = defaultLogg
             allow="autoplay"
           />
         )}
-        <figcaption className={styles.visuallyHidden}>{video.title}</figcaption>
+        <figcaption className={visuallyHidden.visuallyHidden}>{video.title}</figcaption>
       </figure>
     </VideoPlaceholder>
   );
