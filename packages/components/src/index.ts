@@ -10,6 +10,7 @@ export { Header } from "./header/index.js";
 export { Footer } from "./footer/index.js";
 export { Concert } from "./concert/index.js";
 export { ConcertListItem } from "./concertListItem/index.js";
+export { ConcertRegisterItem } from "./concertRegisterItem/index.js";
 export { Location, LocationView } from "./location/index.js";
 export { ConcertsPage } from "./concertsPage/index.js";
 export { ConcertArchivePage } from "./concertArchivePage/index.js";

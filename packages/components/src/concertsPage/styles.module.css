@@ -23,6 +23,14 @@
   background: var(--color-background);
 }
 
+.registerHeader {
+  margin-bottom: 2rem;
+
+  @media screen and (min-width: 50rem) {
+    margin-bottom: 2rem;
+  }
+}
+
 .text {
   margin-top: 1rem;
   margin-bottom: 1rem;
