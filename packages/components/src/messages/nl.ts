@@ -17,6 +17,10 @@ export const nl = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertPoster: {
+    alt: "Poster van {title}",
+    date: "{date} – {time} uur",
+  },
   ConcertsPage: {
     upcoming: "Aankomende concerten",
     noUpcoming: "Er staan op dit moment geen concerten gepland. Kom binnenkort terug!",

@@ -15,6 +15,10 @@ export const en: Messages = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertPoster: {
+    alt: "Poster for {title}",
+    date: "{date} – {time}",
+  },
   ConcertsPage: {
     upcoming: "Upcoming concerts",
     noUpcoming: "There are no concerts scheduled at the moment. Check back soon!",

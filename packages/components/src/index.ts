@@ -14,6 +14,13 @@ export { Location, LocationView } from "./location/index.js";
 export { ConcertsPage } from "./concertsPage/index.js";
 export { ConcertArchivePage } from "./concertArchivePage/index.js";
 export { ConcertPage, getConcertMetadata } from "./concertPage/index.js";
+export {
+  type PosterConfig,
+  drawPoster,
+  getPosterSpec,
+  posterHeight,
+  posterWidth,
+} from "./concertPoster/index.js";
 export { Navigation } from "./navigation/index.js";
 export { DefaultLayout } from "./defaultLayout/index.js";
 export { CallToAction } from "./callToAction/index.js";
