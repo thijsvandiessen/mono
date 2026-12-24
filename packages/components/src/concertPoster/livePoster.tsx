@@ -21,7 +21,10 @@ import styles from "./styles.module.css";
 
 interface Props {
   spec: PosterSpec;
-  /** The same poster as an image: shown until the canvas is ready, and read by search engines. */
+  /**
+   * The same poster as an image: shown until the canvas is ready, and read by
+   * search engines. The canvas covers it, so nobody misses it when it fails.
+   */
   children: ReactNode;
 }
 
@@ -88,8 +91,8 @@ export const LivePoster = ({ spec, children }: Props) => {
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
-    // Without motion the image underneath is all there is to see.
-    if (!canvas || !ctx || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!canvas || !ctx) return;
+    const isStill = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let frame = 0;
     let observer: IntersectionObserver | undefined;
@@ -142,6 +145,10 @@ export const LivePoster = ({ spec, children }: Props) => {
         frame = isMoving ? requestAnimationFrame(draw) : 0;
         if (!isMoving) previous = undefined;
       };
+
+      // Draws the strings at rest, so the poster is there even when its image is not.
+      frame = requestAnimationFrame(draw);
+      if (isStill) return;
 
       const animate = () => {
         if (!frame) frame = requestAnimationFrame(draw);

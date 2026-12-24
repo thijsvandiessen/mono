@@ -185,8 +185,8 @@ interface TextStyle {
   weight?: number;
 }
 
-const segmenter = new Intl.Segmenter();
-const lettersOf = (text: string) => Array.from(segmenter.segment(text), ({ segment }) => segment);
+/* `normalize` joins a letter and its accent. `Intl.Segmenter` is missing in older browsers. */
+const lettersOf = (text: string) => Array.from(text.normalize("NFC"));
 
 /* Letter by letter, as `ctx.letterSpacing` is not available in every browser. */
 const measure = (ctx: CanvasRenderingContext2D, text: string, style: TextStyle) => {

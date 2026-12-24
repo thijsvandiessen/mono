@@ -1,5 +1,10 @@
 .root {
   position: relative;
+  /* The size of the poster (see drawPoster.ts), also when its image does not load. */
+  width: 1000px;
+  max-width: 100%;
+  aspect-ratio: 1000 / 1414;
+  overflow: hidden;
   border-radius: inherit;
 }
 

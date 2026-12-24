@@ -16,6 +16,7 @@ export { ConcertArchivePage } from "./concertArchivePage/index.js";
 export { ConcertPage, getConcertMetadata } from "./concertPage/index.js";
 export {
   type PosterConfig,
+  type PosterSpec,
   drawPoster,
   getPosterSpec,
   posterHeight,
