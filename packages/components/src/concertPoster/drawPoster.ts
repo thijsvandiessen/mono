@@ -196,9 +196,11 @@ const longest = (lines: string[]) => Math.max(...lines.map((line) => line.length
 
 /** Splits a text in at most two lines: at a dash, or else as equal in width as possible. */
 export const balanceLines = (text: string, maxLength: number): string[] => {
-  const [, before, after] = /^(.*?\S)\s+[-–—]\s+(\S.*)$/.exec(text) ?? [];
-  if (before && after) return [before, after];
   const words = text.split(/\s+/).filter(Boolean);
+  const dash = words.findIndex((word) => /^[-–—]$/.test(word));
+  if (dash > 0 && dash < words.length - 1) {
+    return [words.slice(0, dash).join(" "), words.slice(dash + 1).join(" ")];
+  }
   if (text.length <= maxLength || words.length < 2) return [words.join(" ")];
   const splits = words.slice(1).map((_, i) => {
     return [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")];
