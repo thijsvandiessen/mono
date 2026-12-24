@@ -16,6 +16,7 @@ import {
   stringY,
 } from "./drawPoster.js";
 import { type Orchestra, createOrchestra } from "./orchestra.js";
+import { songOf, songs } from "./songs.js";
 
 import styles from "./styles.module.css";
 
@@ -222,7 +223,7 @@ export const LivePoster = ({ spec, children }: Props) => {
     // Browsers only allow sound that starts with a click, so nothing is created before.
     if (next && !soundRef.current) {
       const context = new AudioContext();
-      soundRef.current = { context, orchestra: createOrchestra(context) };
+      soundRef.current = { context, orchestra: createOrchestra(context, songs[songOf(spec.seed)]) };
     }
     const sound = soundRef.current;
     if (!sound) return;

@@ -1,26 +1,5 @@
 import { createRandom, stringCount } from "./drawPoster.js";
-
-interface Chord {
-  /** MIDI number of the bass note. */
-  bass: number;
-  /** Semitones of the chord above its bass note. */
-  tones: readonly [number, number, number];
-}
-
-const minor = [0, 3, 7] as const;
-const major = [0, 4, 7] as const;
-
-/** La Folia, the progression many baroque composers wrote variations on, in D minor. */
-export const progression: readonly Chord[] = [
-  { bass: 38, tones: minor }, // D minor
-  { bass: 33, tones: major }, // A
-  { bass: 38, tones: minor }, // D minor
-  { bass: 36, tones: major }, // C
-  { bass: 41, tones: major }, // F
-  { bass: 36, tones: major }, // C
-  { bass: 38, tones: minor }, // D minor
-  { bass: 33, tones: major }, // A
-];
+import type { Chord } from "./songs.js";
 
 /** The A above middle C, in hertz. */
 const concertPitch = 440;
@@ -65,7 +44,7 @@ const minimumInterval = 0.15;
 export interface Orchestra {
   /** Plays a string: a harpsichord pluck together with a short bowed note. */
   play: (index: number, energy: number) => void;
-  /** Moves all strings to the next chord of the progression. The first call starts it. */
+  /** Moves all strings to the next chord of the song. The first call starts it. */
   nextChord: () => void;
   /** Everything it plays goes through here, so it can fade in and out. */
   volume: AudioParam;
@@ -128,7 +107,10 @@ const chain = (...nodes: AudioNode[]) => {
  * A synthesized baroque orchestra, without any audio files: every string of the
  * poster is a harpsichord note, doubled by a few players on gut strings.
  */
-export const createOrchestra = (context: BaseAudioContext): Orchestra => {
+export const createOrchestra = (
+  context: BaseAudioContext,
+  song: readonly [Chord, ...Chord[]],
+): Orchestra => {
   const input = createGain(context, 2.6);
   const output = createGain(context, 1);
   const limiter = context.createDynamicsCompressor();
@@ -159,11 +141,11 @@ export const createOrchestra = (context: BaseAudioContext): Orchestra => {
 
   const quill = createHarpsichordWave(context);
   const lastPlayed = new Map<number, { time: number; voices: GainNode[] }>();
-  let chord = progression[0]!;
+  let [chord] = song;
   let strums = 0;
 
   const nextChord = () => {
-    chord = progression[strums % progression.length]!;
+    chord = song[strums % song.length] ?? song[0];
     strums += 1;
   };
 

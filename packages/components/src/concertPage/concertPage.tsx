@@ -72,7 +72,13 @@ export const ConcertPage = async ({ slug, siteConfig }: Props) => {
           <div className={styles.sidebarContent}>
             {image && (
               <div className={classNames(styles.imageContainer)}>
-                {posterSpec ? <LivePoster spec={posterSpec}>{image}</LivePoster> : image}
+                {posterSpec ? (
+                  <LivePoster key={posterSpec.seed} spec={posterSpec}>
+                    {image}
+                  </LivePoster>
+                ) : (
+                  image
+                )}
               </div>
             )}
           </div>
