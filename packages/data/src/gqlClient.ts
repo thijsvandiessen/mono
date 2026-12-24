@@ -7,6 +7,12 @@ import { linkConfig } from "./linkConfig.js";
 import { retryExchangeOptions } from "./retryExchange.js";
 
 /*
+ * How long a page stays cached, in seconds: 48 hours. A change in the CMS shows
+ * sooner, as the DatoCMS webhook marks everything with the tag below as stale.
+ */
+const revalidate = 48 * 60 * 60;
+
+/*
  * One client, and so one graphcache, per page render. A client shared by the
  * whole server process answers later renders from memory, without a fetch.
  * Next.js then sees neither `revalidate` nor the tag below, and keeps the old
@@ -29,7 +35,7 @@ const getClient = cache(
       fetchOptions: () => ({
         headers: linkConfig.headers,
         next: {
-          revalidate: 3600,
+          revalidate,
           tags: ["site-content"],
         },
       }),

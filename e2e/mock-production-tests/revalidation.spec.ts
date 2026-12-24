@@ -41,7 +41,7 @@ test("shows a new concert to the first visitor after revalidation", async ({ req
   expect((await firstVisit.text()).includes(title)).toBe(true);
   expect(firstVisit.headers()["x-nextjs-cache"]).toBe("HIT");
   // The page must also keep refreshing on its own, without the endpoint.
-  expect(firstVisit.headers()["cache-control"]).toContain("s-maxage=3600");
+  expect(firstVisit.headers()["cache-control"]).toContain("s-maxage=172800");
 });
 
 for (const path of ["/concerten/voorjaarsconcert", "/contact"]) {
@@ -51,7 +51,7 @@ for (const path of ["/concerten/voorjaarsconcert", "/contact"]) {
     const secondVisit = await request.get(path);
     expect(secondVisit.status()).toBe(200);
     expect(secondVisit.headers()["x-nextjs-cache"]).toBe("HIT");
-    expect(secondVisit.headers()["cache-control"]).toContain("s-maxage=3600");
+    expect(secondVisit.headers()["cache-control"]).toContain("s-maxage=172800");
   });
 }
 
