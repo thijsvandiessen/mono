@@ -9,6 +9,12 @@ interface PageProps {
   searchParams: Promise<{ [key: string]: string[] | undefined }>;
 }
 
+/*
+ * Without this function Next.js renders the concert again on every visit. The empty
+ * list renders each concert on its first visit and then serves it from the cache.
+ */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   return getConcertMetadata({ slug, siteConfig });

@@ -44,6 +44,22 @@ test("shows a new concert to the first visitor after revalidation", async ({ req
   expect(firstVisit.headers()["cache-control"]).toContain("s-maxage=3600");
 });
 
+for (const path of ["/concerten/voorjaarsconcert", "/contact"]) {
+  test(`serves ${path} from the cache after the first visit`, async ({ request }) => {
+    expect((await request.get(path)).status()).toBe(200);
+
+    const secondVisit = await request.get(path);
+    expect(secondVisit.status()).toBe(200);
+    expect(secondVisit.headers()["x-nextjs-cache"]).toBe("HIT");
+    expect(secondVisit.headers()["cache-control"]).toContain("s-maxage=3600");
+  });
+}
+
+test("answers an unknown concert or page with a 404", async ({ request }) => {
+  expect((await request.get("/concerten/bestaat-niet")).status()).toBe(404);
+  expect((await request.get("/bestaat-niet")).status()).toBe(404);
+});
+
 test("refuses to revalidate without the secret", async ({ request }) => {
   const withoutSecret = await request.post("/api/revalidate");
   expect(withoutSecret.status()).toBe(401);

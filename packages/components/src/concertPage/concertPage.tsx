@@ -27,12 +27,14 @@ export interface Props {
 }
 
 export const ConcertPage = async ({ slug, siteConfig }: Props) => {
-  const [{ data: concert }, { metadata }, allConcerts] = await Promise.all([
+  const [{ data: concert, error }, { metadata }, allConcerts] = await Promise.all([
     getConcertPage({ slug }),
     getSiteMetadata(),
     getAllConcerts(),
   ]);
   const t = await getTranslations("ConcertPage");
+  // Not a 404 when the CMS can't be reached: Next.js would cache it over the last good page.
+  if (!concert && error) throw new Error(`Loading concert ${slug} failed`, { cause: error });
   if (!concert) return notFound();
   const currentTime = now();
   /* Show a location item without a date only while its date is still to follow. */

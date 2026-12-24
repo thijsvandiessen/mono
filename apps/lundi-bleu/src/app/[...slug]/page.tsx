@@ -8,6 +8,12 @@ interface PageProps {
   searchParams: Promise<{ [key: string]: string[] | undefined }>;
 }
 
+/*
+ * Without this function Next.js renders the page again on every visit. The empty
+ * list renders each page on its first visit and then serves it from the cache.
+ */
+export const generateStaticParams = () => [];
+
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   const { data } = await getPageSeo({ slug: slug.join("/") });
