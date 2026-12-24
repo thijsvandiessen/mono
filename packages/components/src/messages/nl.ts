@@ -20,6 +20,7 @@ export const nl = {
   ConcertPoster: {
     alt: "Poster van {title}",
     date: "{date} – {time} uur",
+    sound: "Geluid van de snaren",
   },
   ConcertsPage: {
     upcoming: "Aankomende concerten",

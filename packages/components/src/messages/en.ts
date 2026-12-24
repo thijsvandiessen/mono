@@ -18,6 +18,7 @@ export const en: Messages = {
   ConcertPoster: {
     alt: "Poster for {title}",
     date: "{date} – {time}",
+    sound: "Sound of the strings",
   },
   ConcertsPage: {
     upcoming: "Upcoming concerts",

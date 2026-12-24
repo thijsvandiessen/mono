@@ -14,6 +14,17 @@ test.describe("generated poster", () => {
     expect(response.status()).toBe(404);
   });
 
+  test("switches the sound of the strings on and off", async ({ page }) => {
+    await page.goto("/concerten/voorjaarsconcert");
+
+    const sound = page.getByRole("button", { name: "Geluid van de snaren" });
+    await expect(sound).toHaveAttribute("aria-pressed", "false");
+    await sound.click();
+    await expect(sound).toHaveAttribute("aria-pressed", "true");
+    await sound.click();
+    await expect(sound).toHaveAttribute("aria-pressed", "false");
+  });
+
   test("shows the poster and describes it to search engines", async ({ page }) => {
     await page.goto("/concerten/voorjaarsconcert");
 

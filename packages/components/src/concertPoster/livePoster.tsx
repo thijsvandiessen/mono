@@ -1,7 +1,9 @@
 "use client";
 
-import { type PointerEvent, type ReactNode, useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
+import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
+import { SoundOff, SoundOn } from "../icons/index.js";
 import {
   type PosterSpec,
   atRest,
@@ -13,6 +15,7 @@ import {
   stringCount,
   stringY,
 } from "./drawPoster.js";
+import { type Orchestra, createOrchestra } from "./orchestra.js";
 
 import styles from "./styles.module.css";
 
@@ -44,6 +47,11 @@ interface Strings {
   strum: () => void;
 }
 
+interface Sound {
+  context: AudioContext;
+  orchestra: Orchestra;
+}
+
 const createLayer = (draw: (ctx: CanvasRenderingContext2D) => void, scale: number) => {
   const layer = document.createElement("canvas");
   layer.width = posterWidth * scale;
@@ -61,6 +69,21 @@ export const LivePoster = ({ spec, children }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stringsRef = useRef<Strings | null>(null);
   const pointerRef = useRef<Point | null>(null);
+  const soundRef = useRef<Sound | null>(null);
+  /* The orchestra while the sound is on. A ref, so switching it does not restart the animation. */
+  const audibleRef = useRef<Orchestra | null>(null);
+  const [isReady, setIsReady] = useState(false);
+  const [isAudible, setIsAudible] = useState(false);
+  const t = useTranslations("ConcertPoster");
+
+  useEffect(
+    () => () => {
+      soundRef.current?.context.close().catch(() => undefined);
+      soundRef.current = null;
+      audibleRef.current = null;
+    },
+    [],
+  );
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -89,6 +112,7 @@ export const LivePoster = ({ spec, children }: Props) => {
       let previous: number | undefined;
       let strumTime = 0;
       let strummed = stringCount;
+      let isStrumAudible = false;
 
       const draw = (timestamp: number) => {
         const elapsed = Math.min(0.1, (timestamp - (previous ?? timestamp)) / 1000);
@@ -102,6 +126,7 @@ export const LivePoster = ({ spec, children }: Props) => {
         strumTime += elapsed;
         while (strummed < stringCount && strumTime >= strummed * strumInterval) {
           motions[strummed] = { ...atRest, energy: strumEnergy };
+          if (isStrumAudible) audibleRef.current?.play(strummed, strumEnergy);
           strummed += 1;
         }
 
@@ -122,7 +147,8 @@ export const LivePoster = ({ spec, children }: Props) => {
         if (!frame) frame = requestAnimationFrame(draw);
       };
 
-      const strum = () => {
+      const startStrum = (withSound: boolean) => {
+        isStrumAudible = withSound;
         strummed = 0;
         strumTime = 0;
         animate();
@@ -136,17 +162,20 @@ export const LivePoster = ({ spec, children }: Props) => {
         motions = motions.map((motion, i) => {
           if (stringY(i) < top || stringY(i) > bottom) return motion;
           isHit = true;
+          audibleRef.current?.play(i, 1);
           return { energy: 1, age: 0, position: to.x / posterWidth, direction };
         });
         if (isHit) animate();
       };
 
-      stringsRef.current = { pluck, strum };
+      stringsRef.current = { pluck, strum: () => startStrum(true) };
+      setIsReady(true);
 
       // A strum each time the poster comes into view shows that the strings can move.
+      // It is silent: sound only follows something the visitor does.
       observer = new IntersectionObserver(
         (entries) => {
-          if (entries.at(-1)?.isIntersecting) strum();
+          if (entries.at(-1)?.isIntersecting) startStrum(false);
         },
         { threshold: 0.4 },
       );
@@ -178,6 +207,26 @@ export const LivePoster = ({ spec, children }: Props) => {
 
   const handleClick = () => stringsRef.current?.strum();
 
+  const handleSoundClick = () => {
+    const next = !isAudible;
+    setIsAudible(next);
+
+    // Browsers only allow sound that starts with a click, so nothing is created before.
+    if (next && !soundRef.current) {
+      const context = new AudioContext();
+      soundRef.current = { context, orchestra: createOrchestra(context) };
+    }
+    const sound = soundRef.current;
+    if (!sound) return;
+    audibleRef.current = next ? sound.orchestra : null;
+    sound.orchestra.volume.setTargetAtTime(next ? 1 : 0, sound.context.currentTime, 0.05);
+    if (!next) return;
+    sound.context
+      .resume()
+      .then(() => stringsRef.current?.strum())
+      .catch((error: unknown) => console.error("Playing the strings failed", error));
+  };
+
   const handlePointerLeave = () => {
     pointerRef.current = null;
   };
@@ -193,6 +242,18 @@ export const LivePoster = ({ spec, children }: Props) => {
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       />
+      {isReady && (
+        <button
+          type="button"
+          className={styles.sound}
+          aria-label={t("sound")}
+          aria-pressed={isAudible}
+          title={t("sound")}
+          onClick={handleSoundClick}
+        >
+          {isAudible ? <SoundOn /> : <SoundOff />}
+        </button>
+      )}
     </div>
   );
 };
