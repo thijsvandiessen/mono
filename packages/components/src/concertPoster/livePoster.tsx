@@ -149,6 +149,7 @@ export const LivePoster = ({ spec, children }: Props) => {
 
       const startStrum = (withSound: boolean) => {
         isStrumAudible = withSound;
+        if (withSound) audibleRef.current?.nextChord();
         strummed = 0;
         strumTime = 0;
         animate();
