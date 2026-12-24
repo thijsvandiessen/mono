@@ -28,6 +28,8 @@ export interface SitePoster {
   brand: string[];
   /** The season of the concert decides the palette. */
   palettes: Record<Season, PosterPalette>;
+  /** Words in a title that tell the season of a concert without a date, in lower case. */
+  seasonWords?: Partial<Record<Season, string[]>>;
 }
 
 /** Throws on a colour the poster can't draw, so a typo stops the build. */

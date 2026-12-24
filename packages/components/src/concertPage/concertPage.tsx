@@ -64,6 +64,8 @@ export const ConcertPage = async ({ slug, siteConfig }: Props) => {
       <div
         className={classNames(styles.container, {
           [`${styles.noGrid}`]: !data.image?.url,
+          // Without an agenda beside it, the poster goes above the text.
+          [`${styles.centered}`]: data.image?.url && data.locations.length === 0,
         })}
       >
         <aside className={styles.sidebar}>

@@ -1,8 +1,8 @@
 import type { Concert, Location } from "@mono/data";
-import type { Season, SiteConfig } from "@mono/site-config";
+import type { Season, SiteConfig, SitePoster } from "@mono/site-config";
 import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 
-import { type PosterSpec, posterHeight, posterWidth } from "./drawPoster.js";
+import { type PosterSpec, createRandom, posterHeight, posterWidth } from "./drawPoster.js";
 import { moonPhase } from "./moonPhase.js";
 
 /** The part of the site config a poster is made from. */
@@ -19,6 +19,26 @@ export const seasonOf = (date: Date, timeZone: string): Season => {
   if (month <= 2 || month === 12) return "winter";
   if (month <= 5) return "spring";
   return month <= 8 ? "summer" : "autumn";
+};
+
+const seasons: Season[] = ["winter", "spring", "summer", "autumn"];
+
+/**
+ * The season and moon of a concert without a date. The title can tell the
+ * season; the rest is picked by the seed, so such posters differ from each other.
+ */
+export const undatedLook = (
+  title: string,
+  seed: string,
+  seasonWords: SitePoster["seasonWords"] = {},
+): { season: Season; phase: number } => {
+  const random = createRandom(`${seed}-look`);
+  const picked = seasons[Math.floor(random() * seasons.length)] ?? "winter";
+  const named = seasons.find((season) =>
+    seasonWords[season]?.some((word) => title.toLowerCase().includes(word)),
+  );
+  // Not too close to a new moon, which would leave nothing to see.
+  return { season: named ?? picked, phase: 0.15 + random() * 0.7 };
 };
 
 const venueOf = ({ title, address }: Location) =>
@@ -44,6 +64,9 @@ export const getPosterSpec = async (
     })
     .toSorted((a, b) => a.start.getTime() - b.start.getTime());
   const first = dated[0]?.start;
+  const { season, phase } = first
+    ? { season: seasonOf(first, timeZone), phase: moonPhase(first) }
+    : undatedLook(concert.title, concert.url, poster.seasonWords);
 
   return {
     kicker: poster.kicker,
@@ -61,8 +84,8 @@ export const getPosterSpec = async (
       }),
       ...(venue && dated.length <= maxDatesWithVenue ? { venue } : {}),
     })),
-    palette: poster.palettes[first ? seasonOf(first, timeZone) : "winter"],
-    phase: first ? moonPhase(first) : 0.5,
+    palette: poster.palettes[season],
+    phase,
     seed: concert.url,
   };
 };

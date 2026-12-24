@@ -30,6 +30,12 @@ export const siteConfig = defineSiteConfig({
   poster: {
     kicker: "Strijkorkest",
     brand: ["Lundi", "Bleu"],
+    seasonWords: {
+      winter: ["winter", "nieuwjaar"],
+      spring: ["voorjaar", "lente"],
+      summer: ["zomer"],
+      autumn: ["najaar", "herfst"],
+    },
     palettes: {
       // Blue Monday 2025
       winter: {

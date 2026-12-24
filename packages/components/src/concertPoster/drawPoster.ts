@@ -64,14 +64,46 @@ export const createRandom = (seed: string) => {
   };
 };
 
-const withAlpha = (color: string, alpha: number) =>
-  `rgba(${parseColor(color).map(Math.round).join(", ")}, ${alpha})`;
+type Rgb = ReturnType<typeof parseColor>;
+
+const withAlpha = (color: string | Rgb, alpha: number) => {
+  const rgb = typeof color === "string" ? parseColor(color) : color;
+  return `rgba(${rgb.map(Math.round).join(", ")}, ${alpha})`;
+};
+
+/**
+ * Turns a colour on the colour wheel, with the formula of the CSS `hue-rotate`
+ * filter. It keeps the brightness, so text on it stays as readable as it was.
+ */
+export const rotateHue = ([r, g, b]: Rgb, degrees: number): Rgb => {
+  const cos = Math.cos((degrees * Math.PI) / 180);
+  const sin = Math.sin((degrees * Math.PI) / 180);
+  const luma = 0.213 * r + 0.715 * g + 0.072 * b;
+  const channels = [
+    luma + cos * (r - luma) + sin * (-0.213 * r - 0.715 * g + 0.928 * b),
+    luma + cos * (g - luma) + sin * (0.143 * r + 0.14 * g - 0.283 * b),
+    luma + cos * (b - luma) + sin * (-0.787 * r + 0.715 * g + 0.072 * b),
+  ];
+  return channels.map((channel) => Math.min(255, Math.max(0, channel))) as Rgb;
+};
+
+/** How far the colours of one concert can be from the palette of its season, in degrees. */
+const maxHueShift = 26;
+/** How far one colour can be from the others. */
+const maxGlowShift = 12;
 
 export const drawBackground = (ctx: CanvasRenderingContext2D, { palette, seed }: PosterSpec) => {
   const random = createRandom(`${seed}-background`);
-  const jitter = () => (random() - 0.5) * 260;
+  const jitter = () => (random() - 0.5) * 420;
+  // Mirrored for half of the concerts, so two of the same season differ.
+  const isMirrored = random() < 0.5;
 
-  ctx.fillStyle = palette.background;
+  // Every concert has its own shade of the season.
+  const hueShift = (random() * 2 - 1) * maxHueShift;
+  const shade = (color: string) =>
+    rotateHue(parseColor(color), hueShift + (random() * 2 - 1) * maxGlowShift);
+
+  ctx.fillStyle = withAlpha(shade(palette.background), 1);
   ctx.fillRect(0, 0, posterWidth, posterHeight);
 
   const corners = [
@@ -81,9 +113,9 @@ export const drawBackground = (ctx: CanvasRenderingContext2D, { palette, seed }:
     [900, 1300],
   ] as const;
   corners.forEach(([left, top], index) => {
-    const [x, y] = [left + jitter(), top + jitter()];
+    const [x, y] = [(isMirrored ? posterWidth - left : left) + jitter(), top + jitter()];
     const glow = ctx.createRadialGradient(x, y, 0, x, y, 860);
-    const color = palette.glows[index] ?? palette.background;
+    const color = shade(palette.glows[index] ?? palette.background);
     // Eased stops: a linear fade shows a visible edge.
     for (const stop of [0, 0.2, 0.4, 0.6, 0.8, 1]) {
       glow.addColorStop(stop, withAlpha(color, Math.cos((stop * Math.PI) / 2) ** 2));
@@ -161,7 +193,7 @@ export const drawMoon = (
   ctx.fillRect(0, moon.y - 430, posterWidth, 860);
 
   ctx.lineWidth = 1;
-  ctx.strokeStyle = withAlpha(palette.moon, 0.2);
+  ctx.strokeStyle = withAlpha(palette.moon, 0.32);
   drawStrings();
 
   ctx.save();

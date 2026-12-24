@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
 
-import { atRest, balanceLines, bendAt, createRandom, litSpan, moon } from "./drawPoster.js";
+import {
+  atRest,
+  balanceLines,
+  bendAt,
+  createRandom,
+  litSpan,
+  moon,
+  rotateHue,
+} from "./drawPoster.js";
 import { moonPhase } from "./moonPhase.js";
-import { seasonOf } from "./posterSpec.js";
+import { seasonOf, undatedLook } from "./posterSpec.js";
 
 /** Distance between two phases on the circle, in days. */
 const daysApart = (a: number, b: number) => {
@@ -71,6 +79,34 @@ describe("seasonOf", () => {
     ["2027-02-28T23:30:00Z", "spring"],
   ])("puts %s in %s", (date, season) => {
     expect(seasonOf(new Date(date), "Europe/Amsterdam")).toBe(season);
+  });
+});
+
+const luma = ([r, g, b]: [number, number, number]) => 0.213 * r + 0.715 * g + 0.072 * b;
+
+describe("rotateHue", () => {
+  it("changes the colour, but not its brightness", () => {
+    const rotated = rotateHue([200, 120, 100], 20);
+    expect(rotated.map(Math.round)).not.toEqual([200, 120, 100]);
+    expect(luma(rotated)).toBeCloseTo(luma([200, 120, 100]), 0);
+  });
+
+  it("leaves a colour alone without a turn", () => {
+    expect(rotateHue([200, 120, 100], 0).map(Math.round)).toEqual([200, 120, 100]);
+  });
+});
+
+describe("undatedLook", () => {
+  it("reads the season from the title", () => {
+    const words = { autumn: ["najaar"] };
+    expect(undatedLook("Najaarsconcerten 2021", "/a", words).season).toBe("autumn");
+  });
+
+  it("differs per concert, but not per visit", () => {
+    const looks = ["/a", "/b", "/c", "/d", "/e", "/f"].map((seed) => undatedLook("Concert", seed));
+    expect(new Set(looks.map(({ phase }) => phase)).size).toBe(looks.length);
+    expect(new Set(looks.map(({ season }) => season)).size).toBeGreaterThan(1);
+    expect(undatedLook("Concert", "/a")).toEqual(looks[0]);
   });
 });
 

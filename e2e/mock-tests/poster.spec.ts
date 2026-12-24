@@ -22,6 +22,18 @@ test.describe("generated poster", () => {
     await expect(page.getByRole("img", { name: "Poster van Winterconcert" })).toBeVisible();
   });
 
+  test("centres the poster of a concert without dates above its text", async ({ page }) => {
+    await page.goto("/concerten/paasconcert");
+
+    const poster = await page.getByRole("img", { name: "Poster van Paasconcert" }).boundingBox();
+    const text = await page.getByText("Werken van Bach.").boundingBox();
+    const width = page.viewportSize()?.width ?? 0;
+    if (!poster || !text) throw new Error("The poster and the text should be visible");
+
+    expect(Math.abs(poster.x + poster.width / 2 - width / 2)).toBeLessThan(2);
+    expect(text.y).toBeGreaterThan(poster.y + poster.height);
+  });
+
   test("switches the sound of the strings on and off", async ({ page }) => {
     await page.goto("/concerten/voorjaarsconcert");
 
