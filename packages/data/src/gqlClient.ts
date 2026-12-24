@@ -10,6 +10,7 @@ import { retryExchangeOptions } from "./retryExchange.js";
 /*
  * How long a page stays cached, in seconds: 48 hours. A change in the CMS shows
  * sooner, as the DatoCMS webhook marks everything with the tag below as stale.
+ * Lundi Bleu also does that every night, so there this is only a safety net.
  */
 const revalidate = 48 * 60 * 60;
 

@@ -60,6 +60,29 @@ test("answers an unknown concert or page with a 404", async ({ request }) => {
   expect((await request.get("/bestaat-niet")).status()).toBe(404);
 });
 
+test("refreshes every page at night, before anyone visits it", async ({ request }, { config }) => {
+  const { mockUrl, revalidateSecret } = config.metadata;
+  const id = Date.now();
+  const title = `Nachtconcert ${id}`;
+  const slug = `nachtconcert-${id}`;
+  await request.post(`${mockUrl}publish-concert`, { data: { title, slug } });
+
+  const nightly = () =>
+    request.get("/api/nightly-refresh", {
+      headers: { Authorization: `Bearer ${revalidateSecret}` },
+    });
+  expect((await nightly()).status()).toBe(200);
+  await waitForWarmUp();
+
+  const agenda = await request.get("/concerten");
+  expect((await agenda.text()).includes(title)).toBe(true);
+  expect(agenda.headers()["x-nextjs-cache"]).toBe("HIT");
+
+  // No test visits this page, so only the refresh can have put it in the cache.
+  const unvisited = await request.get("/concerten/paasconcert");
+  expect(unvisited.headers()["x-nextjs-cache"]).toBe("HIT");
+});
+
 test("refuses to revalidate without the secret", async ({ request }) => {
   const withoutSecret = await request.post("/api/revalidate");
   expect(withoutSecret.status()).toBe(401);
@@ -68,6 +91,7 @@ test("refuses to revalidate without the secret", async ({ request }) => {
     headers: { Authorization: "Bearer wrong" },
   });
   expect(wrongSecret.status()).toBe(401);
+  expect((await request.get("/api/nightly-refresh")).status()).toBe(401);
 
   // Opening the URL in a browser must not clear the cache.
   expect((await request.get("/api/revalidate")).status()).toBe(405);
