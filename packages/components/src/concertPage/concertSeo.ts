@@ -8,6 +8,8 @@ import {
 import { now as currentTime } from "@mono/utils";
 import { getFormatter, getTranslations } from "next-intl/server";
 
+import { type PosterConfig, withPoster } from "../concertPoster/index.js";
+
 /**
  * The date a concert is best described by: the next one still to come, or the
  * last one played when every date has passed.
@@ -61,16 +63,17 @@ export const getConcertDescription = async (
 export const getConcertMetadata = async ({
   slug,
   locale,
+  siteConfig = {},
 }: {
   slug: string;
+  /** Draws a poster for a concert without one, when the site has poster settings. */
+  siteConfig?: PosterConfig;
   /** `og:locale` when the CMS sets none. Defaults to the site's content language. */
   locale?: string;
 }) => {
-  const [{ data: concert }, { metadata }] = await Promise.all([
-    getConcertPage({ slug }),
-    getSiteMetadata(),
-  ]);
+  const [{ data }, { metadata }] = await Promise.all([getConcertPage({ slug }), getSiteMetadata()]);
 
+  const concert = data ? await withPoster(data, siteConfig) : undefined;
   const description = concert
     ? await getConcertDescription(concert, metadata.title, currentTime())
     : undefined;
@@ -78,6 +81,6 @@ export const getConcertMetadata = async ({
     ? { url: concert.image.url, width: concert.image.width, height: concert.image.height }
     : undefined;
 
-  const { data } = await getConcertPageSeo({ slug, fallback: { description, image, locale } });
-  return data;
+  const seo = await getConcertPageSeo({ slug, fallback: { description, image, locale } });
+  return seo.data;
 };

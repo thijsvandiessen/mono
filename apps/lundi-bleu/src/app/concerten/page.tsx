@@ -3,6 +3,8 @@ import { getPageSeo } from "@mono/data";
 import { viewport } from "@mono/utils";
 import type { Metadata, Viewport } from "next";
 
+import { siteConfig } from "../../../site.config";
+
 const pageSlug = "concerten";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,6 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export const generateViewport = (): Viewport => viewport;
 
-const Page = () => <ConcertsPage archiveUrl="/concert-archief" />;
+const Page = () => <ConcertsPage archiveUrl="/concert-archief" siteConfig={siteConfig} />;
 
 export default Page;

@@ -9,6 +9,9 @@ interface Props {
 /** schema.org `MusicEvent` objects for every date of a concert. */
 export const concertEvents = ({ concert, description, siteMetadata }: Props) => {
   const base = siteMetadata.base_url || undefined;
+  // A generated poster has a path on this site instead of a full URL.
+  const imageUrl =
+    concert.image?.url && base ? new URL(concert.image.url, base).href : concert.image?.url;
   const performer = siteMetadata.title
     ? { "@type": "MusicGroup", name: siteMetadata.title, url: base }
     : undefined;
@@ -23,7 +26,7 @@ export const concertEvents = ({ concert, description, siteMetadata }: Props) => 
         name: concert.title,
         description,
         url: base ? new URL(concert.url, base).href : undefined,
-        image: concert.image?.url ? [concert.image.url] : undefined,
+        image: imageUrl ? [imageUrl] : undefined,
         startDate: location.startTime,
         // A concert is a one-night event: it ends on the day it starts.
         endDate: location.startTime?.slice(0, 10),

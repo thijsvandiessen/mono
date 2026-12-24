@@ -5,6 +5,12 @@ import classNames from "classnames";
 import { getTranslations } from "next-intl/server";
 
 import { ConcertListItem } from "../concertListItem/index.js";
+import {
+  LivePoster,
+  type PosterConfig,
+  getPosterSpec,
+  withPoster,
+} from "../concertPoster/index.js";
 import { concertsWithDateToFollow, withoutUnknownDates } from "../concertsPage/concertDates.js";
 import { getAllConcerts } from "../concertsPage/getAllConcerts.js";
 import { LocationDetail } from "../locationDetail/index.js";
@@ -16,9 +22,11 @@ import styles from "./styles.module.css";
 
 export interface Props {
   slug: string;
+  /** Draws a poster for a concert without one, when the site has poster settings. */
+  siteConfig?: PosterConfig;
 }
 
-export const ConcertPage = async ({ slug }: Props) => {
+export const ConcertPage = async ({ slug, siteConfig }: Props) => {
   const [{ data: concert }, { metadata }, allConcerts] = await Promise.all([
     getConcertPage({ slug }),
     getSiteMetadata(),
@@ -28,10 +36,24 @@ export const ConcertPage = async ({ slug }: Props) => {
   if (!concert) return notFound();
   const currentTime = now();
   /* Show a location item without a date only while its date is still to follow. */
-  const data = concertsWithDateToFollow(allConcerts, currentTime).has(concert.id)
+  const visible = concertsWithDateToFollow(allConcerts, currentTime).has(concert.id)
     ? concert
     : withoutUnknownDates(concert);
+  const posterSpec =
+    siteConfig && !visible.image?.url ? await getPosterSpec(visible, siteConfig) : undefined;
+  const data = posterSpec && siteConfig ? await withPoster(visible, siteConfig) : visible;
   const description = await getConcertDescription(data, metadata.title, currentTime);
+
+  const image = data.image?.url && (
+    <Image
+      className={classNames(styles.image)}
+      src={data.image.url}
+      alt={data.image.description}
+      width={data.image.width ?? 100}
+      height={data.image.height ?? 100}
+      loading="eager"
+    />
+  );
 
   return (
     <article className={styles.root}>
@@ -42,20 +64,21 @@ export const ConcertPage = async ({ slug }: Props) => {
       <div
         className={classNames(styles.container, {
           [`${styles.noGrid}`]: !data.image?.url,
+          // Without an agenda beside it, the poster goes above the text.
+          [`${styles.centered}`]: data.image?.url && data.locations.length === 0,
         })}
       >
         <aside className={styles.sidebar}>
           <div className={styles.sidebarContent}>
-            {data.image?.url && (
+            {image && (
               <div className={classNames(styles.imageContainer)}>
-                <Image
-                  className={classNames(styles.image)}
-                  src={data.image.url}
-                  alt={data.image.description}
-                  width={data.image.width ?? 100}
-                  height={data.image.height ?? 100}
-                  loading="eager"
-                />
+                {posterSpec ? (
+                  <LivePoster key={posterSpec.seed} spec={posterSpec}>
+                    {image}
+                  </LivePoster>
+                ) : (
+                  image
+                )}
               </div>
             )}
           </div>
