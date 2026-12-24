@@ -28,11 +28,30 @@ export const stringY = (index: number) => moon.y - moon.radius + stringGap * (in
 /** How a string moves on top of its resting shape. `energy` is 0 for a string at rest. */
 export interface StringMotion {
   energy: number;
-  /** Seconds. */
-  time: number;
+  /** Seconds since the string was plucked. */
+  age: number;
+  /** Where it was plucked, from 0 (left) to 1 (right): it bends most there. */
+  position: number;
+  /** 1 when it was pulled down, -1 when it was pulled up. */
+  direction: number;
 }
 
-const atRest: StringMotion = { energy: 0, time: 0 };
+export const atRest: StringMotion = { energy: 0, age: 0, position: 0.5, direction: 1 };
+
+/** How far a string that has just been plucked bends. */
+const maxBend = 52;
+/** Swings per second: slow enough to follow with the eye. */
+const swingRate = 2.4;
+
+/** How far a string is from its resting place at `x`. It is fixed at both sides of the poster. */
+export const bendAt = (x: number, { energy, age, position, direction }: StringMotion): number => {
+  if (!energy) return 0;
+  const peak = Math.min(0.9, Math.max(0.1, position));
+  // Moves the top of the sine from the middle to where the string was plucked.
+  const u = (x / posterWidth) ** (Math.log(0.5) / Math.log(peak));
+  const swing = Math.cos(2 * Math.PI * swingRate * age);
+  return maxBend * energy * direction * swing * Math.sin(Math.PI * u);
+};
 
 /** A small seeded random generator (mulberry32 over an FNV-1a hash). */
 export const createRandom = (seed: string) => {
@@ -98,26 +117,30 @@ const drawString = (
   ctx: CanvasRenderingContext2D,
   index: number,
   harmonic: number,
-  { energy, time }: StringMotion,
+  motion: StringMotion,
 ) => {
   const y = stringY(index);
   const edge = Math.sqrt(moon.radius ** 2 - (y - moon.y) ** 2);
-  const amplitude = stringGap * (0.85 + energy * 1.4);
+  const amplitude = stringGap * (0.85 + motion.energy * 1.2);
   const copies = 7;
+  // A string at rest is straight outside the moon, so two points are enough there.
+  const outerSteps = motion.energy ? 16 : 1;
+  const lineTo = (x: number, offset = 0) => ctx.lineTo(x, y + offset + bendAt(x, motion));
 
   for (let copy = 0; copy < copies; copy += 1) {
-    const swing = Math.cos((copy / (copies - 1)) * Math.PI + energy * Math.sin(time * 38 + index));
+    const swing = Math.cos((copy / (copies - 1)) * Math.PI);
     ctx.beginPath();
     ctx.moveTo(0, y);
-    ctx.lineTo(moon.x - edge, y);
+    for (let step = 1; step <= outerSteps; step += 1) {
+      lineTo((step / outerSteps) * (moon.x - edge));
+    }
     for (let step = 1; step <= 72; step += 1) {
       const u = step / 72;
-      ctx.lineTo(
-        moon.x - edge + u * edge * 2,
-        y + Math.sin(u * Math.PI * harmonic) * amplitude * swing,
-      );
+      lineTo(moon.x - edge + u * edge * 2, Math.sin(u * Math.PI * harmonic) * amplitude * swing);
     }
-    ctx.lineTo(posterWidth, y);
+    for (let step = 1; step <= outerSteps; step += 1) {
+      lineTo(moon.x + edge + (step / outerSteps) * (posterWidth - moon.x - edge));
+    }
     ctx.stroke();
   }
 };

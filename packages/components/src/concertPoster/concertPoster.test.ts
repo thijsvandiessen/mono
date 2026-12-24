@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { balanceLines, createRandom, litSpan, moon } from "./drawPoster.js";
+import { atRest, balanceLines, bendAt, createRandom, litSpan, moon } from "./drawPoster.js";
 import { moonPhase } from "./moonPhase.js";
 import { seasonOf } from "./posterSpec.js";
 
@@ -40,6 +40,25 @@ describe("litSpan", () => {
     expect(round(0.25)).toEqual([0, r]);
     expect(round(0.5)).toEqual([-r, r]);
     expect(round(0.75)).toEqual([-r, 0]);
+  });
+});
+
+describe("bendAt", () => {
+  const plucked = { energy: 1, age: 0, position: 0.25, direction: 1 };
+
+  it("keeps a string at rest straight", () => {
+    expect(bendAt(500, atRest)).toBe(0);
+  });
+
+  it("bends a string most where it was plucked and not at its ends", () => {
+    expect(bendAt(250, plucked)).toBeGreaterThan(bendAt(150, plucked));
+    expect(bendAt(250, plucked)).toBeGreaterThan(bendAt(400, plucked));
+    expect(bendAt(0, plucked)).toBeCloseTo(0);
+    expect(bendAt(1000, plucked)).toBeCloseTo(0);
+  });
+
+  it("bends the way it was pulled", () => {
+    expect(bendAt(250, { ...plucked, direction: -1 })).toBe(-bendAt(250, plucked));
   });
 });
 
