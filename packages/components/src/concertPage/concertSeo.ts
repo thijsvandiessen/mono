@@ -67,7 +67,7 @@ export const getConcertMetadata = async ({
 }: {
   slug: string;
   /** Draws a poster for a concert without one, when the site has poster settings. */
-  siteConfig?: Pick<PosterConfig, "poster">;
+  siteConfig?: PosterConfig;
   /** `og:locale` when the CMS sets none. Defaults to the site's content language. */
   locale?: string;
 }) => {

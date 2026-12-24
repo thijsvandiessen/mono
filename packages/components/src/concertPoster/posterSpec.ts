@@ -5,8 +5,8 @@ import { getFormatter, getTimeZone, getTranslations } from "next-intl/server";
 import { type PosterSpec, posterHeight, posterWidth } from "./drawPoster.js";
 import { moonPhase } from "./moonPhase.js";
 
-/** The parts of the site config a poster is made from. */
-export type PosterConfig = Pick<SiteConfig, "poster" | "domain">;
+/** The part of the site config a poster is made from. */
+export type PosterConfig = Pick<SiteConfig, "poster">;
 
 /** More dates than this don't fit in the white box. */
 const maxDates = 4;
@@ -27,7 +27,7 @@ const venueOf = ({ title, address }: Location) =>
 /** What to draw for a concert, or nothing when the site has no poster settings. */
 export const getPosterSpec = async (
   concert: Concert,
-  { poster, domain }: PosterConfig,
+  { poster }: PosterConfig,
 ): Promise<PosterSpec | undefined> => {
   if (!poster) return;
 
@@ -61,7 +61,6 @@ export const getPosterSpec = async (
       }),
       ...(venue && dated.length <= maxDatesWithVenue ? { venue } : {}),
     })),
-    website: domain,
     palette: poster.palettes[first ? seasonOf(first, timeZone) : "winter"],
     phase: first ? moonPhase(first) : 0.5,
     seed: concert.url,
@@ -72,10 +71,7 @@ export const getPosterSpec = async (
  * Gives a concert without a poster the generated one, served by the site's
  * `concerten/[slug]/poster` route.
  */
-export const withPoster = async (
-  concert: Concert,
-  { poster }: Pick<PosterConfig, "poster">,
-): Promise<Concert> => {
+export const withPoster = async (concert: Concert, { poster }: PosterConfig): Promise<Concert> => {
   if (concert.image?.url || !poster) return concert;
   const t = await getTranslations("ConcertPoster");
   return {
@@ -90,3 +86,7 @@ export const withPoster = async (
     },
   };
 };
+
+/** `withPoster` for a list of concerts. */
+export const withPosters = (concerts: Concert[], siteConfig: PosterConfig = {}) =>
+  Promise.all(concerts.map((concert) => withPoster(concert, siteConfig)));

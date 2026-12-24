@@ -14,6 +14,14 @@ test.describe("generated poster", () => {
     expect(response.status()).toBe(404);
   });
 
+  test("shows the posters on the overview pages", async ({ page }) => {
+    await page.goto("/concerten");
+    await expect(page.getByRole("img", { name: "Poster van Voorjaarsconcert" })).toBeVisible();
+
+    await page.goto("/concert-archief");
+    await expect(page.getByRole("img", { name: "Poster van Winterconcert" })).toBeVisible();
+  });
+
   test("switches the sound of the strings on and off", async ({ page }) => {
     await page.goto("/concerten/voorjaarsconcert");
 

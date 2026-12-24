@@ -7,7 +7,6 @@ export interface PosterSpec {
   title: string;
   /** Lines in the white box. A concert without a date has none. */
   dates: { date: string; venue?: string }[];
-  website: string;
   palette: PosterPalette;
   /** See `moonPhase`. */
   phase: number;
@@ -19,7 +18,7 @@ export interface PosterSpec {
 export const posterWidth = 1000;
 export const posterHeight = 1414;
 
-export const moon = { x: 500, y: 850, radius: 215 };
+export const moon = { x: 500, y: 865, radius: 215 };
 export const stringCount = 21;
 
 const stringGap = (moon.radius * 2) / (stringCount + 1);
@@ -266,7 +265,8 @@ export const drawTexts = (ctx: CanvasRenderingContext2D, spec: PosterSpec, famil
   if (spec.dates.length > 0) {
     const rowHeight = spec.dates.some(({ venue }) => venue) ? 88 : 52;
     const height = spec.dates.length * rowHeight + 36;
-    const top = 1306 - height;
+    // As far from the bottom of the poster as from its sides.
+    const top = posterHeight - 90 - height;
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(90, top, 820, height);
     spec.dates.forEach(({ date, venue }, index) => {
@@ -279,8 +279,6 @@ export const drawTexts = (ctx: CanvasRenderingContext2D, spec: PosterSpec, famil
       drawText(ctx, venue, row + 74, fit(ctx, venue, venueStyle, 750));
     });
   }
-
-  drawText(ctx, spec.website.toUpperCase(), 1370, { ...caps, size: 36, color: "#ffffff" });
 };
 
 /**
