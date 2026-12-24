@@ -3,6 +3,7 @@ import { retryExchange } from "@urql/exchange-retry";
 import { cache } from "react";
 
 import cacheExchange from "./cacheExchange.js";
+import { fetchFromCms } from "./fetchFromCms.js";
 import { linkConfig } from "./linkConfig.js";
 import { retryExchangeOptions } from "./retryExchange.js";
 
@@ -22,6 +23,7 @@ const getClient = cache(
   () =>
     new Client({
       url: linkConfig.url,
+      fetch: fetchFromCms,
       exchanges: [
         cacheExchange,
         retryExchange(retryExchangeOptions),
