@@ -46,4 +46,16 @@ describe("Concert component", () => {
 
     expect(container).toMatchSnapshot();
   });
+
+  it("fails when the CMS can't be reached, so the last good page stays cached", async () => {
+    getPageMock.mockResolvedValue({ data: null, error: new Error("CMS is down") });
+
+    await expect(DefaultPage({ slug: "contact" })).rejects.toThrow("Loading page contact failed");
+  });
+
+  it("is not found when the CMS has no such page", async () => {
+    getPageMock.mockResolvedValue({ data: null, error: undefined });
+
+    await expect(DefaultPage({ slug: "unknown" })).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
 });

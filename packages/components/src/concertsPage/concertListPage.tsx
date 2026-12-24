@@ -14,7 +14,9 @@ interface Props extends ConcertsProps {
 
 /** A CMS page with a list of concerts between its header and the rest of its content. */
 export const ConcertListPage = async ({ slug, ...concertsProps }: Props) => {
-  const { data: pageData } = await getPage({ slug });
+  const { data: pageData, error } = await getPage({ slug });
+  // Next.js would cache the list without its header over the last good page.
+  if (!pageData && error) throw new Error(`Loading page ${slug} failed`, { cause: error });
 
   if (concertsProps.concerts.length === 0 && !pageData) return notFound();
 
