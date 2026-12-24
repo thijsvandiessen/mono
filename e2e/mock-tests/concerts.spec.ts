@@ -5,16 +5,24 @@ test.describe("concerts", () => {
     await page.goto("/concerten");
 
     await expect(page).toHaveTitle("Concerten | Lundi Bleu - Strijkorkest");
-    await expect(page.getByRole("link", { name: "Voorjaarsconcert" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Voorjaarsconcert", exact: true })).toBeVisible();
     await expect(page.getByRole("link", { name: "Winterconcert" })).toHaveCount(0);
   });
 
   test("lists a concert whose date is still to follow after the dated ones", async ({ page }) => {
     await page.goto("/concerten");
 
-    const titles = page.getByRole("heading", { level: 2 }).getByRole("link");
+    const titles = page.getByRole("heading", { level: 3 }).getByRole("link");
     await expect(titles).toHaveText(["Voorjaarsconcert", "Najaarsconcert"]);
     await expect(page.getByText("Datum volgt")).toBeVisible();
+  });
+
+  test("links every upcoming concert to its page", async ({ page }) => {
+    await page.goto("/concerten");
+
+    await page.getByRole("link", { name: "Bekijk concert: Voorjaarsconcert" }).click();
+
+    await expect(page).toHaveURL(/\/concerten\/voorjaarsconcert$/);
   });
 
   test("lists past concerts in the archive", async ({ page }) => {
@@ -40,7 +48,7 @@ test.describe("concerts", () => {
   test("opens a concert detail page", async ({ page }) => {
     await page.goto("/concerten");
 
-    await page.getByRole("link", { name: "Voorjaarsconcert" }).click();
+    await page.getByRole("link", { name: "Voorjaarsconcert", exact: true }).click();
 
     await expect(page).toHaveURL(/\/concerten\/voorjaarsconcert$/);
     await expect(page).toHaveTitle("Voorjaarsconcert | Lundi Bleu - Strijkorkest");

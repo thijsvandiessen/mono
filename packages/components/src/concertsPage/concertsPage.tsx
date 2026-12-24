@@ -26,6 +26,7 @@ export const ConcertsPage = async ({ archiveUrl, siteConfig }: Props) => {
       slug="concerten"
       title={t("upcoming")}
       concerts={concerts}
+      variant="register"
       emptyMessage={t("noUpcoming")}
       footer={
         archiveUrl && (
