@@ -6,15 +6,6 @@ import { describe, expect, it, vi } from "vitest";
 import { renderWithIntl } from "../test-utils/renderWithIntl.js";
 import { DefaultPage, type Props } from "./defaultPage.js";
 
-vi.mock("../navigation/index.js", async () => {
-  const originalModule =
-    await vi.importActual<typeof import("../navigation/index.js")>("../navigation/index.js");
-  return {
-    ...originalModule,
-    Navigation: vi.fn(() => <div>[Navigation]</div>),
-  };
-});
-
 vi.mock("@mono/data", () => ({
   getPage: vi.fn(),
 }));

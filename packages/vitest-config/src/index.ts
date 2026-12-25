@@ -4,13 +4,12 @@ import react from "@vitejs/plugin-react";
 import { configDefaults, defineConfig, mergeConfig, type ViteUserConfig } from "vitest/config";
 
 /*
- * Every test file runs isolated, with its own module graph and environment.
- * A test must still leave no state behind for the next test: the configs
- * restore spies, stubbed globals and env before every test, `setup.ts` does
- * so again when a test file ends and reloads the workspace's modules for every
- * test file, and the setup files of the packages that render unmount React
- * Testing Library renders. Together they let test files share a worker; try it
- * with `pnpm test --no-isolate`.
+ * Test files share workers (`isolate: false`), which makes the run about twice
+ * as fast. A test must then leave no state behind: the configs restore spies,
+ * stubbed globals and env before every test, `setup.ts` does so again when a
+ * test file ends and reloads the workspace's modules for every test file, and
+ * the setup files of the packages that render unmount React Testing Library
+ * renders.
  */
 const base = (): ViteUserConfig =>
   defineConfig({
@@ -18,7 +17,7 @@ const base = (): ViteUserConfig =>
       environment: "node",
       exclude: [...configDefaults.exclude, "dist/**"],
       pool: "threads",
-      isolate: true,
+      isolate: false,
       restoreMocks: true,
       setupFiles: [fileURLToPath(new URL("./setup.ts", import.meta.url))],
       unstubEnvs: true,
