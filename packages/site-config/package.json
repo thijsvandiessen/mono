@@ -4,6 +4,7 @@
   "private": true,
   "description": "Typed per-site configuration for the white-label front end",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

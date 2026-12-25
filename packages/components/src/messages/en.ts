@@ -1,5 +1,10 @@
 import type { Messages } from "./nl.js";
 
+export const errorMessage: Messages["ErrorMessage"] = {
+  title: "Something went wrong!",
+  retry: "Try again",
+};
+
 /* English UI texts for @mono/components. */
 export const en: Messages = {
   Button: {
@@ -38,10 +43,7 @@ export const en: Messages = {
     title: "document",
     download: "Download document",
   },
-  ErrorMessage: {
-    title: "Something went wrong!",
-    retry: "Try again",
-  },
+  ErrorMessage: errorMessage,
   Footer: {
     navigation: "Navigation",
     followUs: "Follow us",

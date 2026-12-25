@@ -15,8 +15,7 @@ import {
   stringCount,
   stringY,
 } from "./drawPoster.js";
-import { type Orchestra, createOrchestra } from "./orchestra.js";
-import { songOf, songs } from "./songs.js";
+import type { Orchestra } from "./orchestra.js";
 
 import styles from "./styles.module.css";
 
@@ -53,8 +52,17 @@ interface Strings {
 
 interface Sound {
   context: AudioContext;
-  orchestra: Orchestra;
+  orchestra: Promise<Orchestra>;
 }
+
+/* Most visitors never turn the sound on, so its code is only loaded when they do. */
+const loadOrchestra = async (context: AudioContext, seed: string): Promise<Orchestra> => {
+  const [{ createOrchestra }, { songOf, songs }] = await Promise.all([
+    import("./orchestra.js"),
+    import("./songs.js"),
+  ]);
+  return createOrchestra(context, songs[songOf(seed)]);
+};
 
 const createLayer = (draw: (ctx: CanvasRenderingContext2D) => void, scale: number) => {
   const layer = document.createElement("canvas");
@@ -76,6 +84,8 @@ export const LivePoster = ({ spec, children }: Props) => {
   const soundRef = useRef<Sound | null>(null);
   /* The orchestra while the sound is on. A ref, so switching it does not restart the animation. */
   const audibleRef = useRef<Orchestra | null>(null);
+  /* What the visitor last chose, for when the sound is still loading. */
+  const wantsSoundRef = useRef(false);
   const [isReady, setIsReady] = useState(false);
   const [isAudible, setIsAudible] = useState(false);
   const t = useTranslations("ConcertPoster");
@@ -216,24 +226,37 @@ export const LivePoster = ({ spec, children }: Props) => {
 
   const handleClick = () => stringsRef.current?.strum();
 
+  const switchSound = async ({ context, orchestra: loading }: Sound, next: boolean) => {
+    const [orchestra] = await Promise.all([loading, next && context.resume()]);
+    // The visitor switched it again, or left, while the sound was loading.
+    if (wantsSoundRef.current !== next || soundRef.current?.context !== context) return;
+    audibleRef.current = next ? orchestra : null;
+    orchestra.volume.setTargetAtTime(next ? 1 : 0, context.currentTime, 0.05);
+    if (next) stringsRef.current?.strum();
+  };
+
   const handleSoundClick = () => {
     const next = !isAudible;
     setIsAudible(next);
+    wantsSoundRef.current = next;
 
     // Browsers only allow sound that starts with a click, so nothing is created before.
     if (next && !soundRef.current) {
       const context = new AudioContext();
-      soundRef.current = { context, orchestra: createOrchestra(context, songs[songOf(spec.seed)]) };
+      soundRef.current = { context, orchestra: loadOrchestra(context, spec.seed) };
     }
     const sound = soundRef.current;
     if (!sound) return;
-    audibleRef.current = next ? sound.orchestra : null;
-    sound.orchestra.volume.setTargetAtTime(next ? 1 : 0, sound.context.currentTime, 0.05);
-    if (!next) return;
-    sound.context
-      .resume()
-      .then(() => stringsRef.current?.strum())
-      .catch((error: unknown) => console.error("Playing the strings failed", error));
+    switchSound(sound, next).catch((error: unknown) => {
+      console.error("Playing the strings failed", error);
+      // Start over at the next click, as the code may load then.
+      if (soundRef.current !== sound) return;
+      soundRef.current = null;
+      audibleRef.current = null;
+      wantsSoundRef.current = false;
+      setIsAudible(false);
+      sound.context.close().catch(() => undefined);
+    });
   };
 
   const handlePointerLeave = () => {
