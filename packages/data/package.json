@@ -28,7 +28,7 @@
     "typecheck": "tsc -p tsconfig.tools.json && tsc -p tsconfig.test.json"
   },
   "dependencies": {
-    "@graphql-typed-document-node/core": "3.2.0",
+    "@graphql-typed-document-node/core": "3.3.0",
     "@mono/next-js": "workspace:*",
     "@mono/utils": "workspace:*",
     "@urql/core": "6.0.4",

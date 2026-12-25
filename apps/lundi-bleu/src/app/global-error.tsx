@@ -1,6 +1,6 @@
 "use client";
 
-import { ErrorMessage, messages } from "@mono/components";
+import { ErrorMessage, errorMessages } from "@mono/components";
 import { NextIntlClientProvider } from "next-intl";
 
 import { siteConfig } from "../../site.config";
@@ -11,7 +11,11 @@ export default function GlobalError({ error, reset }: { error: Error; reset: () 
   return (
     <html lang={languageTag}>
       <body>
-        <NextIntlClientProvider locale={locale} timeZone={timeZone} messages={messages[locale]}>
+        <NextIntlClientProvider
+          locale={locale}
+          timeZone={timeZone}
+          messages={errorMessages[locale]}
+        >
           <ErrorMessage reset={reset} error={error} />
         </NextIntlClientProvider>
       </body>

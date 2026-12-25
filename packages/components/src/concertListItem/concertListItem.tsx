@@ -1,10 +1,11 @@
 import type { Concert } from "@mono/data";
-import { Image, Link } from "@mono/next-js";
+import { Link } from "@mono/next-js";
 import { dateIsInThePast, formatDate, now as currentTime } from "@mono/utils";
 import classNames from "classnames";
 import { useLocale, useTimeZone, useTranslations } from "next-intl";
 
 import { ArrowRight } from "../icons/index.js";
+import { OptionalImage } from "../optionalImage/index.js";
 
 import styles from "./styles.module.css";
 
@@ -126,15 +127,14 @@ export const ConcertListItem = ({
         )}
 
         {showImage && data.image?.url && (
-          <div className={classNames(styles.imageContainer)}>
-            <Image
-              className={classNames(styles.image)}
-              src={data.image.url}
-              alt={data.image.description}
-              width={data.image.width ?? 100}
-              height={data.image.height ?? 100}
-            />
-          </div>
+          <OptionalImage
+            containerClassName={classNames(styles.imageContainer)}
+            className={classNames(styles.image)}
+            src={data.image.url}
+            alt={data.image.description}
+            width={data.image.width ?? 100}
+            height={data.image.height ?? 100}
+          />
         )}
       </div>
     </div>

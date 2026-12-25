@@ -5,3 +5,5 @@ export { Logo } from "./logo.jsx";
 export { Cross } from "./cross.jsx";
 export { Pdf } from "./pdf.jsx";
 export { Play } from "./play.jsx";
+export { SoundOn } from "./sound-on.jsx";
+export { SoundOff } from "./sound-off.jsx";

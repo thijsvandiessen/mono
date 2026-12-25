@@ -4,6 +4,7 @@
   "private": true,
   "description": "Typed per-site configuration for the white-label front end",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -21,7 +22,7 @@
     "@mono/typescript-config": "workspace:*",
     "@mono/vitest-config": "workspace:*",
     "@types/node": "26.6.11",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "typescript": "7.1.2",
     "vitest": "5.1.2"
   }

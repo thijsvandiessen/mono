@@ -1,5 +1,11 @@
 import type { Messages } from "./nl.js";
 
+export const errorMessage: Messages["ErrorMessage"] = {
+  title: "Something went wrong!",
+  retry: "Try again",
+  reference: "Error reference: {digest}",
+};
+
 /* English UI texts for @mono/components. */
 export const en: Messages = {
   Button: {
@@ -14,6 +20,11 @@ export const en: Messages = {
   },
   ConcertPage: {
     agenda: "Agenda",
+  },
+  ConcertPoster: {
+    alt: "Poster for {title}",
+    date: "{date} – {time}",
+    sound: "Sound of the strings",
   },
   ConcertsPage: {
     upcoming: "Upcoming concerts",
@@ -33,11 +44,7 @@ export const en: Messages = {
     title: "document",
     download: "Download document",
   },
-  ErrorMessage: {
-    title: "Something went wrong!",
-    retry: "Try again",
-    reference: "Error reference: {digest}",
-  },
+  ErrorMessage: errorMessage,
   Footer: {
     navigation: "Navigation",
     followUs: "Follow us",

@@ -157,3 +157,25 @@
     gap: 0;
   }
 }
+
+.centered {
+  @media screen and (min-width: 50rem) {
+    grid-template-areas:
+      "sidebar"
+      "main";
+    grid-template-columns: 1fr;
+
+    .sidebarContent {
+      position: static;
+    }
+
+    .imageContainer {
+      width: 20rem;
+      margin: 0 auto;
+    }
+
+    .content {
+      margin-left: 0;
+    }
+  }
+}

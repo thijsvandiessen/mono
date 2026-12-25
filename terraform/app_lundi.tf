@@ -22,5 +22,13 @@ module "lundi" {
       target    = local.env_targets
       sensitive = true
     },
+    # Vercel sends this with the cron job in apps/lundi-bleu/vercel.json. The job
+    # does the same as the webhook, so it uses the same secret.
+    {
+      key       = "CRON_SECRET"
+      value     = var.REVALIDATE_SECRET
+      target    = local.env_targets
+      sensitive = true
+    },
   ])
 }

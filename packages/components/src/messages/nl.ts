@@ -1,3 +1,10 @@
+/* Apart from the rest, so the global error page only ships these texts. */
+export const errorMessage = {
+  title: "Iets ging verkeerd!",
+  retry: "Probeer opnieuw",
+  reference: "Foutcode: {digest}",
+};
+
 /*
  * Dutch UI texts for @mono/components. `nl` is the reference catalog: every
  * other locale must provide the same keys (enforced by the `Messages` type).
@@ -17,6 +24,11 @@ export const nl = {
   ConcertPage: {
     agenda: "Agenda",
   },
+  ConcertPoster: {
+    alt: "Poster van {title}",
+    date: "{date} – {time} uur",
+    sound: "Geluid van de snaren",
+  },
   ConcertsPage: {
     upcoming: "Aankomende concerten",
     noUpcoming: "Er staan op dit moment geen concerten gepland. Kom binnenkort terug!",
@@ -35,11 +47,7 @@ export const nl = {
     title: "document",
     download: "Download document",
   },
-  ErrorMessage: {
-    title: "Iets ging verkeerd!",
-    retry: "Probeer opnieuw",
-    reference: "Foutcode: {digest}",
-  },
+  ErrorMessage: errorMessage,
   Footer: {
     navigation: "Navigatie",
     followUs: "Volg ons",

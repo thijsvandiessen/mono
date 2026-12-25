@@ -2,6 +2,7 @@
   "name": "@mono/next-js",
   "version": "1.0.0",
   "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -29,7 +30,7 @@
   "dependencies": {
     "@mono/site-config": "workspace:*",
     "@mono/utils": "workspace:*",
-    "next": "16.5.1",
+    "next": "16.5.3",
     "next-intl": "4.16.3",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -4,8 +4,16 @@ import { retryExchange } from "@urql/exchange-retry";
 import { cache } from "react";
 
 import cacheExchange from "./cacheExchange.js";
+import { fetchFromCms } from "./fetchFromCms.js";
 import { linkConfig } from "./linkConfig.js";
 import { retryExchangeOptions } from "./retryExchange.js";
+
+/*
+ * How long a page stays cached, in seconds: 48 hours. A change in the CMS shows
+ * sooner, as the DatoCMS webhook marks everything with the tag below as stale.
+ * Lundi Bleu also does that every night, so there this is only a safety net.
+ */
+const revalidate = 48 * 60 * 60;
 
 /*
  * One client, and so one graphcache, per page render. A client shared by the
@@ -17,6 +25,7 @@ const getClient = cache(
   () =>
     new Client({
       url: linkConfig.url,
+      fetch: fetchFromCms,
       exchanges: [
         cacheExchange,
         retryExchange(retryExchangeOptions),
@@ -30,7 +39,7 @@ const getClient = cache(
       fetchOptions: () => ({
         headers: linkConfig.headers,
         next: {
-          revalidate: 3600,
+          revalidate,
           tags: ["site-content"],
         },
       }),
