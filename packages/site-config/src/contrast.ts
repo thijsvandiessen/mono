@@ -108,7 +108,7 @@ interface ContrastPair {
 
 /**
  * Every text colour the components put on a theme colour. Keep this in step
- * with the component SCSS when a component pairs tokens differently.
+ * with the component CSS when a component pairs tokens differently.
  */
 export const contrastPairs = {
   "body-text": {

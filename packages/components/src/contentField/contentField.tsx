@@ -6,7 +6,7 @@ import { renderBlock } from "./renderBlock.jsx";
 import { renderInlineRecord } from "./renderInlineRecord.jsx";
 import { renderLinkToRecord } from "./renderLinkToRecord.jsx";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   data:

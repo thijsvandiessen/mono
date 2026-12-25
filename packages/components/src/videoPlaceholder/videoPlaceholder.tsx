@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 
 import { Play } from "../icons/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 type Props = {
   children: ReactNode;

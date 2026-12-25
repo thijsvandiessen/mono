@@ -7,7 +7,7 @@ import { upcomingConcerts } from "./concertDates.js";
 import { ConcertListPage } from "./concertListPage.jsx";
 import { getAllConcerts } from "./getAllConcerts.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export interface Props {
   /** Where the past concerts are listed; leave out when the site has no archive. */
