@@ -1,3 +1,9 @@
+/* Apart from the rest, so the global error page only ships these texts. */
+export const errorMessage = {
+  title: "Iets ging verkeerd!",
+  retry: "Probeer opnieuw",
+};
+
 /*
  * Dutch UI texts for @mono/components. `nl` is the reference catalog: every
  * other locale must provide the same keys (enforced by the `Messages` type).
@@ -40,10 +46,7 @@ export const nl = {
     title: "document",
     download: "Download document",
   },
-  ErrorMessage: {
-    title: "Iets ging verkeerd!",
-    retry: "Probeer opnieuw",
-  },
+  ErrorMessage: errorMessage,
   Footer: {
     navigation: "Navigatie",
     followUs: "Volg ons",

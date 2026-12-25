@@ -1,51 +1,41 @@
 "use client";
-import { GoogleMap, useJsApiLoader } from "@react-google-maps/api";
-import React, { useMemo } from "react";
+import React, { useEffect, useRef } from "react";
 
-import { initMap } from "./initMap.js";
+import { loadMap } from "./loadMap.js";
 import type { Props } from "./map.jsx";
 
 // Loaded lazily by `Map` once it scrolls into view, so this module and the
 // Google Maps script stay out of the initial bundle.
 const GoogleMapView = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) => {
-  const { isLoaded } = useJsApiLoader({
-    id,
-    googleMapsApiKey,
-  });
+  const ref = useRef<HTMLDivElement>(null);
+  const { lat, lng, title, description } = pin;
 
-  // Passed to the Map constructor, so it has to keep a stable identity.
-  const options = useMemo<google.maps.MapOptions>(
-    () => ({
-      mapId: mapId || "DEMO_MAP_ID",
-      mapTypeControl: false,
-    }),
-    [mapId],
-  );
+  useEffect(() => {
+    const container = ref.current;
+    if (!container) return;
+    // Each map gets its own element, as Google Maps can't be removed from one.
+    const element = document.createElement("div");
+    element.style.height = "100%";
+    container.append(element);
 
-  if (!isLoaded)
-    return (
-      <div
-        style={{
-          width: dimensions.width,
-          height: dimensions.height,
-          background: "lightgray",
-        }}
-      />
-    );
+    loadMap({
+      element,
+      pin: { lat, lng, title, description },
+      googleMapsApiKey,
+      mapId,
+    }).catch((error: unknown) => console.error("Loading Google Maps failed", error));
+
+    return () => element.remove();
+  }, [lat, lng, title, description, googleMapsApiKey, mapId]);
 
   return (
-    <GoogleMap
+    <div
       id={id}
-      mapContainerStyle={{
+      ref={ref}
+      style={{
         width: dimensions.width,
         height: dimensions.height,
-      }}
-      options={options}
-      zoom={14}
-      onLoad={(map) => initMap({ googleMap: map, pin })}
-      center={{
-        lat: pin.lat,
-        lng: pin.lng,
+        background: "lightgray",
       }}
     />
   );
