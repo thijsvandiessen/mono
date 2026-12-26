@@ -15,11 +15,17 @@
       "types": "./dist/config/index.d.ts",
       "import": "./dist/config/index.js",
       "default": "./dist/config/index.js"
+    },
+    "./instrumentation": {
+      "types": "./dist/instrumentation/index.d.ts",
+      "import": "./dist/instrumentation/index.js",
+      "default": "./dist/instrumentation/index.js"
     }
   },
   "scripts": {
     "build": "tsc",
-    "test": "vitest run -c ./vitest.config.ts"
+    "test": "vitest run -c ./vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.test.json"
   },
   "dependencies": {
     "@mono/site-config": "workspace:*",
@@ -31,6 +37,7 @@
   },
   "devDependencies": {
     "@mono/typescript-config": "workspace:*",
+    "@mono/vitest-config": "workspace:*",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "typescript": "7.1.2",

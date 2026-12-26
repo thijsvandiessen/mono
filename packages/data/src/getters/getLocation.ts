@@ -1,40 +1,20 @@
-import type { CombinedError } from "@urql/core";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
 import { locationFormatter } from "../formatters/index.js";
-import {
-  GetLocationDocument,
-  type GetLocationQuery,
-  type GetLocationQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { GetLocationDocument, type GetLocationQueryVariables } from "../generated/graphql.js";
 import type { Location } from "../types/location.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
-export const getLocation = async ({
-  id,
-}: GetLocationQueryVariables): Promise<
-  | {
-      data: Location | null;
-      error?: CombinedError;
-    }
-  | {
-      data: null;
-      error: unknown;
-    }
-> => {
-  try {
-    const { data, error } = await client.query<GetLocationQuery, GetLocationQueryVariables>(
-      GetLocationDocument,
-      {
-        id,
-      },
-    );
-
-    return {
-      data: data?.location ? locationFormatter(data.location) : null,
-      error,
-    };
-  } catch (error) {
-    if (error instanceof Error) console.log(error.message);
-    return { data: null, error };
-  }
-};
+export const getLocation = (
+  { id }: GetLocationQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<QueryResult<Location | null>> =>
+  runQuery(
+    GetLocationDocument,
+    { id },
+    {
+      format: (data) => (data?.location ? locationFormatter(data.location) : null),
+      fallback: null,
+      logger,
+    },
+  );

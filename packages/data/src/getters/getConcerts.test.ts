@@ -1,21 +1,13 @@
+import type { Logger } from "@mono/utils";
 import { describe, expect, it, vi } from "vitest";
 
 import { GetConcertDocument } from "../generated/graphql.js";
 import { client } from "../gqlClient.js";
 import { getConcerts } from "./getConcerts.js";
 
-vi.mock("../gqlClient.js", async () => {
-  const originalModule = await vi.importActual<typeof import("../gqlClient.js")>("../gqlClient.js");
-  return {
-    ...originalModule,
-    client: { query: vi.fn() },
-  };
-});
-
-const mockedQuery = vi.mocked(client.query);
 describe("getConcerts", () => {
   it("should return an object", async () => {
-    mockedQuery.mockResolvedValue({
+    vi.spyOn(client, "query").mockResolvedValue({
       data: {
         allConcerts: [
           {
@@ -56,7 +48,7 @@ describe("getConcerts", () => {
       hasNext: false,
     });
     const { data, error } = await getConcerts({ skip: 0, first: 1 });
-    expect(error).toBe(false);
+    expect(error).toBeUndefined();
     expect(data).toEqual([
       {
         id: "186234305",
@@ -76,11 +68,11 @@ describe("getConcerts", () => {
   });
 
   it("should return an error", async () => {
-    console.log = vi.fn();
-    mockedQuery.mockRejectedValue(new Error("error"));
-    const { data, error } = await getConcerts({ skip: 0, first: 1 });
+    const logger: Logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() };
+    vi.spyOn(client, "query").mockRejectedValue(new Error("error"));
+    const { data, error } = await getConcerts({ skip: 0, first: 1 }, { logger });
     expect(data).toEqual([]);
-    expect(error).toBe(true);
-    expect(console.log).toHaveBeenLastCalledWith("error");
+    expect(error).toBeInstanceOf(Error);
+    expect(logger.error).toHaveBeenLastCalledWith("error");
   });
 });

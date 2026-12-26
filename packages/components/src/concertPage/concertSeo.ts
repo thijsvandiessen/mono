@@ -71,7 +71,10 @@ export const getConcertMetadata = async ({
   /** `og:locale` when the CMS sets none. Defaults to the site's content language. */
   locale?: string;
 }) => {
-  const [{ data }, { metadata }] = await Promise.all([getConcertPage({ slug }), getSiteMetadata()]);
+  const [{ data }, { data: metadata }] = await Promise.all([
+    getConcertPage({ slug }),
+    getSiteMetadata(),
+  ]);
 
   const concert = data ? await withPoster(data, siteConfig) : undefined;
   const description = concert

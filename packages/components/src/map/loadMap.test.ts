@@ -59,9 +59,13 @@ describe("loadMap", () => {
   });
 
   it("shows a map around the pin and sets the loader's options once", async () => {
+    // loadMap remembers that it set the options, so load a copy no other test used.
+    vi.resetModules();
+    google.setOptions.mockClear();
+    const { loadMap: freshLoadMap } = await import("./loadMap.js");
     const element = attachedElement();
-    await load(element);
-    await load(attachedElement());
+    await freshLoadMap({ element, pin, googleMapsApiKey: "key" });
+    await freshLoadMap({ element: attachedElement(), pin, googleMapsApiKey: "key" });
 
     const position = { lat: pin.lat, lng: pin.lng };
     expect(google.setOptions).toHaveBeenCalledExactlyOnceWith({ key: "key" });

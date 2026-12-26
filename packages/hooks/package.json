@@ -16,7 +16,8 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "vitest run -c ./vitest.config.ts"
+    "test": "vitest run -c ./vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.test.json"
   },
   "dependencies": {
     "@mono/data": "workspace:*",
@@ -24,12 +25,12 @@
   },
   "devDependencies": {
     "@mono/typescript-config": "workspace:*",
+    "@mono/vitest-config": "workspace:*",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
     "@types/node": "26.6.11",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
     "happy-dom": "21.0.4",
     "typescript": "7.1.2",
     "vitest": "5.1.2"

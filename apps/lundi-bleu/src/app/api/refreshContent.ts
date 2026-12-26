@@ -1,6 +1,6 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 
-import { env } from "@mono/utils";
+import { env, logger } from "@mono/utils";
 import { revalidateTag } from "next/cache.js";
 import { type NextRequest, NextResponse, after } from "next/server.js";
 
@@ -15,7 +15,7 @@ const sha256 = (value: string) => createHash("sha256").update(value).digest();
 const isAuthorized = (request: NextRequest) => {
   const secret = env.revalidateSecret();
   if (!secret) {
-    console.error("REVALIDATE_SECRET is not set, so every revalidate request is refused");
+    logger.error("REVALIDATE_SECRET is not set, so every revalidate request is refused");
     return false;
   }
   // Hashed, as timingSafeEqual only compares values of the same length.
@@ -30,7 +30,7 @@ const getPaths = async () => {
     const paths = (await sitemap()).map(({ url }) => new URL(url).pathname);
     return [...new Set([...mainPages, ...paths])];
   } catch (error) {
-    console.error("Loading the list of pages to warm failed", error);
+    logger.error("Loading the list of pages to warm failed", error);
     return mainPages;
   }
 };
@@ -46,9 +46,9 @@ const warmPages = async (origin: string) => {
       const response = await fetch(new URL(path, origin), { cache: "no-store" });
       // Read to the end, so the connection is released.
       await response.arrayBuffer();
-      if (!response.ok) console.error(`Warming ${path} failed with status ${response.status}`);
+      if (!response.ok) logger.error(`Warming ${path} failed with status ${response.status}`);
     } catch (error) {
-      console.error(`Warming ${path} failed`, error);
+      logger.error(`Warming ${path} failed`, error);
     }
   }
 };

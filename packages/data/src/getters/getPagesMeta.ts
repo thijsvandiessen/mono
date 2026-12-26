@@ -1,26 +1,13 @@
-import {
-  GetPagesMetaDocument,
-  type GetPagesMetaQuery,
-  type GetPagesMetaQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
-export const getPagesMeta = async (): Promise<{
-  data: GetPagesMetaQuery["_allPagesMeta"] | null | undefined;
-  error?: unknown;
-}> => {
-  try {
-    const { data, error } = await client.query<GetPagesMetaQuery, GetPagesMetaQueryVariables>(
-      GetPagesMetaDocument,
-      {},
-    );
+import { GetPagesMetaDocument, type GetPagesMetaQuery } from "../generated/graphql.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
-    return {
-      data: data?._allPagesMeta ?? null,
-      error,
-    };
-  } catch (error) {
-    if (error instanceof Error) console.log(error.message);
-    return { data: null, error };
-  }
-};
+export const getPagesMeta = ({ logger = defaultLogger }: LoggerOptions = {}): Promise<
+  QueryResult<GetPagesMetaQuery["_allPagesMeta"] | null>
+> =>
+  runQuery(
+    GetPagesMetaDocument,
+    {},
+    { format: (data) => data?._allPagesMeta ?? null, fallback: null, logger },
+  );

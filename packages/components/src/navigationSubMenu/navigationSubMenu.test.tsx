@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import React from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -33,8 +33,6 @@ const renderMenu = () => {
 };
 
 describe("navigationSubMenu", () => {
-  afterEach(cleanup);
-
   it("should render a button", () => {
     const { container } = render(
       <NavigationSubMenu label="root label" item={JSON.stringify(mockData)} />,
