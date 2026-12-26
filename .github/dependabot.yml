@@ -10,8 +10,8 @@ updates:
       prefix: "fix"
       include: "scope"
     # Group related packages so they land in one PR. Groups only cover minor
-    # and patch updates; majors still get their own PR (and are not
-    # auto-merged).
+    # and patch updates, except for Storybook; other majors still get their own
+    # PR. Majors are not auto-merged.
     groups:
       react:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
@@ -19,9 +19,9 @@ updates:
       next:
         patterns: ["next", "@next/*"]
         update-types: ["minor", "patch"]
+      # Includes majors: Storybook's packages only work together on one version.
       storybook:
         patterns: ["storybook", "@storybook/*"]
-        update-types: ["minor", "patch"]
       codegen:
         patterns: ["@graphql-codegen/*", "@graphql-tools/*", "graphql"]
         update-types: ["minor", "patch"]
