@@ -31,7 +31,6 @@
     "@mono/data": "workspace:*",
     "@mono/hooks": "workspace:*",
     "@mono/next-js": "workspace:*",
-    "@mono/search-site": "workspace:*",
     "@mono/site-config": "workspace:*",
     "@mono/utils": "workspace:*",
     "classnames": "2.5.1",

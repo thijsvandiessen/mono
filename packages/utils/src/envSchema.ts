@@ -25,9 +25,6 @@ export const envSchema = z.object({
   NEXT_PUBLIC_CONTENT_LANGUAGE: optional(languageTag),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: optional(z.string()),
   NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: optional(z.string()),
-  ALGOLIA_APPLICATION_ID: optional(z.string()),
-  ALGOLIA_API_KEY: optional(z.string()),
-  ALGOLIA_INDEX_NAME: optional(z.string()),
   REVALIDATE_SECRET: optional(z.string().min(32, "Use at least 32 characters")),
 });
 

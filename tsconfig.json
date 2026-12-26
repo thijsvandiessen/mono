@@ -24,9 +24,6 @@
       "path": "./packages/next-js"
     },
     {
-      "path": "./packages/search-site"
-    },
-    {
       "path": "./packages/site-config"
     },
     {

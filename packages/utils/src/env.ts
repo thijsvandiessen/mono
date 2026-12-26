@@ -18,9 +18,6 @@ export const env = {
   contentLanguage: () => process.env.NEXT_PUBLIC_CONTENT_LANGUAGE,
   googleMapsApiKey: () => process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY,
   googleMapsMapId: () => process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID,
-  algoliaApplicationId: () => process.env.ALGOLIA_APPLICATION_ID,
-  algoliaApiKey: () => process.env.ALGOLIA_API_KEY,
-  algoliaIndexName: () => process.env.ALGOLIA_INDEX_NAME,
   /** Server only: the secret the DatoCMS webhook sends to the revalidate route. */
   revalidateSecret: () => process.env.REVALIDATE_SECRET,
 };
@@ -41,9 +38,6 @@ const readEnv = (): Record<keyof Env, string | undefined> => ({
   NEXT_PUBLIC_CONTENT_LANGUAGE: env.contentLanguage(),
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: env.googleMapsApiKey(),
   NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: env.googleMapsMapId(),
-  ALGOLIA_APPLICATION_ID: env.algoliaApplicationId(),
-  ALGOLIA_API_KEY: env.algoliaApiKey(),
-  ALGOLIA_INDEX_NAME: env.algoliaIndexName(),
   REVALIDATE_SECRET: env.revalidateSecret(),
 });
 

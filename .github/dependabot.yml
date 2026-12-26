@@ -28,9 +28,6 @@ updates:
       urql:
         patterns: ["urql", "@urql/*"]
         update-types: ["minor", "patch"]
-      search:
-        patterns: ["algoliasearch", "instantsearch.js", "react-instantsearch*"]
-        update-types: ["minor", "patch"]
       datocms:
         patterns: ["datocms*", "@datocms/*", "react-datocms"]
         update-types: ["minor", "patch"]
