@@ -1,37 +1,13 @@
-import type { CombinedError } from "@urql/core";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
-import {
-  GetConcertsMetaDocument,
-  type GetConcertsMetaQuery,
-  type GetConcertsMetaQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { GetConcertsMetaDocument, type GetConcertsMetaQuery } from "../generated/graphql.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
-export const getConcertsMeta = async (): Promise<
-  | {
-      data: {
-        __typename?: "CollectionMetadata";
-        count: number;
-      } | null;
-      error?: CombinedError;
-    }
-  | {
-      data: null;
-      error: unknown;
-    }
-> => {
-  try {
-    const { data, error } = await client.query<GetConcertsMetaQuery, GetConcertsMetaQueryVariables>(
-      GetConcertsMetaDocument,
-      {},
-    );
-
-    return {
-      data: data?._allConcertsMeta ?? null,
-      error,
-    };
-  } catch (error) {
-    if (error instanceof Error) console.log(error.message);
-    return { data: null, error };
-  }
-};
+export const getConcertsMeta = ({ logger = defaultLogger }: LoggerOptions = {}): Promise<
+  QueryResult<GetConcertsMetaQuery["_allConcertsMeta"] | null>
+> =>
+  runQuery(
+    GetConcertsMetaDocument,
+    {},
+    { format: (data) => data?._allConcertsMeta ?? null, fallback: null, logger },
+  );

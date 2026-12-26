@@ -1,9 +1,3 @@
-import { configDefaults, defineConfig } from "vitest/config";
+import { defineBaseConfig } from "@mono/vitest-config";
 
-export default defineConfig({
-  test: {
-    exclude: [...configDefaults.exclude, "dist/**"],
-    pool: "threads",
-    isolate: true,
-  },
-});
+export default defineBaseConfig();

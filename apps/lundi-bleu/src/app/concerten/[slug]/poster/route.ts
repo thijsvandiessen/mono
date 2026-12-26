@@ -8,6 +8,7 @@ import {
   posterWidth,
 } from "@mono/components";
 import { getConcertPage } from "@mono/data";
+import { logger } from "@mono/utils";
 
 import { siteConfig } from "../../../../../site.config";
 
@@ -59,7 +60,7 @@ export async function GET(_request: Request, { params }: Context): Promise<Respo
     });
   } catch (reason) {
     // The pages do without the image: see LivePoster and OptionalImage.
-    console.error(`Drawing the poster of ${slug} failed`, reason);
+    logger.error(`Drawing the poster of ${slug} failed`, reason);
     return new Response(null, { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 }

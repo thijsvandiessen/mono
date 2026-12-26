@@ -62,8 +62,11 @@ jobs:
       # Runs the root Vitest config, which covers every package through
       # `projects` and writes the report to coverage/. Packages have no
       # test:coverage script, so `turbo test:coverage` would run no tests.
+      # Test files share workers (`isolate: false`), so the run is shuffled to
+      # catch state that leaks from one test into another. A failure prints
+      # its seed: rerun it with `pnpm test --sequence.shuffle --sequence.seed=<seed>`.
       - name: Test project with coverage
-        run: pnpm test:coverage
+        run: pnpm test:coverage --sequence.shuffle
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v7

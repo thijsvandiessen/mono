@@ -28,7 +28,7 @@ describe("getAllConcerts", () => {
   it("fetches the concerts in batches of 100, in the CMS order", async () => {
     getConcertsMetaMock.mockResolvedValue({ data: { count: 119 } });
     getConcertsMock.mockImplementation(({ skip }) =>
-      Promise.resolve({ data: [concert(`from-${skip}`)], error: false }),
+      Promise.resolve({ data: [concert(`from-${skip}`)] }),
     );
 
     const concerts = await getAllConcerts();
@@ -45,8 +45,8 @@ describe("getAllConcerts", () => {
   it("fails when one of the batches fails", async () => {
     getConcertsMetaMock.mockResolvedValue({ data: { count: 119 } });
     getConcertsMock
-      .mockResolvedValueOnce({ data: [concert("first")], error: false })
-      .mockResolvedValueOnce({ data: [], error: true });
+      .mockResolvedValueOnce({ data: [concert("first")] })
+      .mockResolvedValueOnce({ data: [], error: new Error("CMS is down") });
 
     await expect(getAllConcerts()).rejects.toThrow("Loading the concerts failed");
   });

@@ -15,10 +15,12 @@
   "scripts": {
     "build": "tsc",
     "dev": "tsc --watch",
-    "test": "vitest run -c ./vitest.config.ts"
+    "test": "vitest run -c ./vitest.config.ts",
+    "typecheck": "tsc -p tsconfig.test.json"
   },
   "devDependencies": {
     "@mono/typescript-config": "workspace:*",
+    "@mono/vitest-config": "workspace:*",
     "@types/node": "26.6.11",
     "next": "16.5.3",
     "typescript": "7.1.2",

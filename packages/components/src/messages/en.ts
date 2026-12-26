@@ -3,6 +3,7 @@ import type { Messages } from "./nl.js";
 export const errorMessage: Messages["ErrorMessage"] = {
   title: "Something went wrong!",
   retry: "Try again",
+  reference: "Error reference: {digest}",
 };
 
 /* English UI texts for @mono/components. */

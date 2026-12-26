@@ -2,6 +2,7 @@
 export const errorMessage = {
   title: "Iets ging verkeerd!",
   retry: "Probeer opnieuw",
+  reference: "Foutcode: {digest}",
 };
 
 /*

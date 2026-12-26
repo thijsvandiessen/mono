@@ -1,4 +1,5 @@
 "use client";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 import React, { useEffect, useRef } from "react";
 
 import { loadMap } from "./loadMap.js";
@@ -6,7 +7,14 @@ import type { Props } from "./map.jsx";
 
 // Loaded lazily by `Map` once it scrolls into view, so this module and the
 // Google Maps script stay out of the initial bundle.
-const GoogleMapView = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) => {
+const GoogleMapView = ({
+  id,
+  pin,
+  googleMapsApiKey,
+  mapId,
+  dimensions,
+  logger = defaultLogger,
+}: Props & LoggerOptions) => {
   const ref = useRef<HTMLDivElement>(null);
   const { lat, lng, title, description } = pin;
 
@@ -23,10 +31,10 @@ const GoogleMapView = ({ id, pin, googleMapsApiKey, mapId, dimensions }: Props) 
       pin: { lat, lng, title, description },
       googleMapsApiKey,
       mapId,
-    }).catch((error: unknown) => console.error("Loading Google Maps failed", error));
+    }).catch((error: unknown) => logger.error("Loading Google Maps failed", error));
 
     return () => element.remove();
-  }, [lat, lng, title, description, googleMapsApiKey, mapId]);
+  }, [lat, lng, title, description, googleMapsApiKey, mapId, logger]);
 
   return (
     <div

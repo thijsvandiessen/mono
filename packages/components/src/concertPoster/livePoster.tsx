@@ -1,5 +1,6 @@
 "use client";
 
+import { type Logger, logger as defaultLogger } from "@mono/utils";
 import { useTranslations } from "next-intl";
 import { type PointerEvent, type ReactNode, useEffect, useRef, useState } from "react";
 
@@ -26,6 +27,8 @@ interface Props {
    * search engines. The canvas covers it, so nobody misses it when it fails.
    */
   children: ReactNode;
+  /** Where to report a poster or sound that fails. Defaults to the console. */
+  logger?: Logger;
 }
 
 /** Seconds between two strings in a strum. */
@@ -77,7 +80,7 @@ const createLayer = (draw: (ctx: CanvasRenderingContext2D) => void, scale: numbe
 };
 
 /** The poster as a canvas whose strings can be plucked with the pointer. */
-export const LivePoster = ({ spec, children }: Props) => {
+export const LivePoster = ({ spec, children, logger = defaultLogger }: Props) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stringsRef = useRef<Strings | null>(null);
   const pointerRef = useRef<Point | null>(null);
@@ -201,7 +204,7 @@ export const LivePoster = ({ spec, children }: Props) => {
       observer.observe(canvas);
     };
 
-    start().catch((error: unknown) => console.error("Drawing the poster failed", error));
+    start().catch((error: unknown) => logger.error("Drawing the poster failed", error));
 
     return () => {
       isCancelled = true;
@@ -209,7 +212,7 @@ export const LivePoster = ({ spec, children }: Props) => {
       observer?.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [spec]);
+  }, [spec, logger]);
 
   const handlePointerMove = (event: PointerEvent<HTMLCanvasElement>) => {
     const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
@@ -248,7 +251,7 @@ export const LivePoster = ({ spec, children }: Props) => {
     const sound = soundRef.current;
     if (!sound) return;
     switchSound(sound, next).catch((error: unknown) => {
-      console.error("Playing the strings failed", error);
+      logger.error("Playing the strings failed", error);
       // Start over at the next click, as the code may load then.
       if (soundRef.current !== sound) return;
       soundRef.current = null;

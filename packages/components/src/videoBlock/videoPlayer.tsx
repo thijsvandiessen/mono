@@ -11,6 +11,8 @@ import styles from "./styles.module.css";
 
 type Props = {
   video: NonNullable<VideoFragment["media"]>;
+  /** The player's URL, built on the server. */
+  src: string;
   /** The thumbnail from the CMS. */
   thumbnail?: { url: string; width?: number; height?: number };
   /** The video provider's own thumbnail, for a video without one in the CMS. */
@@ -21,13 +23,13 @@ type Props = {
 
 export const VideoPlayer = ({
   video,
+  src,
   thumbnail,
   fallbackThumbnailUrl,
   autoplay,
   aspectRatio,
 }: Props) => {
   const [hasPlayed, setHasPlayed] = useState(autoplay);
-  const binaryAutoplay = autoplay ? 1 : 0;
 
   const toggleVideoPlay = useCallback(() => {
     if (!hasPlayed) {
@@ -38,22 +40,6 @@ export const VideoPlayer = ({
   const handlePlayButtonClick = useCallback(() => {
     toggleVideoPlay();
   }, [toggleVideoPlay]);
-
-  const videoUrl = () => {
-    switch (video.provider) {
-      case "vimeo":
-        return `https://player.vimeo.com/video/${video.providerUid}?autoplay=1&muted=${binaryAutoplay}&loop=${binaryAutoplay}`;
-      case "youtube":
-        return `https://www.youtube.com/embed/${
-          video.providerUid
-        }?autoplay=1&mute=${binaryAutoplay}&loop=${binaryAutoplay}&controls=${
-          autoplay ? 0 : 1
-        }&playlist=${video.providerUid}`;
-      default:
-        console.error(`unsupported video provider: ${video.provider}`);
-        return "";
-    }
-  };
 
   return (
     <VideoPlaceholder
@@ -86,7 +72,7 @@ export const VideoPlayer = ({
           <iframe
             className={styles.iframe}
             title={video.title ?? undefined}
-            src={videoUrl()}
+            src={src}
             allowFullScreen
             allow="autoplay"
           />
