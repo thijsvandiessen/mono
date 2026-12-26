@@ -1,5 +1,35 @@
 # Changelog
 
+## [2.7.0](https://github.com/thijsvandiessen/mono/compare/v2.6.0...v2.7.0) (2026-12-26)
+
+
+### Features
+
+* list upcoming concerts as a register with large dates ([#1336](https://github.com/thijsvandiessen/mono/issues/1336)) ([092892b](https://github.com/thijsvandiessen/mono/commit/092892bc94adf6101dc397b7329ddf255ae839fc))
+* move world-timeline into the monorepo ([#1328](https://github.com/thijsvandiessen/mono/issues/1328)) ([2a66ae6](https://github.com/thijsvandiessen/mono/commit/2a66ae6f8d664cd1631e84d973a375abdf7e588c))
+* register theme tokens with [@property](https://github.com/property), add surface and motion tokens ([#1316](https://github.com/thijsvandiessen/mono/issues/1316)) ([0014a64](https://github.com/thijsvandiessen/mono/commit/0014a64c1a4ef9a1a34f043465ed188169e6fd9c))
+* **seo:** draw a poster for concerts without one ([#1335](https://github.com/thijsvandiessen/mono/issues/1335)) ([087bd79](https://github.com/thijsvandiessen/mono/commit/087bd7939b84c2497c044d9496abce7cce451098))
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @playwright/test from 1.65.2 to 1.66.1 in the test group ([#1342](https://github.com/thijsvandiessen/mono/issues/1342)) ([cea36d8](https://github.com/thijsvandiessen/mono/commit/cea36d82ee4bf5637384c5e5da59db5c724fc7b7))
+* **deps-dev:** bump @types/react from 19.3.3 to 19.3.4 in the react group ([#1319](https://github.com/thijsvandiessen/mono/issues/1319)) ([78fdf68](https://github.com/thijsvandiessen/mono/commit/78fdf68561ede70a0b048df7f6ee8280bd5b064a))
+* **deps-dev:** bump the oxc group with 2 updates ([#1348](https://github.com/thijsvandiessen/mono/issues/1348)) ([ba1a309](https://github.com/thijsvandiessen/mono/commit/ba1a309e31d4d1f6f7b8cb00b6d28d009e8c3040))
+* **deps-dev:** bump typescript from 7.0.2 to 7.1.2 ([#1330](https://github.com/thijsvandiessen/mono/issues/1330)) ([2b43039](https://github.com/thijsvandiessen/mono/commit/2b4303913e32628a7f5510623f3c45291488516b))
+* **deps-dev:** bump vite from 8.4.1 to 8.4.5 ([#1334](https://github.com/thijsvandiessen/mono/issues/1334)) ([c045508](https://github.com/thijsvandiessen/mono/commit/c04550881a83f212580657b03106da7b3ca2500b))
+* **deps-dev:** clear the open advisories in the development tools ([#1329](https://github.com/thijsvandiessen/mono/issues/1329)) ([4c28c43](https://github.com/thijsvandiessen/mono/commit/4c28c43da87ff62ee818a3dc2b59c1a1ffe3ea04))
+* **deps:** bump @graphql-typed-document-node/core from 3.2.0 to 3.3.0 ([#1339](https://github.com/thijsvandiessen/mono/issues/1339)) ([d607e18](https://github.com/thijsvandiessen/mono/commit/d607e184ba97efa20e336f4240612cef041b566a))
+* **deps:** bump algoliasearch from 5.65.1 to 5.68.0 in the search group ([#1338](https://github.com/thijsvandiessen/mono/issues/1338)) ([645bcd1](https://github.com/thijsvandiessen/mono/commit/645bcd1a5bd1c4d74ed348cfd7fc5cd0e21a9299))
+* **deps:** bump next from 16.5.1 to 16.5.3 in the next group ([#1333](https://github.com/thijsvandiessen/mono/issues/1333)) ([534b84b](https://github.com/thijsvandiessen/mono/commit/534b84bdea524473685476d14299256cce4873fe))
+
+
+### Performance Improvements
+
+* **components:** keep zod out of the client bundle ([#1340](https://github.com/thijsvandiessen/mono/issues/1340)) ([903adab](https://github.com/thijsvandiessen/mono/commit/903adabbf6f247c08116b8d04c713eeeb14070da))
+* **lundi-bleu:** cache pages and refresh them every night ([#1337](https://github.com/thijsvandiessen/mono/issues/1337)) ([54050bb](https://github.com/thijsvandiessen/mono/commit/54050bb494cd08be75cc8a8e83a6e6b557f25bb7))
+* ship less JavaScript to the browser ([#1341](https://github.com/thijsvandiessen/mono/issues/1341)) ([bd9882b](https://github.com/thijsvandiessen/mono/commit/bd9882b0ab25f5cda468d63d1ecf13cbdd0a36cc))
+
 ## [2.6.0](https://github.com/thijsvandiessen/mono/compare/v2.5.0...v2.6.0) (2026-12-20)
 
 
