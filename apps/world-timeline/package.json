@@ -7,8 +7,8 @@
   "type": "module",
   "scripts": {
     "build": "vite build",
-    "dev": "vite --port 4010",
-    "start": "vite preview --port 4010",
+    "dev": "vite --port 4020",
+    "start": "vite preview --port 4020",
     "typecheck": "tsc"
   },
   "dependencies": {
