@@ -28,7 +28,7 @@
     "@mono/vitest-config": "workspace:*",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "happy-dom": "21.0.4",
