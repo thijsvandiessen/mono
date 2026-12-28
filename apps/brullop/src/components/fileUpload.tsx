@@ -1,6 +1,6 @@
 "use client";
 
-import { now } from "@mono/utils";
+import { logger, now } from "@mono/utils";
 import { getStorage, ref, uploadBytes } from "firebase/storage";
 import React from "react";
 
@@ -32,7 +32,7 @@ export default function FileUpload() {
       form.reset();
       setMessage("Bedankt voor het uploaden");
     } catch (error) {
-      console.error(error);
+      logger.error(error);
       setMessage("Er is iets fout gegaan");
     }
   };

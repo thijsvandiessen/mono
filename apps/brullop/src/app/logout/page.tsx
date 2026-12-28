@@ -1,4 +1,5 @@
 "use client";
+import { logger } from "@mono/utils";
 import { signOut } from "firebase/auth";
 import React from "react";
 
@@ -14,7 +15,7 @@ export default function Page() {
         document.cookie = "idToken=; path=/; max-age=0";
         setMessage("Je bent uitgelogd");
       } catch (error) {
-        console.error(error);
+        logger.error(error);
         setMessage("Uitloggen is niet gelukt");
       }
     };

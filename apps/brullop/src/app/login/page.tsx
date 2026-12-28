@@ -1,4 +1,5 @@
 "use client";
+import { logger } from "@mono/utils";
 import { FirebaseError } from "firebase/app";
 import {
   type AuthProvider,
@@ -54,7 +55,7 @@ export default function Page() {
     try {
       await startSession(await getUser());
     } catch (error) {
-      console.error(error);
+      logger.error(error);
       const code = error instanceof FirebaseError ? ` (${error.code})` : "";
       setMessage(`Inloggen is niet gelukt, probeer het opnieuw${code}`);
     }

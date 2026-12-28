@@ -1,3 +1,4 @@
+import { logger } from "@mono/utils";
 import { getAuth } from "firebase-admin/auth";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -13,7 +14,7 @@ export async function loginCheck() {
     return await auth.verifyIdToken(idToken, true);
   } catch (error) {
     // Without this, wrong server settings look like a login that does nothing.
-    console.error("The login was refused:", error);
+    logger.error("The login was refused:", error);
     redirect("/login");
   }
 }

@@ -1,4 +1,5 @@
 "use client";
+import { logger } from "@mono/utils";
 import type { DocumentData } from "firebase-admin/firestore";
 import { doc, getFirestore, setDoc } from "firebase/firestore";
 import React from "react";
@@ -36,7 +37,7 @@ export const Form: React.FC<Props> = ({ children, className, successPage, existi
       });
       globalThis.location.replace(successPage);
     } catch (error) {
-      console.error(error);
+      logger.error(error);
       setMessage("Er ging iets mis, probeer het opnieuw");
     }
   };
