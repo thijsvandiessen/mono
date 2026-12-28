@@ -1,13 +1,9 @@
-import type { DocumentInput } from "@urql/core";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
 import { navigationFormatter } from "../formatters/index.js";
-import {
-  GetGeneralInfoDocument,
-  type GetGeneralInfoQuery,
-  type GetGeneralInfoQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { GetGeneralInfoDocument } from "../generated/graphql.js";
 import type { NavigationData } from "../types/navigation.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
 const emptyNavigation: NavigationData = {
   id: "",
@@ -15,27 +11,15 @@ const emptyNavigation: NavigationData = {
   menu: [],
 };
 
-const getGeneralInfoDocument: DocumentInput<GetGeneralInfoQuery, GetGeneralInfoQueryVariables> =
-  GetGeneralInfoDocument;
-
-export const getGeneralInfo = async (): Promise<{
-  data: NavigationData;
-}> => {
-  try {
-    const { data } = await client.query<GetGeneralInfoQuery, GetGeneralInfoQueryVariables>(
-      getGeneralInfoDocument,
-      {},
-    );
-
-    if (!data?.general) {
-      return { data: emptyNavigation };
-    }
-
-    return {
-      data: navigationFormatter(data.general),
-    };
-  } catch (error) {
-    if (error instanceof Error) console.log(error.message);
-    return { data: emptyNavigation };
-  }
-};
+export const getGeneralInfo = ({ logger = defaultLogger }: LoggerOptions = {}): Promise<
+  QueryResult<NavigationData>
+> =>
+  runQuery(
+    GetGeneralInfoDocument,
+    {},
+    {
+      format: (data) => (data?.general ? navigationFormatter(data.general) : emptyNavigation),
+      fallback: emptyNavigation,
+      logger,
+    },
+  );

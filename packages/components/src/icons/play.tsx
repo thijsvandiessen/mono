@@ -1,6 +1,6 @@
 import classNames from "classnames";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export const Play = ({ className }: { className?: string }) => (
   <svg

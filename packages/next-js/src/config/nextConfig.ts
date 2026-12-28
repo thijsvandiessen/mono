@@ -22,9 +22,6 @@ export const customNextConfig = (): NextConfig => ({
       },
     ],
   },
-  sassOptions: {
-    silenceDeprecations: ["legacy-js-api"],
-  },
   rewrites: () =>
     Promise.resolve([
       {

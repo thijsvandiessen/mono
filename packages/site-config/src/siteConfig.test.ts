@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import { createManifest, createRobots } from "./metadataRoutes.js";
+import type { PosterPalette } from "./poster.js";
 import { defineSiteConfig } from "./siteConfig.js";
 import { type SiteThemeInput, resolveTheme } from "./theme.js";
 
@@ -38,6 +39,32 @@ describe("defineSiteConfig", () => {
     });
   });
 
+  it("refuses a poster colour that can't be drawn", () => {
+    const palette: PosterPalette = {
+      background: "#ffffff",
+      glows: ["#ffffff", "#ffffff", "#ffffff", "#ffffff"],
+      brand: "#000000",
+      text: "#000000",
+      moon: "#ffffff",
+      accent: "#000000",
+      ink: "#000000",
+    };
+    const withWinter = (winter: PosterPalette) =>
+      defineSiteConfig({
+        name: "Acme",
+        url: "https://acme.test",
+        theme,
+        poster: {
+          kicker: "Orchestra",
+          brand: ["Acme"],
+          palettes: { winter, spring: palette, summer: palette, autumn: palette },
+        },
+      });
+
+    expect(withWinter(palette).poster?.brand).toEqual(["Acme"]);
+    expect(() => withWinter({ ...palette, moon: "moonlight" })).toThrow(/moonlight/);
+  });
+
   it("keeps the values a site sets", () => {
     const config = defineSiteConfig({
       name: "Acme",
@@ -71,8 +98,8 @@ describe("defineSiteConfig", () => {
   });
 
   it("rejects an unsupported locale", () => {
-    // @ts-expect-error -- testing a value the type does not allow
     expect(() =>
+      // @ts-expect-error -- testing a value the type does not allow
       defineSiteConfig({ name: "Acme", url: "https://acme.test", theme, locale: "fr" }),
     ).toThrow(/Unsupported locale/);
   });

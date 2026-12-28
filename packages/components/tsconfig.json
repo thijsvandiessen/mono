@@ -14,9 +14,8 @@
     { "path": "../hooks" },
     { "path": "../site-config" }
   ],
-  "include": ["src/**/*", "src/*", "global.d.ts"],
+  "include": ["src/**/*", "src/*"],
   "exclude": [
-    "src/**/*.scss",
     "src/**/*.test.ts",
     "src/**/*.test.tsx",
     "src/**/__snapshots__",

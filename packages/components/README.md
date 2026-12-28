@@ -34,4 +34,4 @@ Text colours must keep WCAG AA contrast (4.5:1) on the surfaces the components p
 
 ## Styles
 
-Components own their styles in colocated CSS modules. Nothing in this package styles an element globally. Shared Sass in `src/styles/` (such as the `visually-hidden` mixin) emits no CSS until a module includes it.
+Components own their styles in colocated CSS modules. Nothing in this package styles an element globally. Styles shared by several components live in their own module in `src/styles/` (such as `visuallyHidden.module.css`), so they only load with a component that imports them. The modules are plain CSS, without a preprocessor: use native nesting, custom properties and `calc()`.

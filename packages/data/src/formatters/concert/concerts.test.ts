@@ -1,4 +1,5 @@
-import { describe, expect, it } from "vitest";
+import type { Logger } from "@mono/utils";
+import { describe, expect, it, vi } from "vitest";
 
 import { concertsFormatter } from "./concerts.js";
 
@@ -59,38 +60,45 @@ describe("concertsFormatter", () => {
     ]);
   });
 
-  it("should skip a concert that cannot be formatted", () => {
+  it("should skip and log a concert that cannot be formatted", () => {
+    const logger: Logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() };
     expect(
-      concertsFormatter([
-        {
-          __typename: "ConcertRecord",
-          poster: null,
-          id: "broken-id",
-          title: "required title",
-          slug: "required-slug",
-          _updatedAt: "2023-08-14T09:37:24+01:00",
-          _createdAt: "2023-09-01T13:32:36+01:00",
-          _firstPublishedAt: "some date time string",
-          _publishedAt: "some date time string",
-          // @ts-expect-error the api can return a location item without an id
-          locations: [{ location: null }],
-          content: [],
-        },
-        {
-          __typename: "ConcertRecord",
-          poster: null,
-          id: "some-id",
-          title: "required title",
-          slug: "required-slug",
-          _updatedAt: "2023-08-14T09:37:24+01:00",
-          _createdAt: "2023-09-01T13:32:36+01:00",
-          _firstPublishedAt: "some date time string",
-          _publishedAt: "some date time string",
-          locations: [],
-          content: [],
-        },
-      ]).map((concert) => concert.id),
+      concertsFormatter(
+        [
+          {
+            __typename: "ConcertRecord",
+            poster: null,
+            id: "broken-id",
+            title: "required title",
+            slug: "required-slug",
+            _updatedAt: "2023-08-14T09:37:24+01:00",
+            _createdAt: "2023-09-01T13:32:36+01:00",
+            _firstPublishedAt: "some date time string",
+            _publishedAt: "some date time string",
+            // @ts-expect-error the api can return a location item without an id
+            locations: [{ location: null }],
+            content: [],
+          },
+          {
+            __typename: "ConcertRecord",
+            poster: null,
+            id: "some-id",
+            title: "required title",
+            slug: "required-slug",
+            _updatedAt: "2023-08-14T09:37:24+01:00",
+            _createdAt: "2023-09-01T13:32:36+01:00",
+            _firstPublishedAt: "some date time string",
+            _publishedAt: "some date time string",
+            locations: [],
+            content: [],
+          },
+        ],
+        { logger },
+      ).map((concert) => concert.id),
     ).toEqual(["some-id"]);
+    expect(logger.error).toHaveBeenCalledExactlyOnceWith(
+      expect.stringContaining("Could not format concert broken-id"),
+    );
   });
 
   it("should keep a concert without a linked location", () => {

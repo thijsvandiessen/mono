@@ -7,7 +7,7 @@ import { ContentField } from "../contentField/index.js";
 import { Header } from "../header/index.js";
 import { TwoColumContentField } from "../twoColumContentField/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export interface Props {
   pageTitle: string | undefined;

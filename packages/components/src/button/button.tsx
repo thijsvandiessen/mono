@@ -3,7 +3,8 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import type { ReactNode } from "react";
 
-import styles from "./styles.module.scss";
+import visuallyHidden from "../styles/visuallyHidden.module.css";
+import styles from "./styles.module.css";
 
 export interface Props {
   className?: string;
@@ -49,7 +50,7 @@ export const Button = ({
           )}
           {/* Screen reader users are told up front that the link leaves this tab. */}
           {target === "_blank" && (
-            <span className={styles.visuallyHidden}>{t("opensInNewTab")}</span>
+            <span className={visuallyHidden.visuallyHidden}>{t("opensInNewTab")}</span>
           )}
         </span>
       )}

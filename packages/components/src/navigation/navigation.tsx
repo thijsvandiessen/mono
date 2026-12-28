@@ -8,7 +8,7 @@ import { MobileMenu } from "../mobileMenu/index.js";
 import { NavigationItem } from "../navigationItem/index.js";
 import { NavigationSubMenu } from "../navigationSubMenu/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   data: NavigationData;

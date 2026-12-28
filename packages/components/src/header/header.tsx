@@ -3,7 +3,8 @@ import { Image } from "@mono/next-js";
 import classNames from "classnames";
 import { type ReactNode } from "react";
 
-import styles from "./styles.module.scss";
+import visuallyHidden from "../styles/visuallyHidden.module.css";
+import styles from "./styles.module.css";
 
 interface Props {
   className?: string;
@@ -26,7 +27,7 @@ export const Header = ({ title, className, body, cover, tag = "header" }: Props)
         {title && (
           <h1
             className={classNames({
-              [`${styles.visuallyHidden}`]: body ?? (body && cover?.url),
+              [`${visuallyHidden.visuallyHidden}`]: body ?? (body && cover?.url),
             })}
           >
             {title}

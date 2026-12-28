@@ -39,7 +39,7 @@ vi.mock("@mono/data", () => ({
   client: vi.fn(),
   getGeneralInfo: vi.fn(),
   getSiteMetadata: vi.fn(() => ({
-    metadata: {
+    data: {
       title: "",
       description: "Default description",
       base_url: "https://example.com",

@@ -3,10 +3,10 @@
 exports[`NavigationSubMenuItem > should render a link 1`] = `
 <div>
   <li
-    class="_navItem_ac9245"
+    class="_navItem_dd0b8f"
   >
     <a
-      class="_link_ac9245 text-large"
+      class="_link_dd0b8f text-large"
       href="/url"
     >
       homepage

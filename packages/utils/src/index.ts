@@ -11,5 +11,6 @@ export {
   formatDate,
 } from "./formatDate.js";
 export { isValidUrl } from "./isValidUrl.js";
+export { type Logger, type LoggerOptions, logger } from "./logger.js";
 export { slugFormatter, type WithPrefixProps } from "./slugFormatter.js";
 export { viewport } from "./viewport.js";

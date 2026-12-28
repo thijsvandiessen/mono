@@ -6,7 +6,7 @@ import React, { type ReactNode } from "react";
 import { DefaultLayout } from "../defaultLayout/index.js";
 import { SiteThemeStyle } from "../siteThemeStyle/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   children: ReactNode;

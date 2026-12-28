@@ -4,7 +4,7 @@ import { isCdaStructuredTextValue } from "datocms-structured-text-utils";
 
 import { ContentField } from "../contentField/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   item?: TwoColumFragment;

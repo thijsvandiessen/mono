@@ -1,9 +1,14 @@
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
+
 import type { ConcertDetailFragment } from "../../generated/graphql.js";
 import type { Concert } from "../../types/concert.js";
 import { concertsSchema } from "../schemas.js";
 import { concertFormatter } from "./concert.js";
 
-export const concertsFormatter = (concerts: ConcertDetailFragment[]): Concert[] =>
+export const concertsFormatter = (
+  concerts: ConcertDetailFragment[],
+  { logger = defaultLogger }: LoggerOptions = {},
+): Concert[] =>
   concertsSchema.parse(
     concerts.reduce((prevValue: Concert[], currentConcert) => {
       /*
@@ -18,7 +23,7 @@ export const concertsFormatter = (concerts: ConcertDetailFragment[]): Concert[] 
         }
       } catch (error) {
         if (error instanceof Error) {
-          console.log(`Could not format concert ${currentConcert.id}: ${error.message}`);
+          logger.error(`Could not format concert ${currentConcert.id}: ${error.message}`);
         }
       }
 

@@ -4,7 +4,7 @@ import classNames from "classnames";
 import { useTranslations } from "next-intl";
 import React from "react";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export interface NavigationSubMenuItemProps {
   slug?: string | null;

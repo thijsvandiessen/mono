@@ -1,26 +1,13 @@
-import {
-  GetSiteInfoDocument,
-  type GetSiteInfoQuery,
-  type GetSiteInfoQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
-export const getSiteInfo = async (): Promise<{
-  data?: GetSiteInfoQuery["_site"] | null;
-  error?: unknown;
-}> => {
-  try {
-    const { data, error } = await client.query<GetSiteInfoQuery, GetSiteInfoQueryVariables>(
-      GetSiteInfoDocument,
-      {},
-    );
+import { GetSiteInfoDocument, type GetSiteInfoQuery } from "../generated/graphql.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
-    return {
-      data: data?._site ?? null,
-      error,
-    };
-  } catch (error) {
-    if (error instanceof Error) console.log(error.message);
-    return { data: null, error };
-  }
-};
+export const getSiteInfo = ({ logger = defaultLogger }: LoggerOptions = {}): Promise<
+  QueryResult<GetSiteInfoQuery["_site"] | null>
+> =>
+  runQuery(
+    GetSiteInfoDocument,
+    {},
+    { format: (data) => data?._site ?? null, fallback: null, logger },
+  );

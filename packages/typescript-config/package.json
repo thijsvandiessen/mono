@@ -12,8 +12,5 @@
         "default": "./tsconfig.json"
       }
     }
-  },
-  "devDependencies": {
-    "vitest": "5.1.2"
   }
 }

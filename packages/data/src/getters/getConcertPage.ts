@@ -1,37 +1,20 @@
-import type { CombinedError } from "@urql/core";
+import { type LoggerOptions, logger as defaultLogger } from "@mono/utils";
 
 import { concertFormatter } from "../formatters/index.js";
-import {
-  GetConcertPageDocument,
-  type GetConcertPageQuery,
-  type GetConcertPageQueryVariables,
-} from "../generated/graphql.js";
-import { client } from "../gqlClient.js";
+import { GetConcertPageDocument, type GetConcertPageQueryVariables } from "../generated/graphql.js";
 import type { Concert } from "../types/concert.js";
+import { type QueryResult, runQuery } from "./runQuery.js";
 
-export const getConcertPage = async ({
-  slug,
-}: GetConcertPageQueryVariables): Promise<
-  | {
-      data?: Concert | null;
-      error?: CombinedError;
-    }
-  | {
-      data: null;
-      error: unknown;
-    }
-> => {
-  try {
-    const { data, error } = await client.query<GetConcertPageQuery, GetConcertPageQueryVariables>(
-      GetConcertPageDocument,
-      { slug },
-    );
-    return {
-      data: data?.concert ? concertFormatter(data.concert) : null,
-      error,
-    };
-  } catch (error) {
-    if (error instanceof Error) console.log(error.message);
-    return { data: null, error };
-  }
-};
+export const getConcertPage = (
+  { slug }: GetConcertPageQueryVariables,
+  { logger = defaultLogger }: LoggerOptions = {},
+): Promise<QueryResult<Concert | null>> =>
+  runQuery(
+    GetConcertPageDocument,
+    { slug },
+    {
+      format: (data) => (data?.concert ? (concertFormatter(data.concert) ?? null) : null),
+      fallback: null,
+      logger,
+    },
+  );

@@ -1,0 +1,50 @@
+.root {
+  position: relative;
+  /* The size of the poster (see drawPoster.ts), also when its image does not load. */
+  width: 1000px;
+  max-width: 100%;
+  aspect-ratio: 1000 / 1414;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  cursor: pointer;
+  font-family: var(--typography-sans);
+}
+
+.sound {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-background);
+  color: var(--color-primary);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-primary-dark);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

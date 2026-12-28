@@ -7,6 +7,6 @@
     "incremental": false,
     "noEmit": true
   },
-  "include": ["src/**/*", "global.d.ts"],
-  "exclude": ["src/**/*.scss"]
+  "include": ["src/**/*"],
+  "exclude": []
 }

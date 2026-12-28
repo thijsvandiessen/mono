@@ -15,9 +15,11 @@ jobs:
       GITHUB_TOKEN: ${{ secrets.REPO_SCOPED_TOKEN }}
       TURBO_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       TURBO_TEAM: ${{ secrets.VERCEL_TEAM }}
-      # withSiteConfig refuses to build an app without a DatoCMS token. The CI
-      # build only checks that the apps compile, so a placeholder will do.
+      # The apps are built with the content of e2e/mock-server, as a page that
+      # can't load its content fails the build. The token is a placeholder, which
+      # withSiteConfig needs.
       NEXT_PUBLIC_DATOCMS_READONLY_TOKEN: ci-placeholder
+      NEXT_PUBLIC_DATOCMS_GRAPHQL_URL: http://127.0.0.1:4010/
     strategy:
       matrix:
         node-version: [24.x, 26.x]
@@ -48,7 +50,10 @@ jobs:
         run: pnpm run format:check
 
       - name: Build project
-        run: pnpm exec turbo build
+        run: |
+          node e2e/mock-server/server.ts &
+          curl --silent --show-error --fail --retry 10 --retry-delay 1 --retry-connrefused http://127.0.0.1:4010/healthcheck
+          pnpm exec turbo build
 
       # Tests are left out of the build, so they are type-checked separately.
       - name: Type-check tests
@@ -57,8 +62,11 @@ jobs:
       # Runs the root Vitest config, which covers every package through
       # `projects` and writes the report to coverage/. Packages have no
       # test:coverage script, so `turbo test:coverage` would run no tests.
+      # Test files share workers (`isolate: false`), so the run is shuffled to
+      # catch state that leaks from one test into another. A failure prints
+      # its seed: rerun it with `pnpm test --sequence.shuffle --sequence.seed=<seed>`.
       - name: Test project with coverage
-        run: pnpm test:coverage
+        run: pnpm test:coverage --sequence.shuffle
 
       - name: Upload coverage report
         uses: actions/upload-artifact@v7

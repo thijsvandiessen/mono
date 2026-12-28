@@ -15,7 +15,7 @@ import React, {
 import { NavigationSubMenuItem } from "../navigationSubMenuItem/index.js";
 import type { SubMenuProps } from "./navigationSubMenu.types.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 // Grace period before a hover-opened menu closes, so a pointer that briefly
 // leaves the menu (e.g. moving diagonally to an item) doesn't lose it.

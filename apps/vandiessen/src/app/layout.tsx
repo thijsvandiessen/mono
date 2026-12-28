@@ -1,7 +1,6 @@
 import "./globals.css";
 import { SiteThemeStyle } from "@mono/components";
 import type { Metadata } from "next";
-import { NextIntlClientProvider } from "next-intl";
 import { Lato } from "next/font/google";
 import { type ReactNode } from "react";
 
@@ -38,7 +37,8 @@ export default function RootLayout({
       <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
       <body className={font.className}>
         <SiteThemeStyle theme={siteConfig.theme} />
-        <NextIntlClientProvider>{children}</NextIntlClientProvider>
+        {/* No NextIntlClientProvider: no client component here has texts, so next-intl stays on the server. */}
+        {children}
       </body>
     </html>
   );

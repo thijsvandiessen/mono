@@ -5,7 +5,6 @@
   "description": "components",
   "type": "module",
   "sideEffects": [
-    "**/*.scss",
     "**/*.css"
   ],
   "exports": {
@@ -18,45 +17,41 @@
     }
   },
   "scripts": {
-    "build": "pnpm run clean && pnpm run build:scss && tsc",
-    "build:scss": "cpx \"src/**/*.scss\" dist",
+    "build": "pnpm run clean && pnpm run build:css && tsc",
+    "build:css": "cpx \"src/**/*.css\" dist",
     "clean": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\"",
     "dev": "pnpm run \"/^dev:/\"",
-    "dev:scss": "cpx \"src/**/*.scss\" dist --watch",
+    "dev:css": "cpx \"src/**/*.css\" dist --watch",
     "dev:ts": "tsc --watch --preserveWatchOutput",
     "typecheck": "tsc -p tsconfig.test.json",
     "test": "vitest run -c ./vitest.config.ts"
   },
   "dependencies": {
+    "@googlemaps/js-api-loader": "2.1.3",
     "@mono/data": "workspace:*",
     "@mono/hooks": "workspace:*",
     "@mono/next-js": "workspace:*",
-    "@mono/search-site": "workspace:*",
     "@mono/site-config": "workspace:*",
     "@mono/utils": "workspace:*",
-    "@react-google-maps/api": "2.20.8",
     "classnames": "2.5.1",
     "datocms-structured-text-utils": "6.0.1",
     "next-intl": "4.16.3",
     "react": "19.3.1",
     "react-datocms": "8.1.3",
-    "react-dom": "19.3.1",
-    "urql": "5.0.5"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@mono/typescript-config": "workspace:*",
+    "@mono/vitest-config": "workspace:*",
     "@testing-library/jest-dom": "8.0.0",
     "@testing-library/react": "16.3.3",
+    "@types/google.maps": "3.66.10",
     "@types/node": "26.6.11",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
-    "@vitejs/plugin-react": "6.3.0",
     "cpx2": "9.1.1",
-    "dotenv": "18.0.10",
     "happy-dom": "21.0.4",
-    "sass": "1.108.2",
-    "turbo": "2.11.14",
-    "typescript": "7.0.2",
+    "typescript": "7.1.2",
     "vitest": "5.1.2"
   }
 }

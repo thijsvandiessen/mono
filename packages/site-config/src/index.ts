@@ -25,6 +25,7 @@ export {
   themeToCss,
   themeTokens,
 } from "./theme.js";
+export { type PosterPalette, type Season, type SitePoster } from "./poster.js";
 export { createManifest, createRobots } from "./metadataRoutes.js";
 export {
   type ContrastIssue,

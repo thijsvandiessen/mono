@@ -1,7 +1,7 @@
 import { Link } from "@mono/next-js";
 import { useTranslations } from "next-intl";
 
-import styles from "./notFound.module.scss";
+import styles from "./notFound.module.css";
 
 export const NotFound = () => {
   const t = useTranslations("NotFound");

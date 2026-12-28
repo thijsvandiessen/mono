@@ -1,23 +1,11 @@
 import path from "node:path";
 
-import react from "@vitejs/plugin-react";
-import { configDefaults, defineConfig } from "vitest/config";
+import { defineReactConfig } from "@mono/vitest-config";
 
-const __dirname = import.meta.dirname;
-
-export default defineConfig({
-  plugins: [react()],
-  test: {
-    environment: "node",
-    setupFiles: ["./src/vitest.setup.ts"],
-    exclude: [...configDefaults.exclude, "dist/**"],
-    pool: "threads",
-    isolate: true,
-  },
+export default defineReactConfig({
   resolve: {
-    tsconfigPaths: true,
     alias: {
-      "@mono/data": path.resolve(__dirname, "../data/src"),
+      "@mono/data": path.resolve(import.meta.dirname, "../data/src"),
     },
   },
 });

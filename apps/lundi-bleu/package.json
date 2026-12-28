@@ -15,8 +15,8 @@
     "@mono/next-js": "workspace:*",
     "@mono/site-config": "workspace:*",
     "@mono/utils": "workspace:*",
-    "classnames": "2.5.1",
-    "next": "16.5.1",
+    "@napi-rs/canvas": "1.2.1",
+    "next": "16.5.3",
     "next-intl": "4.16.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -27,9 +27,7 @@
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "babel-plugin-react-compiler": "1.0.0",
-    "dotenv": "18.0.10",
-    "sass": "1.108.2",
     "turbo": "2.11.14",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }

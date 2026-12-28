@@ -26,6 +26,59 @@ export const siteConfig = defineSiteConfig({
       { src: "/icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
     ],
   },
+  // Drawn when a concert has no poster. Each palette comes from a real one.
+  poster: {
+    kicker: "Strijkorkest",
+    brand: ["Lundi", "Bleu"],
+    seasonWords: {
+      winter: ["winter", "nieuwjaar"],
+      spring: ["voorjaar", "lente"],
+      summer: ["zomer"],
+      autumn: ["najaar", "herfst"],
+    },
+    palettes: {
+      // Blue Monday 2025
+      winter: {
+        background: "#1b3f6b",
+        glows: ["#0a2348", "#12395f", "#f0806f", "#0b78a0"],
+        brand: "#ffffff",
+        text: "#ffffff",
+        moon: "#ffd9c4",
+        accent: "#c23a5c",
+        ink: "#0a2348",
+      },
+      // Blue Monday 2027
+      spring: {
+        background: "#d9b4dc",
+        glows: ["#b9c6fb", "#c9c4f6", "#f3a9cb", "#6f8fd6"],
+        brand: "#24406b",
+        text: "#24406b",
+        moon: "#ffffff",
+        accent: "#8a55a8",
+        ink: "#24406b",
+      },
+      // Midzomernacht 2025
+      summer: {
+        background: "#eda878",
+        glows: ["#f5925a", "#86dfcd", "#f4473f", "#f0dcc0"],
+        brand: "#ffffff",
+        text: "#33233f",
+        moon: "#fff6df",
+        accent: "#d13a22",
+        ink: "#33233f",
+      },
+      // Blue Sunday 2026
+      autumn: {
+        background: "#cda455",
+        glows: ["#f3e3a4", "#c1873a", "#d9ad5a", "#4b2b2c"],
+        brand: "#2a1fc4",
+        text: "#2a1fc4",
+        moon: "#fffbe6",
+        accent: "#a3621a",
+        ink: "#2a1fc4",
+      },
+    },
+  },
   theme: {
     colors: {
       background: "#ffffff",

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { type Locale, defaultLanguageTags, locales } from "./locales.js";
+import { type SitePoster, resolvePoster } from "./poster.js";
 import { type SiteTheme, type SiteThemeInput, resolveTheme } from "./theme.js";
 
 export interface SiteLogo {
@@ -47,15 +48,18 @@ export interface SiteConfigInput {
   logo?: SiteLogo;
   /** Colours, fonts, layout and text. Colours and fonts are required. */
   theme: SiteThemeInput;
+  /** Poster drawn for concerts without one. No poster is shown when it is left out. */
+  poster?: SitePoster;
   /** Web app manifest settings. */
   manifest?: SiteManifest;
 }
 
 export interface SiteConfig extends Required<
-  Omit<SiteConfigInput, "description" | "logo" | "theme" | "manifest">
+  Omit<SiteConfigInput, "description" | "logo" | "poster" | "theme" | "manifest">
 > {
   description: string;
   logo?: SiteLogo;
+  poster?: SitePoster;
   theme: SiteTheme;
   manifest: SiteManifest;
   /** Host of `url`, for example `www.example.com`. */
@@ -86,6 +90,7 @@ export const defineSiteConfig = (input: SiteConfigInput): SiteConfig => {
     favicon: input.favicon ?? "/favicon.ico",
     disallow: input.disallow ?? ["/style-guide"],
     ...(input.logo ? { logo: input.logo } : {}),
+    ...(input.poster ? { poster: resolvePoster(input.poster) } : {}),
     theme: resolveTheme(input.theme),
     manifest: input.manifest ?? {},
   };

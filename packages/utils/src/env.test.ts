@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { env, setDefaultContentLanguage, validateEnv } from "./env.js";
 
@@ -7,10 +7,6 @@ import { env, setDefaultContentLanguage, validateEnv } from "./env.js";
  * mocks this module.
  */
 describe("env", () => {
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
   it("reads a variable when it is asked for", () => {
     vi.stubEnv("NEXT_PUBLIC_DATOCMS_GRAPHQL_URL", "http://localhost:4010");
     expect(env.datocmsGraphqlUrl()).toBe("http://localhost:4010");

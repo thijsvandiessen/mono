@@ -4,7 +4,8 @@ export default defineConfig({
   test: {
     projects: ["packages/*/vitest.config.ts"],
     pool: "threads",
-    isolate: true,
+    // Same as @mono/vitest-config: test files share workers.
+    isolate: false,
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "lcov"],

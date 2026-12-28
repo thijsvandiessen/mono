@@ -4,7 +4,7 @@ import { slugFormatter } from "@mono/utils";
 import classNames from "classnames";
 import { useTranslations } from "next-intl";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   data: NavigationData;

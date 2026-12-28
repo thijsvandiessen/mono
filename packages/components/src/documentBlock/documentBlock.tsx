@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { Button } from "../button/index.js";
 import { ArrowDown } from "../icons/index.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 interface Props {
   record: DocumentFragment;

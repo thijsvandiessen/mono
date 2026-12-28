@@ -38,7 +38,7 @@ export const CloudinaryAssetSchema = z
     alt: optional(z.record(z.string(), z.string())),
   })
   .refine((asset) => Boolean(asset.secure_url ?? asset.url), {
-    message: "A Cloudinary asset needs a url",
+    error: "A Cloudinary asset needs a url",
   });
 
 export type CloudinaryAsset = z.infer<typeof CloudinaryAssetSchema>;

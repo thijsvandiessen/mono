@@ -1,0 +1,175 @@
+.root {
+  --date-width: 10rem;
+  --poster-width: 6rem;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--color-light);
+
+  &:last-of-type {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-light);
+  }
+
+  @media screen and (min-width: 50rem) {
+    --poster-width: 10.5rem;
+
+    gap: 3rem;
+    max-width: var(--max-content-width);
+    margin-inline: auto;
+  }
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+
+  /* The title and the details share a column, with the dates to the left of it. */
+  @media screen and (min-width: 50rem) {
+    display: grid;
+    grid-template-columns: var(--date-width) 1fr;
+    /* The first date is taller than the title: the extra height goes below the title. */
+    grid-template-rows: auto 1fr;
+    gap: 0 2rem;
+  }
+}
+
+.title {
+  margin: 0;
+  text-wrap: pretty;
+
+  @media screen and (min-width: 50rem) {
+    grid-column: 2;
+    grid-row: 1;
+    margin-bottom: 0.25rem;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-primary-dark);
+      text-decoration: underline;
+    }
+  }
+}
+
+.performance {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media screen and (min-width: 50rem) {
+    display: contents;
+  }
+}
+
+.date {
+  margin: 0;
+  color: var(--color-primary);
+  font-weight: bold;
+
+  @media screen and (min-width: 50rem) {
+    grid-column: 1;
+    margin-bottom: 1.5rem;
+  }
+}
+
+/* The first date starts next to the title, the others next to their own venue. */
+.title + .performance .date {
+  @media screen and (min-width: 50rem) {
+    grid-row: 1 / span 2;
+  }
+}
+
+.title + .performance .details {
+  @media screen and (min-width: 50rem) {
+    grid-row: 2;
+  }
+}
+
+.day,
+.month,
+.time {
+  display: block;
+}
+
+.day {
+  font-size: 4rem;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+
+  @media screen and (min-width: 50rem) {
+    font-size: 5rem;
+  }
+}
+
+.month {
+  margin-top: 0.5rem;
+}
+
+.time {
+  font-weight: normal;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+
+  @media screen and (min-width: 50rem) {
+    grid-column: 2;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.venue,
+.status {
+  margin: 0;
+}
+
+.tickets {
+  white-space: nowrap;
+}
+
+.more {
+  margin: 0;
+
+  @media screen and (min-width: 50rem) {
+    grid-column: 2;
+  }
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+  font-weight: bold;
+
+  &:hover {
+    color: var(--color-primary-dark);
+    text-decoration-thickness: 2px;
+  }
+}
+
+.poster {
+  flex: none;
+  width: var(--poster-width);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}

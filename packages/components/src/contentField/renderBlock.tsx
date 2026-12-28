@@ -13,7 +13,7 @@ import { ImageBlock } from "../imageBlock/index.js";
 import { VideoBlock } from "../videoBlock/index.js";
 import { isOfType } from "./isOfType.js";
 
-import styles from "./styles.module.scss";
+import styles from "./styles.module.css";
 
 export const renderBlock = ({
   record,

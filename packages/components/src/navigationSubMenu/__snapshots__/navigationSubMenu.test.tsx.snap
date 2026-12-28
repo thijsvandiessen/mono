@@ -3,11 +3,11 @@
 exports[`navigationSubMenu > should render a button 1`] = `
 <div>
   <li
-    class="_listItem_e39c6c"
+    class="_listItem_5b8fbc"
   >
     <button
       aria-expanded="false"
-      class="_button_e39c6c text-large"
+      class="_button_5b8fbc text-large"
       type="button"
     >
       root label

@@ -3,10 +3,10 @@
 exports[`Concert component > shows all the data 1`] = `
 <div>
   <div
-    class="_root_2436e2 _oneLocation_2436e2"
+    class="_root_35cf38 _oneLocation_35cf38"
   >
     <h2
-      class="_title_2436e2 h3"
+      class="_title_35cf38 h3"
     >
       <span>
         <a
@@ -17,41 +17,41 @@ exports[`Concert component > shows all the data 1`] = `
       </span>
     </h2>
     <div
-      class="_content_2436e2"
+      class="_content_35cf38"
     >
       <ul
-        class="_locations_2436e2"
+        class="_locations_35cf38"
       >
         <li
-          class="_location_2436e2"
+          class="_location_35cf38"
         >
           <h3
-            class="_locationTitle_2436e2 h5"
+            class="_locationTitle_35cf38 h5"
           >
             test
           </h3>
           <p
-            class="_locationSubtitle_2436e2"
+            class="_locationSubtitle_35cf38"
           >
             Vrijdag 1 september 2023 — 14:32
           </p>
           <p
-            class="_locationLinkContainer_2436e2 text-small"
+            class="_locationLinkContainer_35cf38 text-small"
           >
             Concert voorbij
           </p>
         </li>
         <li
-          class="_concertUrlContainer_2436e2"
+          class="_concertUrlContainer_35cf38"
         >
           <a
-            class="_concertLink_2436e2 text-small"
+            class="_concertLink_35cf38 text-small"
             href="some-slug"
           >
             Bekijk concert
             <svg
               aria-hidden="true"
-              class="_icon_884e08"
+              class="_icon_01aadc"
               height="24px"
               viewBox="0 0 24 24"
               width="24px"

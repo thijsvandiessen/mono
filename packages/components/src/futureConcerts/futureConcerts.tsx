@@ -1,4 +1,5 @@
 import { getFutureConcerts } from "@mono/data";
+import { now } from "@mono/utils";
 
 import { ConcertListItem } from "../concertListItem/index.js";
 export interface Props {
@@ -7,7 +8,7 @@ export interface Props {
 }
 
 export const FutureConcerts = async ({ skip, first }: Props) => {
-  const { data } = await getFutureConcerts({ skip, first });
+  const { data } = await getFutureConcerts({ skip, first, now: now() });
 
   return (
     <div>
