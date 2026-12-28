@@ -1,0 +1,13 @@
+.form {
+  margin: 0 auto;
+  display: block;
+  max-width: 45rem;
+
+  margin-bottom: 3rem;
+
+  button {
+    @media only screen and (min-width: 600px) {
+      margin-left: 12rem;
+    }
+  }
+}

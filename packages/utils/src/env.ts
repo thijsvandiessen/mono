@@ -20,6 +20,23 @@ export const env = {
   googleMapsMapId: () => process.env.NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID,
   /** Server only: the secret the DatoCMS webhook sends to the revalidate route. */
   revalidateSecret: () => process.env.REVALIDATE_SECRET,
+  firebaseApiKey: () => process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  firebaseAuthDomain: () => process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  firebaseProjectId: () => process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  firebaseStorageBucket: () => process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  firebaseMessagingSenderId: () => process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  firebaseAppId: () => process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  cloudflareAnalyticsToken: () => process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN,
+  /** Server only: the Firebase service account. */
+  firebaseClientEmail: () => process.env.client_email,
+  firebasePrivateKey: () => process.env.private_key,
+  /** Server only: sends the RSVP confirmation. */
+  sendgridApiKey: () => process.env.SENDGRID_API_KEY,
+  mailFrom: () => process.env.MAIL_FROM,
+  /** Server only: the account that may open brullop's admin page. */
+  adminEmail: () => process.env.ADMIN_EMAIL,
+  /** Server only: brullop's guest codes, separated by commas. */
+  inviteCodes: () => process.env.INVITE_CODES,
 };
 
 /**
@@ -39,6 +56,19 @@ const readEnv = (): Record<keyof Env, string | undefined> => ({
   NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: env.googleMapsApiKey(),
   NEXT_PUBLIC_GOOGLE_MAPS_MAP_ID: env.googleMapsMapId(),
   REVALIDATE_SECRET: env.revalidateSecret(),
+  NEXT_PUBLIC_FIREBASE_API_KEY: env.firebaseApiKey(),
+  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: env.firebaseAuthDomain(),
+  NEXT_PUBLIC_FIREBASE_PROJECT_ID: env.firebaseProjectId(),
+  NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET: env.firebaseStorageBucket(),
+  NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID: env.firebaseMessagingSenderId(),
+  NEXT_PUBLIC_FIREBASE_APP_ID: env.firebaseAppId(),
+  NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN: env.cloudflareAnalyticsToken(),
+  client_email: env.firebaseClientEmail(),
+  private_key: env.firebasePrivateKey(),
+  SENDGRID_API_KEY: env.sendgridApiKey(),
+  MAIL_FROM: env.mailFrom(),
+  ADMIN_EMAIL: env.adminEmail(),
+  INVITE_CODES: env.inviteCodes(),
 });
 
 /**

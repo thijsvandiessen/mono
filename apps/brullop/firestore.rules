@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The browser only saves a guest's own answers. The server does the rest
+    // with the service account, which these rules don't apply to.
+    match /userData/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

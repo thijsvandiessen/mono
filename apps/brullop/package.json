@@ -1,0 +1,30 @@
+{
+  "name": "@mono/brullop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wedding website with an RSVP form and a shared photo album",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev --turbo -p 4015",
+    "start": "next start -p 4015"
+  },
+  "dependencies": {
+    "@mono/utils": "workspace:*",
+    "@sendgrid/mail": "8.1.6",
+    "classnames": "2.5.1",
+    "firebase": "13.5.1",
+    "firebase-admin": "14.7.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@mono/typescript-config": "workspace:*",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "sass": "1.108.2",
+    "typescript": "7.0.2"
+  }
+}
