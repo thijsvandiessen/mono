@@ -3,7 +3,8 @@
   grid-template-areas:
     "main"
     "sidebar";
-  grid-template-columns: 1fr;
+  /* Not 1fr: that is at least as wide as its content, so a wide poster would stretch the page. */
+  grid-template-columns: minmax(0, 1fr);
 
   @media screen and (min-width: 50rem) {
     grid-template-columns: 33% 1fr;
