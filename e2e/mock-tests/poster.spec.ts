@@ -22,6 +22,24 @@ test.describe("generated poster", () => {
     await expect(page.getByRole("img", { name: "Poster van Winterconcert" })).toBeVisible();
   });
 
+  test("does not send the posters through the image optimizer", async ({ page }) => {
+    // It accepts them here, but on Vercel it refuses images that a route draws.
+    const posters = [
+      { url: "/concerten", title: "Voorjaarsconcert", slug: "voorjaarsconcert" },
+      { url: "/concert-archief", title: "Winterconcert", slug: "winterconcert" },
+      { url: "/concerten/voorjaarsconcert", title: "Voorjaarsconcert", slug: "voorjaarsconcert" },
+    ];
+    for (const { url, title, slug } of posters) {
+      await page.goto(url);
+      const poster = page.getByRole("img", { name: `Poster van ${title}` });
+      await expect(poster).toHaveAttribute(
+        "src",
+        new RegExp(`^(http://[^/]+)?/concerten/${slug}/poster$`),
+      );
+      await expect(poster).not.toHaveAttribute("srcset");
+    }
+  });
+
   test("centres the poster of a concert without dates above its text", async ({ page }) => {
     await page.goto("/concerten/paasconcert");
 

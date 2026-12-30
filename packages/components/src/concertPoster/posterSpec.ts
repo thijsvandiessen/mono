@@ -106,6 +106,8 @@ export const withPoster = async (concert: Concert, { poster }: PosterConfig): Pr
       url: `${concert.url}/poster`,
       width: posterWidth,
       height: posterHeight,
+      // Vercel's image optimizer refuses images that a route draws, with a 400.
+      unoptimized: true,
     },
   };
 };
