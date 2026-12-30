@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.1](https://github.com/thijsvandiessen/mono/compare/v2.7.0...v2.7.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **components:** fit the generated poster on small screens ([#1356](https://github.com/thijsvandiessen/mono/issues/1356)) ([380721f](https://github.com/thijsvandiessen/mono/commit/380721f62939ace60fd8706ed51713118821708b))
+
 ## [2.7.0](https://github.com/thijsvandiessen/mono/compare/v2.6.0...v2.7.0) (2026-12-29)
 
 
