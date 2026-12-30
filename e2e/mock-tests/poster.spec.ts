@@ -34,6 +34,15 @@ test.describe("generated poster", () => {
     expect(text.y).toBeGreaterThan(poster.y + poster.height);
   });
 
+  test("fits the poster on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/concerten/voorjaarsconcert");
+
+    const image = page.getByRole("img", { name: "Poster van Voorjaarsconcert" });
+    await expect(image).toBeVisible();
+    expect((await image.boundingBox())?.width).toBeLessThanOrEqual(390);
+  });
+
   test("switches the sound of the strings on and off", async ({ page }) => {
     await page.goto("/concerten/voorjaarsconcert");
 
