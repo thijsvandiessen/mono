@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.7.2](https://github.com/thijsvandiessen/mono/compare/v2.7.1...v2.7.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **components:** show the generated posters on the overview pages ([#1358](https://github.com/thijsvandiessen/mono/issues/1358)) ([7a0eb6a](https://github.com/thijsvandiessen/mono/commit/7a0eb6aaa93f2baf067c7c1934012d2c000c5843))
+
 ## [2.7.1](https://github.com/thijsvandiessen/mono/compare/v2.7.0...v2.7.1) (2026-12-30)
 
 
