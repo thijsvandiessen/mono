@@ -98,6 +98,7 @@ export const ConcertRegisterItem = ({ data, now = currentTime() }: Props) => {
           alt={data.image.description}
           width={data.image.width ?? 100}
           height={data.image.height ?? 100}
+          unoptimized={data.image.unoptimized}
         />
       )}
     </article>

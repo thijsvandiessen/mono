@@ -53,6 +53,7 @@ export const ConcertPage = async ({ slug, siteConfig }: Props) => {
       alt={data.image.description}
       width={data.image.width ?? 100}
       height={data.image.height ?? 100}
+      unoptimized={data.image.unoptimized}
       loading="eager"
     />
   );
