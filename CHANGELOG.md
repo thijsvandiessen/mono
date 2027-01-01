@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.7.3](https://github.com/thijsvandiessen/mono/compare/v2.7.2...v2.7.3) (2027-01-01)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the oxc group across 1 directory with 2 updates ([#1365](https://github.com/thijsvandiessen/mono/issues/1365)) ([c7f80ca](https://github.com/thijsvandiessen/mono/commit/c7f80cab06e369b6cc0e3db80ec2a14259bc5ffe))
+* **deps-dev:** bump the storybook group with 4 updates ([#1364](https://github.com/thijsvandiessen/mono/issues/1364)) ([292c602](https://github.com/thijsvandiessen/mono/commit/292c602cfddd3f4f03499ce3597799d88c17e0f7))
+* **deps-dev:** bump turbo from 2.11.17 to 2.11.18 ([#1368](https://github.com/thijsvandiessen/mono/issues/1368)) ([0936978](https://github.com/thijsvandiessen/mono/commit/09369788736c5c2070561cd4ae1c1d7825700f01))
+* **deps:** bump @isaacs/nonrecursive-glob-match from 1.1.9 to 1.1.14 ([#1360](https://github.com/thijsvandiessen/mono/issues/1360)) ([61c4ac4](https://github.com/thijsvandiessen/mono/commit/61c4ac420baecde9b77ffe4261d199faab2e4d63))
+* **deps:** bump js-yaml from 4.3.2 to 4.3.3 ([#1361](https://github.com/thijsvandiessen/mono/issues/1361)) ([ef70550](https://github.com/thijsvandiessen/mono/commit/ef70550eaa5817a37260e9283b3c50bc28821313))
+* **deps:** bump react-datocms from 8.1.3 to 8.2.0 in the datocms group across 1 directory ([#1367](https://github.com/thijsvandiessen/mono/issues/1367)) ([c88f8bc](https://github.com/thijsvandiessen/mono/commit/c88f8bc20ab8a321d2017f64b627d6e62d116c3c))
+* **deps:** bump the codegen group with 2 updates ([#1366](https://github.com/thijsvandiessen/mono/issues/1366)) ([33276ca](https://github.com/thijsvandiessen/mono/commit/33276ca811b11575fc355dc11da995ff7d04d49e))
+* **deps:** bump ws from 8.23.0 to 8.23.4 ([#1362](https://github.com/thijsvandiessen/mono/issues/1362)) ([41eb9e0](https://github.com/thijsvandiessen/mono/commit/41eb9e040f9538e741d5b2c9d1d757d1e690f7a2))
+
 ## [2.7.2](https://github.com/thijsvandiessen/mono/compare/v2.7.1...v2.7.2) (2026-12-31)
 
 
