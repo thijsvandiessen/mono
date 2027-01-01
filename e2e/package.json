@@ -16,7 +16,7 @@
     "@mono/typescript-config": "workspace:*",
     "@playwright/test": "1.66.1",
     "@types/node": "26.6.12",
-    "graphql": "17.1.0",
+    "graphql": "17.2.0",
     "typescript": "7.1.2"
   }
 }
